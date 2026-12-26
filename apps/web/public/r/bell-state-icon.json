@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bell-state-icon",
+  "type": "registry:ui",
+  "title": "BellStateIcon",
+  "description": "Stateful Notification <-> BellOff icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/bell-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/bell-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { BellStateIcon as default, BellStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

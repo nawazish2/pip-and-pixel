@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "star",
+  "type": "registry:ui",
+  "title": "Star",
+  "description": "Star icon from Pip & Pixel (Social, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/star.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/star.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface StarIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const StarIcon = forwardRef<SVGSVGElement, StarIconProps>(\n  function StarIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Star0{22%{transform:scale(1.16) rotate(-10deg)}52%{transform:scale(.95) rotate(5deg)}78%{transform:scale(1.04) rotate(-2deg)}100%{transform:none}}.pipPixel_Star0{transform-origin:12px 12px;animation:pipPixel_Star0 1.2s ease-in-out}}\"}</style><path className=\"pipPixel_Star0\" d=\"M12 3.2L14.7 8.8L20.8 9.6L16.3 13.9L17.4 20L12 17.1L6.6 20L7.7 13.9L3.2 9.6L9.3 8.8Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M12 3.2L14.7 8.8L20.8 9.6L16.3 13.9L17.4 20L12 17.1L6.6 20L7.7 13.9L3.2 9.6L9.3 8.8Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default StarIcon;\n"
+    }
+  ]
+}

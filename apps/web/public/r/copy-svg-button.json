@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-svg-button",
+  "type": "registry:ui",
+  "title": "Copy SVG Button",
+  "description": "Interactive Copy button that confirms clipboard writes using Pip & Pixel icons.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/copy-svg-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/copy-svg-button.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Check, Copy } from \"pip-and-pixel\";\n\nexport function CopySvgButton({ value, label = \"Copy SVG\" }: { value: string; label?: string }) {\n  const [copied, setCopied] = useState(false);\n  return (\n    <button\n      type=\"button\"\n      onClick={async () => {\n        await navigator.clipboard.writeText(value);\n        setCopied(true);\n        setTimeout(() => setCopied(false), 1500);\n      }}\n      className={\n        \"inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition \" +\n        (copied\n          ? \"border-emerald-200 bg-emerald-50 text-emerald-700\"\n          : \"border-slate-200 bg-white text-slate-900 hover:border-slate-300\")\n      }\n    >\n      {copied ? <Check size={18} /> : <Copy size={18} />}\n      <span>{copied ? \"Copied\" : label}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

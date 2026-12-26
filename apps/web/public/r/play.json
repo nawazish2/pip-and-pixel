@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "play",
+  "type": "registry:ui",
+  "title": "Play",
+  "description": "Play icon from Pip & Pixel (Studio, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/play.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/play.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PlayIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const PlayIcon = forwardRef<SVGSVGElement, PlayIconProps>(\n  function PlayIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Play0{28%{transform:translateX(1.8px) scale(1.08)}65%{transform:translateX(-.4px) scale(.97)}100%{transform:none}}.pipPixel_Play0{transform-origin:12px 12px;animation:pipPixel_Play0 1.05s ease-in-out}}\"}</style><path className=\"pipPixel_Play0\" d=\"M6.5 4.8L19.2 12L6.5 19.2Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M6.5 4.8L19.2 12L6.5 19.2Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default PlayIcon;\n"
+    }
+  ]
+}

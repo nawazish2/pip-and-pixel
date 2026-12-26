@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "star-state-icon",
+  "type": "registry:ui",
+  "title": "StarStateIcon",
+  "description": "Stateful Star idle <-> starred icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/star-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/star-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { StarStateIcon as default, StarStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

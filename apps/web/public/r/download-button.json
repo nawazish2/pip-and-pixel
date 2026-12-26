@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "download-button",
+  "type": "registry:ui",
+  "title": "Download Button",
+  "description": "Three-state download button transitioning from Download to Refresh to Check.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/download-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/download-button.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Check, Download, Refresh } from \"pip-and-pixel\";\n\nexport function DownloadButton({ onDownload }: { onDownload?: () => void }) {\n  const [state, setState] = useState<\"idle\" | \"loading\" | \"done\">(\"idle\");\n  const handle = () => {\n    if (state !== \"idle\") return;\n    setState(\"loading\");\n    onDownload?.();\n    setTimeout(() => setState(\"done\"), 900);\n    setTimeout(() => setState(\"idle\"), 2500);\n  };\n  return (\n    <button\n      type=\"button\"\n      onClick={handle}\n      className={\n        \"inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition \" +\n        (state === \"done\"\n          ? \"border-emerald-200 bg-emerald-50 text-emerald-700\"\n          : \"border-slate-200 bg-white text-slate-900 hover:border-slate-300\")\n      }\n    >\n      {state === \"idle\" && <Download size={18} animated trigger=\"hover\" />}\n      {state === \"loading\" && <Refresh size={18} animated />}\n      {state === \"done\" && <Check size={18} animated />}\n      <span>{state === \"idle\" ? \"Download\" : state === \"loading\" ? \"Preparing...\" : \"Saved\"}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

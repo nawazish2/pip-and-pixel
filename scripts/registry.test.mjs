@@ -8,19 +8,19 @@ const search = (...args) =>
     }),
   );
 test("catalog and animations", () => {
-  assert.equal(search().length, 50);
+  assert.equal(search().length, 100);
   const moving = search("--motion");
-  assert.equal(moving.length, 13);
+  assert.equal(moving.length, 30);
   assert(moving.every((icon) => icon.motion.svg && icon.motion.description));
 });
 test("keyword, category and motion filters combine", () => {
   assert.deepEqual(
     search("BELL").map((i) => i.id),
-    ["notification"],
+    ["bell-off", "notification"],
   );
   assert.deepEqual(
     search("favorite", "--category", "social", "--motion").map((i) => i.id),
-    ["heart"],
+    ["heart", "star"],
   );
   assert.deepEqual(search("favorite", "--category", "navigation"), []);
   assert.deepEqual(

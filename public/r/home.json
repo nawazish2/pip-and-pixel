@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "home",
+  "type": "registry:ui",
+  "title": "Home",
+  "description": "Home icon from Pip & Pixel (Navigation, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/home.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/home.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface HomeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const HomeIcon = forwardRef<SVGSVGElement, HomeIconProps>(\n  function HomeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Home0{30%{transform:translateY(-1.5px)}55%{transform:translateY(.6px)}}.pipPixel_Home0{transform-origin:12px 11px;animation:pipPixel_Home0 1.25s ease-in-out}@keyframes pipPixel_Home1{30%{transform:scaleY(1.08)}55%{transform:scaleY(.94)}75%{transform:scaleY(1.02)}}.pipPixel_Home1{transform-origin:12px 21px;animation:pipPixel_Home1 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Home0\" d=\"M2.5 11 10 4Q11.5 2.6 13.2 3.9L21.5 10\"/><path className=\"pipPixel_Home1\" d=\"M4.5 9.5V17Q4.5 21 8 21H9V16Q9 13 12 13T15 16V21H16.5Q20 21 20 17V9\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M2.5 11 10 4Q11.5 2.6 13.2 3.9L21.5 10\"/><path d=\"M4.5 9.5V17Q4.5 21 8 21H9V16Q9 13 12 13T15 16V21H16.5Q20 21 20 17V9\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default HomeIcon;\n"
+    }
+  ]
+}

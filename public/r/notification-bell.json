@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-bell",
+  "type": "registry:ui",
+  "title": "Notification Bell",
+  "description": "Animated Notification bell button with unread dot that clears on click.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/notification-bell.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/notification-bell.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Notification } from \"pip-and-pixel\";\n\nexport function NotificationBell({ initialUnread = true }: { initialUnread?: boolean }) {\n  const [unread, setUnread] = useState(initialUnread);\n  const [ring, setRing] = useState(0);\n  return (\n    <button\n      type=\"button\"\n      onClick={() => {\n        setUnread(false);\n        setRing((r) => r + 1);\n      }}\n      className=\"relative inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-slate-300\"\n    >\n      <Notification key={ring} size={18} animated />\n      <span>{unread ? \"3 unread\" : \"All caught up\"}</span>\n      {unread && <span className=\"h-2 w-2 rounded-full bg-rose-500\" aria-hidden=\"true\" />}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

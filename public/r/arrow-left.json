@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "arrow-left",
+  "type": "registry:ui",
+  "title": "Arrow left",
+  "description": "Arrow left icon from Pip & Pixel (Navigation).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/arrow-left.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/arrow-left.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ArrowLeftIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ArrowLeftIcon = forwardRef<SVGSVGElement, ArrowLeftIconProps>(\n  function ArrowLeftIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M19.5 12H4.5M10.5 6L4.5 12L10.5 18\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ArrowLeftIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "type": "registry:ui",
+  "title": "Theme Toggle",
+  "description": "Animated Sun and Moon theme switch powered by Pip & Pixel.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/theme-toggle.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/theme-toggle.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Moon, Sun } from \"pip-and-pixel\";\n\nexport function ThemeToggle({ onChange }: { onChange?: (dark: boolean) => void }) {\n  const [dark, setDark] = useState(false);\n  const toggle = () => {\n    setDark((v) => {\n      onChange?.(!v);\n      return !v;\n    });\n  };\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={dark}\n      onClick={toggle}\n      className={\n        \"inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition \" +\n        (dark\n          ? \"border-slate-700 bg-slate-900 text-amber-300\"\n          : \"border-amber-200 bg-amber-50 text-amber-900\")\n      }\n    >\n      {dark ? <Moon key=\"m\" size={18} animated /> : <Sun key=\"s\" size={18} animated />}\n      <span>{dark ? \"Dark\" : \"Light\"}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sort-state-icon",
+  "type": "registry:ui",
+  "title": "SortStateIcon",
+  "description": "Stateful ArrowUp <-> ArrowDown sort icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/sort-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/sort-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { SortStateIcon as default, SortStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leaf",
+  "type": "registry:ui",
+  "title": "Leaf",
+  "description": "Leaf icon from Pip & Pixel (Nature).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/leaf.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/leaf.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface LeafIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const LeafIcon = forwardRef<SVGSVGElement, LeafIconProps>(\n  function LeafIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5.5 18.5C-1 6 12 6 20 3c1 10-1 21-14.5 15.5ZM3 21l11-11\"/>\n      </svg>\n    );\n  },\n);\n\nexport default LeafIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bookmark",
+  "type": "registry:ui",
+  "title": "Bookmark",
+  "description": "Bookmark icon from Pip & Pixel (Social, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bookmark.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bookmark.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BookmarkIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const BookmarkIcon = forwardRef<SVGSVGElement, BookmarkIconProps>(\n  function BookmarkIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Bookmark0{20%{transform:translateY(-1.3px)}44%{transform:scaleY(1.09)}62%{transform:scaleY(.95)}}.pipPixel_Bookmark0{transform-origin:12px 4px;animation:pipPixel_Bookmark0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Bookmark0\" d=\"M5.5 20.5V6.8Q5.5 4 8 3.8L15.5 3Q18.5 2.8 18.5 6V20L12 15.7ZM9.5 8.5L14.5 8\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5.5 20.5V6.8Q5.5 4 8 3.8L15.5 3Q18.5 2.8 18.5 6V20L12 15.7ZM9.5 8.5L14.5 8\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default BookmarkIcon;\n"
+    }
+  ]
+}

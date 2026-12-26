@@ -2,9 +2,9 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { strict as assert } from "node:assert";
 const read = (path) => readFileSync(path, "utf8");
 const json = (path) => JSON.parse(read(path));
-const catalog = json("src/catalog.json"),
-  notes = json("src/motion.json"),
-  tags = json("src/aliases.json");
+const catalog = json("data/catalog.json"),
+  notes = json("data/motion.json"),
+  tags = json("data/aliases.json");
 const paths = new Set();
 function svg(path) {
   assert.match(path, /^(Icons\/[A-Za-z]+|Motion)\/[a-z0-9-]+\.svg$/);
@@ -54,7 +54,7 @@ for (const dir of ["Icons", "Motion"])
 const registry = {
   schemaVersion: 1,
   version: json("package.json").version,
-  reuseTerms: "pending",
+  reuseTerms: "MIT",
   viewBox: [0, 0, 24, 24],
   icons,
 };

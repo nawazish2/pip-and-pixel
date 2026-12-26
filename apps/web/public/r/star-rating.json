@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "star-rating",
+  "type": "registry:ui",
+  "title": "Star Rating",
+  "description": "Interactive 5-star rating bar using animated Star icons.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/star-rating.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/star-rating.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Star } from \"pip-and-pixel\";\n\nexport function StarRating({ initial = 4 }: { initial?: number }) {\n  const [rating, setRating] = useState(initial);\n  const [hovered, setHovered] = useState(0);\n  const active = hovered || rating;\n  return (\n    <div className=\"inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5\">\n      {[1, 2, 3, 4, 5].map((n) => (\n        <button\n          key={n}\n          type=\"button\"\n          aria-label={`Rate ${n} out of 5`}\n          onMouseEnter={() => setHovered(n)}\n          onMouseLeave={() => setHovered(0)}\n          onClick={() => setRating(n)}\n          className={n <= active ? \"text-amber-500\" : \"text-slate-300\"}\n        >\n          <Star\n            key={n <= rating ? `on-${rating}` : \"off\"}\n            size={20}\n            animated={n === rating}\n            fill={n <= active ? \"currentColor\" : \"none\"}\n          />\n        </button>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile",
+  "type": "registry:ui",
+  "title": "Profile",
+  "description": "Profile icon from Pip & Pixel (Social).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/profile.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/profile.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ProfileIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ProfileIcon = forwardRef<SVGSVGElement, ProfileIconProps>(\n  function ProfileIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21q0-6 8-6t8 6Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ProfileIcon;\n"
+    }
+  ]
+}

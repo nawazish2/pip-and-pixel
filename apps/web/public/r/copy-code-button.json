@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-code-button",
+  "type": "registry:ui",
+  "title": "Copy Code Button",
+  "description": "Compact icon-only clipboard button for code blocks with animated Check feedback.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/copy-code-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/copy-code-button.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Check, Copy } from \"pip-and-pixel\";\n\nexport function CopyCodeButton({ code }: { code: string }) {\n  const [copied, setCopied] = useState(false);\n  return (\n    <button\n      type=\"button\"\n      aria-label={copied ? \"Copied\" : \"Copy code\"}\n      onClick={async () => {\n        await navigator.clipboard.writeText(code);\n        setCopied(true);\n        setTimeout(() => setCopied(false), 1400);\n      }}\n      className={\n        \"inline-flex h-9 w-9 items-center justify-center rounded-lg border transition \" +\n        (copied\n          ? \"border-emerald-200 bg-emerald-50 text-emerald-700\"\n          : \"border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900\")\n      }\n    >\n      {copied ? <Check size={16} animated /> : <Copy size={16} animated trigger=\"hover\" />}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

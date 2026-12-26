@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sliders",
+  "type": "registry:ui",
+  "title": "Sliders",
+  "description": "Sliders icon from Pip & Pixel (Actions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sliders.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sliders.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SlidersIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SlidersIcon = forwardRef<SVGSVGElement, SlidersIconProps>(\n  function SlidersIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 6.5H10M14 6.5H20M4 12H14M18 12H20M4 17.5H8M12 17.5H20\"/><circle cx=\"12\" cy=\"6.5\" r=\"2\"/><circle cx=\"16\" cy=\"12\" r=\"2\"/><circle cx=\"10\" cy=\"17.5\" r=\"2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SlidersIcon;\n"
+    }
+  ]
+}

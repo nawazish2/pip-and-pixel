@@ -1,5 +1,9 @@
-.DS_Store
-__pycache__/
-dist/
-.wrangler/
 node_modules/
+dist/
+.next/
+.vercel/
+packages/react/dist/
+.DS_Store
+*.log
+.vercel
+.env*

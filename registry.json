@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.14.0",
-  "reuseTerms": "pending",
+  "reuseTerms": "MIT",
   "viewBox": [
     0,
     0,
@@ -22,11 +22,75 @@
       "motion": null
     },
     {
+      "id": "alert",
+      "name": "Alert",
+      "category": "Objects",
+      "keywords": [
+        "warning",
+        "caution",
+        "danger",
+        "error"
+      ],
+      "svg": "Icons/Objects/alert.svg",
+      "motion": {
+        "svg": "Motion/alert.svg",
+        "description": "The warning triangle gives a brief left-right shake to catch attention."
+      }
+    },
+    {
       "id": "aperture",
       "name": "Aperture",
       "category": "Studio",
       "keywords": [],
       "svg": "Icons/Studio/aperture.svg",
+      "motion": null
+    },
+    {
+      "id": "arrow-down",
+      "name": "Arrow down",
+      "category": "Navigation",
+      "keywords": [
+        "bottom",
+        "descending",
+        "south"
+      ],
+      "svg": "Icons/Navigation/arrow-down.svg",
+      "motion": null
+    },
+    {
+      "id": "arrow-left",
+      "name": "Arrow left",
+      "category": "Navigation",
+      "keywords": [
+        "back",
+        "previous",
+        "return"
+      ],
+      "svg": "Icons/Navigation/arrow-left.svg",
+      "motion": null
+    },
+    {
+      "id": "arrow-right",
+      "name": "Arrow right",
+      "category": "Navigation",
+      "keywords": [
+        "next",
+        "forward",
+        "continue"
+      ],
+      "svg": "Icons/Navigation/arrow-right.svg",
+      "motion": null
+    },
+    {
+      "id": "arrow-up",
+      "name": "Arrow up",
+      "category": "Navigation",
+      "keywords": [
+        "top",
+        "ascending",
+        "north"
+      ],
+      "svg": "Icons/Navigation/arrow-up.svg",
       "motion": null
     },
     {
@@ -38,6 +102,19 @@
         "basket"
       ],
       "svg": "Icons/Commerce/bag.svg",
+      "motion": null
+    },
+    {
+      "id": "bell-off",
+      "name": "Bell off",
+      "category": "Social",
+      "keywords": [
+        "mute",
+        "silent",
+        "notifications",
+        "off"
+      ],
+      "svg": "Icons/Social/bell-off.svg",
       "motion": null
     },
     {
@@ -94,6 +171,73 @@
         "success"
       ],
       "svg": "Icons/Actions/check.svg",
+      "motion": {
+        "svg": "Motion/check.svg",
+        "description": "The checkmark draws itself in one swift stroke and settles with a gentle bounce."
+      }
+    },
+    {
+      "id": "check-circle",
+      "name": "Check circle",
+      "category": "Actions",
+      "keywords": [
+        "verified",
+        "success",
+        "complete",
+        "ok"
+      ],
+      "svg": "Icons/Actions/check-circle.svg",
+      "motion": null
+    },
+    {
+      "id": "chevron-down",
+      "name": "Chevron down",
+      "category": "Navigation",
+      "keywords": [
+        "caret",
+        "expand",
+        "dropdown",
+        "arrow"
+      ],
+      "svg": "Icons/Navigation/chevron-down.svg",
+      "motion": null
+    },
+    {
+      "id": "chevron-left",
+      "name": "Chevron left",
+      "category": "Navigation",
+      "keywords": [
+        "caret",
+        "back",
+        "previous",
+        "arrow"
+      ],
+      "svg": "Icons/Navigation/chevron-left.svg",
+      "motion": null
+    },
+    {
+      "id": "chevron-right",
+      "name": "Chevron right",
+      "category": "Navigation",
+      "keywords": [
+        "caret",
+        "next",
+        "forward",
+        "arrow"
+      ],
+      "svg": "Icons/Navigation/chevron-right.svg",
+      "motion": null
+    },
+    {
+      "id": "chevron-up",
+      "name": "Chevron up",
+      "category": "Navigation",
+      "keywords": [
+        "caret",
+        "collapse",
+        "arrow"
+      ],
+      "svg": "Icons/Navigation/chevron-up.svg",
       "motion": null
     },
     {
@@ -128,6 +272,19 @@
       "motion": null
     },
     {
+      "id": "code",
+      "name": "Code",
+      "category": "Workspace",
+      "keywords": [
+        "brackets",
+        "developer",
+        "html",
+        "programming"
+      ],
+      "svg": "Icons/Workspace/code.svg",
+      "motion": null
+    },
+    {
       "id": "coffee",
       "name": "Coffee",
       "category": "Objects",
@@ -148,7 +305,10 @@
       "category": "Navigation",
       "keywords": [],
       "svg": "Icons/Navigation/compass.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/compass.svg",
+        "description": "The compass needle swings across the dial before finding true north."
+      }
     },
     {
       "id": "copy",
@@ -159,6 +319,35 @@
         "clipboard"
       ],
       "svg": "Icons/Actions/copy.svg",
+      "motion": {
+        "svg": "Motion/copy.svg",
+        "description": "The front sheet lifts off the stack and settles back into alignment."
+      }
+    },
+    {
+      "id": "cpu",
+      "name": "Cpu",
+      "category": "Workspace",
+      "keywords": [
+        "chip",
+        "processor",
+        "ai",
+        "hardware"
+      ],
+      "svg": "Icons/Workspace/cpu.svg",
+      "motion": null
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "category": "Workspace",
+      "keywords": [
+        "storage",
+        "sql",
+        "server",
+        "table"
+      ],
+      "svg": "Icons/Workspace/database.svg",
       "motion": null
     },
     {
@@ -211,6 +400,73 @@
       "motion": null
     },
     {
+      "id": "external-link",
+      "name": "External link",
+      "category": "Navigation",
+      "keywords": [
+        "open",
+        "new",
+        "tab",
+        "outbound"
+      ],
+      "svg": "Icons/Navigation/external-link.svg",
+      "motion": null
+    },
+    {
+      "id": "eye",
+      "name": "Eye",
+      "category": "Actions",
+      "keywords": [
+        "view",
+        "visible",
+        "preview",
+        "show"
+      ],
+      "svg": "Icons/Actions/eye.svg",
+      "motion": {
+        "svg": "Motion/eye.svg",
+        "description": "The eyelids close in a quick natural blink and reopen slightly past rest."
+      }
+    },
+    {
+      "id": "eye-off",
+      "name": "Eye off",
+      "category": "Actions",
+      "keywords": [
+        "hide",
+        "invisible",
+        "password",
+        "mask"
+      ],
+      "svg": "Icons/Actions/eye-off.svg",
+      "motion": null
+    },
+    {
+      "id": "file-code",
+      "name": "File code",
+      "category": "Workspace",
+      "keywords": [
+        "script",
+        "source",
+        "tsx",
+        "json"
+      ],
+      "svg": "Icons/Workspace/file-code.svg",
+      "motion": null
+    },
+    {
+      "id": "filter",
+      "name": "Filter",
+      "category": "Actions",
+      "keywords": [
+        "funnel",
+        "sort",
+        "refine"
+      ],
+      "svg": "Icons/Actions/filter.svg",
+      "motion": null
+    },
+    {
       "id": "folder",
       "name": "Folder",
       "category": "Workspace",
@@ -230,6 +486,44 @@
       "category": "Commerce",
       "keywords": [],
       "svg": "Icons/Commerce/gift.svg",
+      "motion": null
+    },
+    {
+      "id": "git-branch",
+      "name": "Git branch",
+      "category": "Workspace",
+      "keywords": [
+        "version",
+        "control",
+        "fork",
+        "merge"
+      ],
+      "svg": "Icons/Workspace/git-branch.svg",
+      "motion": null
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "category": "Objects",
+      "keywords": [
+        "web",
+        "world",
+        "internet",
+        "language"
+      ],
+      "svg": "Icons/Objects/globe.svg",
+      "motion": null
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "category": "Workspace",
+      "keywords": [
+        "layout",
+        "dashboard",
+        "tiles"
+      ],
+      "svg": "Icons/Workspace/grid.svg",
       "motion": null
     },
     {
@@ -266,6 +560,48 @@
       }
     },
     {
+      "id": "inbox",
+      "name": "Inbox",
+      "category": "Social",
+      "keywords": [
+        "tray",
+        "messages",
+        "receive",
+        "mail"
+      ],
+      "svg": "Icons/Social/inbox.svg",
+      "motion": null
+    },
+    {
+      "id": "info",
+      "name": "Info",
+      "category": "Objects",
+      "keywords": [
+        "help",
+        "details",
+        "tooltip",
+        "about"
+      ],
+      "svg": "Icons/Objects/info.svg",
+      "motion": null
+    },
+    {
+      "id": "key",
+      "name": "Key",
+      "category": "Objects",
+      "keywords": [
+        "auth",
+        "token",
+        "password",
+        "secret"
+      ],
+      "svg": "Icons/Objects/key.svg",
+      "motion": {
+        "svg": "Motion/key.svg",
+        "description": "The key twists gently around its bow as if turning a tumbler."
+      }
+    },
+    {
       "id": "layers",
       "name": "Layers",
       "category": "Workspace",
@@ -292,6 +628,22 @@
         "chain"
       ],
       "svg": "Icons/Actions/link.svg",
+      "motion": {
+        "svg": "Motion/link.svg",
+        "description": "Both chain halves pull apart slightly and snap back together."
+      }
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "category": "Workspace",
+      "keywords": [
+        "rows",
+        "items",
+        "bullet",
+        "menu"
+      ],
+      "svg": "Icons/Workspace/list.svg",
       "motion": null
     },
     {
@@ -306,6 +658,22 @@
       "motion": null
     },
     {
+      "id": "lock",
+      "name": "Lock",
+      "category": "Actions",
+      "keywords": [
+        "security",
+        "private",
+        "password",
+        "closed"
+      ],
+      "svg": "Icons/Actions/lock.svg",
+      "motion": {
+        "svg": "Motion/lock.svg",
+        "description": "The shackle drops cleanly into the body as the lock settles with a firm click."
+      }
+    },
+    {
       "id": "mail",
       "name": "Mail",
       "category": "Social",
@@ -314,7 +682,10 @@
         "envelope"
       ],
       "svg": "Icons/Social/mail.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/mail.svg",
+        "description": "The envelope rises slightly and nods forward as the flap settles."
+      }
     },
     {
       "id": "map",
@@ -322,6 +693,31 @@
       "category": "Navigation",
       "keywords": [],
       "svg": "Icons/Navigation/map.svg",
+      "motion": null
+    },
+    {
+      "id": "maximize",
+      "name": "Maximize",
+      "category": "Studio",
+      "keywords": [
+        "expand",
+        "fullscreen",
+        "zoom"
+      ],
+      "svg": "Icons/Studio/maximize.svg",
+      "motion": null
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "category": "Navigation",
+      "keywords": [
+        "hamburger",
+        "navigation",
+        "drawer",
+        "bars"
+      ],
+      "svg": "Icons/Navigation/menu.svg",
       "motion": null
     },
     {
@@ -333,6 +729,31 @@
         "bubble"
       ],
       "svg": "Icons/Social/message.svg",
+      "motion": null
+    },
+    {
+      "id": "minimize",
+      "name": "Minimize",
+      "category": "Studio",
+      "keywords": [
+        "collapse",
+        "shrink",
+        "exit",
+        "fullscreen"
+      ],
+      "svg": "Icons/Studio/minimize.svg",
+      "motion": null
+    },
+    {
+      "id": "minus",
+      "name": "Minus",
+      "category": "Actions",
+      "keywords": [
+        "subtract",
+        "remove",
+        "dash"
+      ],
+      "svg": "Icons/Actions/minus.svg",
       "motion": null
     },
     {
@@ -348,6 +769,19 @@
         "svg": "Motion/moon.svg",
         "description": "A single curved eyelid closes as the star tips sideways. The crescent stays still."
       }
+    },
+    {
+      "id": "more",
+      "name": "More",
+      "category": "Navigation",
+      "keywords": [
+        "ellipsis",
+        "dots",
+        "options",
+        "menu"
+      ],
+      "svg": "Icons/Navigation/more.svg",
+      "motion": null
     },
     {
       "id": "mountain",
@@ -391,11 +825,48 @@
       "motion": null
     },
     {
+      "id": "paperclip",
+      "name": "Paperclip",
+      "category": "Workspace",
+      "keywords": [
+        "attachment",
+        "file",
+        "upload"
+      ],
+      "svg": "Icons/Workspace/paperclip.svg",
+      "motion": null
+    },
+    {
+      "id": "pause",
+      "name": "Pause",
+      "category": "Studio",
+      "keywords": [
+        "video",
+        "stop",
+        "media",
+        "hold"
+      ],
+      "svg": "Icons/Studio/pause.svg",
+      "motion": null
+    },
+    {
       "id": "pen-tool",
       "name": "Pen tool",
       "category": "Studio",
       "keywords": [],
       "svg": "Icons/Studio/pen-tool.svg",
+      "motion": null
+    },
+    {
+      "id": "pin",
+      "name": "Pin",
+      "category": "Actions",
+      "keywords": [
+        "attach",
+        "tack",
+        "sticky"
+      ],
+      "svg": "Icons/Actions/pin.svg",
       "motion": null
     },
     {
@@ -411,6 +882,36 @@
         "svg": "Motion/plant.svg",
         "description": "Both leaves grow from the same point. Their different sizes keep the silhouette a little off balance."
       }
+    },
+    {
+      "id": "play",
+      "name": "Play",
+      "category": "Studio",
+      "keywords": [
+        "video",
+        "start",
+        "media",
+        "run"
+      ],
+      "svg": "Icons/Studio/play.svg",
+      "motion": {
+        "svg": "Motion/play.svg",
+        "description": "The triangle nudges forward on press and springs back cleanly."
+      }
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "category": "Actions",
+      "keywords": [
+        "shutdown",
+        "toggle",
+        "switch",
+        "on",
+        "off"
+      ],
+      "svg": "Icons/Actions/power.svg",
+      "motion": null
     },
     {
       "id": "profile",
@@ -442,6 +943,22 @@
       "motion": null
     },
     {
+      "id": "refresh",
+      "name": "Refresh",
+      "category": "Actions",
+      "keywords": [
+        "reload",
+        "sync",
+        "spin",
+        "update"
+      ],
+      "svg": "Icons/Actions/refresh.svg",
+      "motion": {
+        "svg": "Motion/refresh.svg",
+        "description": "The arrows complete a crisp full turn with a soft spring settle."
+      }
+    },
+    {
       "id": "search",
       "name": "Search",
       "category": "Navigation",
@@ -454,6 +971,35 @@
         "svg": "Motion/search.svg",
         "description": "The lens scans left and right. A small curved reflection keeps the glass distinct from the handle."
       }
+    },
+    {
+      "id": "send",
+      "name": "Send",
+      "category": "Actions",
+      "keywords": [
+        "paper",
+        "plane",
+        "submit",
+        "message"
+      ],
+      "svg": "Icons/Actions/send.svg",
+      "motion": {
+        "svg": "Motion/send.svg",
+        "description": "The paper plane pulls back slightly, glides toward the top right, and settles home."
+      }
+    },
+    {
+      "id": "server",
+      "name": "Server",
+      "category": "Workspace",
+      "keywords": [
+        "backend",
+        "cloud",
+        "host",
+        "rack"
+      ],
+      "svg": "Icons/Workspace/server.svg",
+      "motion": null
     },
     {
       "id": "settings",
@@ -481,12 +1027,68 @@
       "motion": null
     },
     {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "category": "Navigation",
+      "keywords": [
+        "panel",
+        "layout",
+        "drawer",
+        "navigation"
+      ],
+      "svg": "Icons/Navigation/sidebar.svg",
+      "motion": null
+    },
+    {
+      "id": "sliders",
+      "name": "Sliders",
+      "category": "Actions",
+      "keywords": [
+        "tune",
+        "equalizer",
+        "adjust"
+      ],
+      "svg": "Icons/Actions/sliders.svg",
+      "motion": null
+    },
+    {
+      "id": "sort",
+      "name": "Sort",
+      "category": "Actions",
+      "keywords": [
+        "order",
+        "arrows",
+        "arrange"
+      ],
+      "svg": "Icons/Actions/sort.svg",
+      "motion": null
+    },
+    {
       "id": "sparkle",
       "name": "Sparkle",
       "category": "Studio",
       "keywords": [],
       "svg": "Icons/Studio/sparkle.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/sparkle.svg",
+        "description": "The main star pulses while the smaller cross twinkles with a slight turn."
+      }
+    },
+    {
+      "id": "star",
+      "name": "Star",
+      "category": "Social",
+      "keywords": [
+        "rating",
+        "favorite",
+        "bookmark",
+        "review"
+      ],
+      "svg": "Icons/Social/star.svg",
+      "motion": {
+        "svg": "Motion/star.svg",
+        "description": "The star pops upward with a cheerful tilt before settling back."
+      }
     },
     {
       "id": "sun",
@@ -494,7 +1096,10 @@
       "category": "Nature",
       "keywords": [],
       "svg": "Icons/Nature/sun.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/sun.svg",
+        "description": "The rays rotate smoothly around the warm center core."
+      }
     },
     {
       "id": "tag",
@@ -502,6 +1107,33 @@
       "category": "Commerce",
       "keywords": [],
       "svg": "Icons/Commerce/tag.svg",
+      "motion": null
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "category": "Workspace",
+      "keywords": [
+        "cli",
+        "console",
+        "shell",
+        "command",
+        "prompt"
+      ],
+      "svg": "Icons/Workspace/terminal.svg",
+      "motion": null
+    },
+    {
+      "id": "thumbs-up",
+      "name": "Thumbs up",
+      "category": "Social",
+      "keywords": [
+        "approve",
+        "upvote",
+        "like",
+        "good"
+      ],
+      "svg": "Icons/Social/thumbs-up.svg",
       "motion": null
     },
     {
@@ -530,6 +1162,21 @@
       "motion": null
     },
     {
+      "id": "unlock",
+      "name": "Unlock",
+      "category": "Actions",
+      "keywords": [
+        "security",
+        "open",
+        "access"
+      ],
+      "svg": "Icons/Actions/unlock.svg",
+      "motion": {
+        "svg": "Motion/unlock.svg",
+        "description": "The open shackle springs upward and tilts open before resting."
+      }
+    },
+    {
       "id": "upload",
       "name": "Upload",
       "category": "Actions",
@@ -537,6 +1184,48 @@
         "import"
       ],
       "svg": "Icons/Actions/upload.svg",
+      "motion": {
+        "svg": "Motion/upload.svg",
+        "description": "The arrow lifts cleanly out of the tray and lands back in place."
+      }
+    },
+    {
+      "id": "users",
+      "name": "Users",
+      "category": "Social",
+      "keywords": [
+        "team",
+        "group",
+        "people",
+        "members"
+      ],
+      "svg": "Icons/Social/users.svg",
+      "motion": null
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "category": "Studio",
+      "keywords": [
+        "sound",
+        "audio",
+        "speaker",
+        "unmute"
+      ],
+      "svg": "Icons/Studio/volume.svg",
+      "motion": null
+    },
+    {
+      "id": "volume-off",
+      "name": "Volume off",
+      "category": "Studio",
+      "keywords": [
+        "mute",
+        "silent",
+        "audio",
+        "speaker"
+      ],
+      "svg": "Icons/Studio/volume-off.svg",
       "motion": null
     }
   ]

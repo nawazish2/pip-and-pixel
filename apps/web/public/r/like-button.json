@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "like-button",
+  "type": "registry:ui",
+  "title": "Like Button",
+  "description": "Interactive Like pill button with animated Heart icon from Pip & Pixel.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/like-button.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/like-button.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Heart } from \"pip-and-pixel\";\n\nexport function LikeButton({ initial = false }: { initial?: boolean }) {\n  const [liked, setLiked] = useState(initial);\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={liked}\n      onClick={() => setLiked((v) => !v)}\n      className={\n        \"inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition \" +\n        (liked\n          ? \"border-rose-200 bg-rose-50 text-rose-700\"\n          : \"border-slate-200 bg-white text-slate-900 hover:border-slate-300\")\n      }\n    >\n      <Heart size={18} animated={liked} fill={liked ? \"currentColor\" : \"none\"} />\n      <span>{liked ? \"Liked\" : \"Like\"}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

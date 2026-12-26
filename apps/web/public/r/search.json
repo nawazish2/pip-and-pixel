@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search",
+  "type": "registry:ui",
+  "title": "Search",
+  "description": "Search icon from Pip & Pixel (Navigation, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/search.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/search.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SearchIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const SearchIcon = forwardRef<SVGSVGElement, SearchIconProps>(\n  function SearchIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Search0{25%{transform:translate(-1.2px,1px) rotate(-6deg)}58%{transform:translate(1.1px,-.8px) rotate(4deg)}}.pipPixel_Search0{transform-origin:15px 15px;animation:pipPixel_Search0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Search0\" d=\"M17.2 10.3A7 7 0 1 1 3.2 10.3A7 7 0 1 1 17.2 10.3ZM15.4 15.1L21 20.5M7.2 10Q7.6 7.8 10 7.3\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M17.2 10.3A7 7 0 1 1 3.2 10.3A7 7 0 1 1 17.2 10.3ZM15.4 15.1L21 20.5M7.2 10Q7.6 7.8 10 7.3\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default SearchIcon;\n"
+    }
+  ]
+}

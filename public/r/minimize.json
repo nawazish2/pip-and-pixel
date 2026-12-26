@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "minimize",
+  "type": "registry:ui",
+  "title": "Minimize",
+  "description": "Minimize icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/minimize.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/minimize.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MinimizeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const MinimizeIcon = forwardRef<SVGSVGElement, MinimizeIconProps>(\n  function MinimizeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4.5 14.5H9.5V19.5M19.5 9.5H14.5V4.5M14.5 9.5L20 4M9.5 14.5L4 20\"/>\n      </svg>\n    );\n  },\n);\n\nexport default MinimizeIcon;\n"
+    }
+  ]
+}
