@@ -35,6 +35,12 @@ def archive(contents):
     return data.getvalue()
 
 page = (root / "src/index.html").read_text()
+examples = {}
+for key, title in [("like", "Like"), ("save", "Save"), ("copy", "Copy SVG")]:
+    example = files[f"Interactions/{key}.html"].split("</title>", 1)[1]
+    examples[key] = [title, example]
+    page = page.replace("__DEMO__", example, 1)
+page = page.replace("__SOURCES__", json.dumps(examples).replace("</", "<\\/"))
 page = page.replace("__MEADOW__", (root / "src/meadow.svg").read_text())
 page = page.replace("__WORKSHOP_CSS__", (root / "src/workshop.css").read_text())
 page = page.replace("__PIECES__", json.dumps(motion)).replace("__ICON_DATA__", json.dumps(icons))
