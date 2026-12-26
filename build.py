@@ -35,6 +35,8 @@ def archive(contents):
     return data.getvalue()
 
 page = (root / "src/index.html").read_text()
+page = page.replace("__MEADOW__", (root / "src/meadow.svg").read_text())
+page = page.replace("__WORKSHOP_CSS__", (root / "src/workshop.css").read_text())
 page = page.replace("__PIECES__", json.dumps(motion)).replace("__ICON_DATA__", json.dumps(icons))
 page = page.replace("__BUNDLE__", base64.b64encode(archive(files)).decode())
 (out / "index.html").write_text(page)

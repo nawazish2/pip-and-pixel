@@ -32,32 +32,16 @@ main button *{pointer-events:none}main button{font-size:14px}article p{font-size
 #copyCode,#fileCode{border-radius:50px;background:var(--ink);color:white;font-size:14px;padding:13px 17px}#fileCode{background:#edf1ff;color:var(--blue)}#dismiss{padding:8px}
 #interactions{scroll-margin-top:20px}#sourceDialog p:last-child{font-size:13px}
 @media(max-width:780px){#demos{grid-template-columns:1fr;gap:22px}.try{height:110px}.demo p{margin:10px 0 2px;text-align:left}#interactions{margin:26px 0}.links{gap:10px}#sourceDialog .row{flex-wrap:wrap}}
-</style><body id=top><header><a class=brand href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="#315de1"><path d="M18 9C23-7 40 7 27 16C45 18 33 38 21 26C21 43 0 34 11 21C-6 24 0 2 14 12Q11 0 18 9Z"/><circle cx="18" cy="18" r="4" fill="#fffdf7"/></svg>Pip & Pixel</a><div class=links><a href="#library">Icons</a><a href="#interactions">Interactions</a><a href="#journal">Design notes</a><a href="#guide">How to use</a></div><a id=pack href="Pip-and-Pixel.zip" download>Download preview <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></header>
-<div class=hero><article><h1>Icons with a<br>little <em>character.<svg viewBox="0 0 300 19"><path d="M3 15Q113 -1 294 8Q202 4 129 15" fill="none" stroke="#3462e6" stroke-width="4" stroke-linecap="round"/></svg></em></h1><p>50 SVG icons and 3 interactive examples.<br> Public preview · Reuse terms pending</p></article><button id=scene aria-label="Play the hillside illustration">
-<svg viewBox="0 0 510 285" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<defs><clipPath id=window><path d="M52 234Q18 190 66 148C65 74 137 39 206 54C268 -2 363 30 383 78C480 78 512 185 441 231Q243 266 52 234Z"/></clipPath></defs>
-<g clip-path="url(#window)">
-<path fill="#d8e9ff" stroke="none" d="M0 0H510V280H0Z"/>
-<g id=sun transform="translate(302 110)"><g stroke-width="3.5"><path d="M0-53v-14M0 53v14M53 0h14M-53 0h-14M37-37l10-10M-37-37l-10-10M37 37l10 10M-37 37l-10 10M20-50l5-11M-20-50l-5-11M50-20l11-5M-50-20l-11-5M50 20l11 5M-50 20l-11 5M20 50l5 11M-20 50l-5 11"/></g>
-<circle r="42" fill="#ffcf54"/><g id=eyes stroke-width="5"><path d="M-17-5v5M2-6v5"/></g><path d="M-15 11q10 12 22-1" stroke-width="3.5"/><path stroke="#f1874c" stroke-width="6" d="M-29 6h5M12 5h5"/></g>
-<g id=cloud fill="#fffdf7"><path d="M112 112C84 110 95 86 113 88C118 61 158 61 166 84C195 76 206 104 186 108Z"/><path d="M358 135C346 126 357 116 370 116C374 96 401 93 409 111Q435 109 431 129Z"/></g>
-<path fill="#aac984" d="M18 219Q100 129 178 156T313 186Q389 139 508 144V272H0Z"/>
-<path fill="#5280ee" d="M20 249Q95 210 228 194T513 180L501 275H20Z"/>
-<path fill="#cedf91" d="M-20 165Q154 153 382 263H0Z"/>
-<path d="M143 201l-5-8m11 6 3-8M384 165l-3-5m8 4 3-6M223 225l-4-6m10 5 2-7"/>
-<path stroke="#faf8ed" d="M335 216q28-6 57-5m-28 10 12-1M413 193l18-1"/>
-</g>
-<path d="M49 234q183 31 394-3"/>
-<g id=flower stroke-width="3.2"><path d="M89 240Q100 213 84 177"/><path fill="#82b568" d="M93 228q3-33 35-32-4 27-35 32ZM93 236Q59 234 56 207Q87 206 93 236Z"/>
-<path fill="#fffdf7" d="M66 148C47 126 80 104 90 134C103 104 137 134 111 151C145 152 130 193 104 174C112 207 69 207 78 177C55 202 31 167 61 160Q40 147 66 148Z"/>
-<circle cx="88" cy="156" r="14" fill="#ffbf51"/></g>
-<path d="M191 131q7-4 14 3 2-9 13-10M204 110q5-2 9 2 2-6 8-7"/>
-<path fill="#ffb097" d="M423 36Q424 56 441 58Q425 59 423 79Q420 59 404 58Q421 56 423 36Z"/>
-<path fill="#ffcf54" d="M30 76Q31 90 42 91Q31 93 30 106Q28 93 17 91Q28 89 30 76Z"/>
-<path d="M461 104v16m-8-8h16M122 26v12m-6-6h12"/>
-</svg></button>
-</div>
-<section id="interactions"><div class="row line"><h2>Microinteractions</h2><span>HTML + CSS + JS</span></div><div id="demos"><article class="demo"><div class="try" style="background:#fde3e3"><style>
+__WORKSHOP_CSS__</style><body id=top>
+<header><a class=brand href="#top"><svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path fill="#ffcc42" d="M7 14C-1 7 11 0 15 9C18-2 29 4 24 12C36 12 32 25 25 23C29 34 15 36 14 27C7 36-2 26 6 21Q-3 16 7 14Z"/><path fill="#7199ff" d="M25 15H39V19H44V32H40V36H25V32H21V19H25Z"/><path d="M12 14v5M18 14v5M29 22v5M35 22v5"/></svg>Pip &amp; Pixel</a>
+<div class=links><a href="#library">Icons</a><a href="#motion">Motion</a><a href="#interactions">Interactions</a><a href="#journal">Design notes</a></div>
+<div class=actions><a class=gh aria-label="GitHub repository" href="https://github.com/nawazish2/pip-and-pixel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21"/></svg><span>GitHub</span></a>
+<a id=pack href="Pip-and-Pixel.zip" download="Pip-and-Pixel.zip">Download ZIP</a></div></header>
+<div id=banner><article><h1>Pip <em>&amp;</em> Pixel</h1><p>Playful icons and tiny interactions<br>for everyday interfaces.</p></article><button id=scene aria-label="Make Pip and Pixel jump">__MEADOW__</button></div>
+<div id=workshop>
+<section id="icons"><div class="row line" id=iconHeading><h2>Icon library</h2><span id=total aria-live=polite></span></div>
+<div class="row tools" id=tools><div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search placeholder="Search 50 icons…" aria-label="Search icons" id=q><kbd>/</kbd></div><label>Stroke <select id=weight><option>1</option><option>1.5</option><option selected>1.75</option><option>2</option><option>2.5</option></select></label><label>Color <input type=color id=ink value="#19233b"></label><button id=reset title="Reset filters and appearance" aria-label="Reset filters and appearance"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button id=book aria-label="Saved icons" title="Saved icons" aria-pressed=false><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4L19 3V21L12 16 5 21Z"/></svg><span>Saved</span></button></div><nav></nav><main></main></section><section id="motion" hidden><div class="row line"><h2>Icons in motion</h2><button id=again><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Play all</button></div><div id=strip></div><details id=extras><summary>Three more in motion</summary><div id=bonus></div></details>
+</section><section id="interactions"><div class="row line"><h2>Microinteractions</h2><span>HTML + CSS + JS</span></div><div id="demos"><article class="demo"><div class="try" style="background:#fde3e3"><style>
 .F-like {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}
 .F-like:focus-visible {outline:3px solid #315de1;outline-offset:5px}
 .F-like svg {width:23px;height:23px;flex:none}
@@ -158,15 +142,12 @@ main button *{pointer-events:none}main button{font-size:14px}article p{font-size
    }, 1800)
  }
 })()
-</script></div><p>Copy the Camera SVG. A check appears when the clipboard is ready.</p><button class="sourceBtn" data-demo="copy" aria-label="View Copy SVG code">View code</button></article></div></section><div class="row line"><h2>Signature ten</h2><button id=again><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Play all</button></div><div id=strip></div><details id=extras><summary>Three more in motion</summary><div id=bonus></div></details>
-<div class="row line" id=library><h2>Icon library</h2><span id=total aria-live=polite></span></div>
-<div class="row tools"><div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search placeholder="Search icons…" aria-label="Search icons" id=q><kbd>/</kbd></div><label>Stroke <select id=weight><option>1</option><option>1.5</option><option selected>1.75</option><option>2</option><option>2.5</option></select></label><label>Color <input type=color id=ink value="#19233b"></label><button id=reset>Reset</button></div><nav></nav><main></main><section id=journal><h2>Design notes</h2>
+</script></div><p>Copy the Camera SVG. A check appears when the clipboard is ready.</p><button class="sourceBtn" data-demo="copy" aria-label="View Copy SVG code">View code</button></article></div></section><section id=journal><h2>Design notes</h2>
 <details><summary>04 &nbsp; When should a button say “Done”?</summary><p>Try Like, Save and Copy SVG, then refresh the page. Like resets because the example only holds its state while the page is open. Save reads from this browser’s local storage, so its ribbon stays filled when storage is available.</p><p>Copy has a different job. It waits until the browser confirms the clipboard write, shows a check for 1.8 seconds, then offers the action again. If the browser blocks access, you can copy the SVG manually.</p><a href="#interactions" style="display:inline-block;color:var(--blue);margin-bottom:20px">Try the three controls</a></details><details id=signature><summary>03 &nbsp; How small can a detail go?</summary><p>Compare the same ten drawings at three sizes. Look for the gap under the cup and the open space inside the camera. Change the stroke above to compare weights, or select a name to inspect it.</p><div id=sizes></div><p>The drawings share a 24-unit grid, rounded ends and a 1.75-unit stroke. A slight rise to the right ties the bookmark, tray and sliders together. The motion plays once, then returns to the original outline.</p></details>
 <details id=tilt><summary>02 &nbsp; What ties these three shapes together?</summary><div id=marks></div><p>Follow the top edge of the folder pocket, the plant pot and the coffee cup. Each rises a little to the right. It’s a small way to make everyday objects feel like they belong on the same desk.</p><p>Try the icons at 16 px. Does the tilt still feel intentional? I’d love to know which one you’d straighten.</p></details>
 <details id=note><summary>01 &nbsp; Does an envelope need every fold?</summary><aside><small>MAIL STUDY</small><div id=folds></div><button id=simple aria-label="Play mail animation"></button></aside><p>Look at the two lower corners. In A, the seams meet the flap and make two dark spots. In B, the flap alone suggests a closed envelope. I chose B to leave more space inside the shape.</p><p id=compare></p><p>Try covering the labels. Which would you recognize faster in a toolbar? Try the same comparison at a different size.</p></details>
 <details id=guide><summary>Using Pip & Pixel in your project</summary><p>Pip & Pixel is a public preview. You can inspect the SVGs and try them locally. Reuse terms are still undecided.</p><p>Animated SVGs play once when loaded and honor reduced motion. Choose a static SVG for a design editor. For a design file, download an SVG and drag it onto the canvas. For a website, paste the SVG directly into your HTML. The default stroke follows the text color. Choosing a color sets a fixed stroke. Reset restores the default.</p><p>For an icon beside a visible label, add <code>aria-hidden="true"</code> to the SVG. For an icon-only button, give the button a label such as <code>aria-label="Search"</code>.</p></details>
-<details><summary>Suggest an icon or a change</summary><p>What were you trying to do? Mention the icon, its size and what you expected to see. Here’s a prompt you can copy when sharing feedback.</p><textarea readonly id=prompt>In my ___, I needed an icon for ___. At ___ px, the ___ icon looked like ___. I’d change ___.</textarea><button id=feedback>Copy feedback prompt</button></details></section><footer>24 × 24 grid · Preview · License pending <a href="#top">Back to top</a></footer>
-<dialog aria-labelledby=title><div class=row><h2 id=title></h2><button id=closeBtn aria-label=Close>✕</button></div><figure></figure><div id=choice class=row><label><input type=checkbox id=animated> Animated SVG</label><button id=replay>↻ Replay</button></div><p id=explain></p><div id=samples></div><textarea readonly aria-label="SVG code"></textarea><div class=row><button id=copy>Copy SVG</button><button id=save>Download SVG</button></div><small style="display:block;margin-top:14px;color:#596375">Preview only · Reuse terms pending</small></dialog><dialog id="sourceDialog" aria-labelledby="sourceTitle"><div class="row line"><h2 id="sourceTitle"></h2><button id="dismiss" aria-label="Close code">✕</button></div><p>Paste this snippet into an HTML page. No dependencies required.</p><textarea id="snippet" readonly spellcheck="false" aria-label="Component code"></textarea><div class=row><button id="copyCode">Copy code</button><a id="fileCode" download>Download HTML</a></div><p>Preview only · Reuse terms pending</p></dialog>
+<details><summary>Suggest an icon or a change</summary><p>What were you trying to do? Mention the icon, its size and what you expected to see. Here’s a prompt you can copy when sharing feedback.</p><textarea readonly id=prompt>In my ___, I needed an icon for ___. At ___ px, the ___ icon looked like ___. I’d change ___.</textarea><button id=feedback>Copy feedback prompt</button></details></section></div><footer><span>Public preview · Reuse terms pending</span><a href="#guide">How to use</a><a href="https://github.com/nawazish2/pip-and-pixel/issues">Suggest an icon</a></footer><dialog aria-labelledby=title><div class=row><h2 id=title></h2><button id=closeBtn aria-label=Close>✕</button></div><figure></figure><div id=choice class=row><label><input type=checkbox id=animated> Animated SVG</label><button id=replay>↻ Replay</button></div><p id=explain></p><div id=samples></div><textarea readonly aria-label="SVG code"></textarea><div class=row><button id=copy>Copy SVG</button><button id=save>Download SVG</button></div><small style="display:block;margin-top:14px;color:#596375">Preview only · Reuse terms pending</small></dialog><dialog id="sourceDialog" aria-labelledby="sourceTitle"><div class="row line"><h2 id="sourceTitle"></h2><button id="dismiss" aria-label="Close code">✕</button></div><p>Paste this snippet into an HTML page. No dependencies required.</p><textarea id="snippet" readonly spellcheck="false" aria-label="Component code"></textarea><div class=row><button id="copyCode">Copy code</button><a id="fileCode" download>Download HTML</a></div><p>Preview only · Reuse terms pending</p></dialog>
 <script>
 const icons=__ICON_DATA__, $=s=>document.querySelector(s), grid=$('main'),modal=$('dialog'),code=$('dialog textarea'), pieces=__PIECES__
 
@@ -206,7 +187,25 @@ document.querySelectorAll('a[href="#guide"]').forEach(a=>a.onclick=()=>$(a.hash)
 $('#feedback').onclick=async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#feedback').textContent='Copied'}catch{$('#prompt').select();$('#feedback').textContent='Press ⌘C or Ctrl+C'}}
 $('#scene').onclick=()=>play($('#scene'))
 $('#scene').onpointerenter=e=>{if(e.pointerType==='mouse')play($('#scene'))}
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!sourcePanel.open&&!modal.open&&e.target!==$('#q')){e.preventDefault();$('#q').focus()}})
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!sourcePanel.open&&!modal.open&&e.target!==$('#q')){e.preventDefault();location.hash='library';switchView();$('#q').focus()}})
+const pins=new Set()
+try{for(const key of JSON.parse(localStorage.getItem('pip-pixel:icons')||'[]'))pins.add(key)}catch{}
+let savedOnly=false
+$('#book').onclick=()=>{savedOnly=!savedOnly;render()}
+function switchView(){
+ const hash=location.hash.slice(1)
+ const route=['guide','note','tilt','signature'].includes(hash)?'journal':['journal','interactions','motion'].includes(hash)?hash:'library'
+ for(const id of ['icons','motion','interactions','journal'])$('#'+id).hidden=(id==='icons'?'library':id)!==route
+ for(const link of document.querySelectorAll('.links a')){
+ const active=link.hash==='#'+route
+ link.classList.toggle('active',active)
+ if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')
+ }
+ if(['guide','note','tilt','signature'].includes(hash)){$('#'+hash).open=true;$('#'+hash).scrollIntoView()}
+ else scrollTo(0,0)
+}
+window.addEventListener('hashchange',switchView)
+switchView()
 let category='All',color='currentColor'
 function show(name,svg,moving=false){
  const item=pieces[name]
@@ -259,20 +258,39 @@ function strip(run=false){
 $('#again').onclick=()=>strip(true)
 function render(){
  strip()
+ $('#book').setAttribute('aria-pressed',savedOnly)
+ $('#book span').textContent=pins.size?'Saved ('+pins.size+')':'Saved'
  grid.replaceChildren()
  for(const b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===category)
  for(const [name,cat,raw] of icons){
+ if(savedOnly&&!pins.has(name))continue
  if(category!=='All'&&category!==cat||!(name+' '+cat+' '+(tags[name]||'')).toLowerCase().includes($('#q').value.trim().toLowerCase()))continue
  const svg=raw.replace('1.75" stroke-linecap',$('#weight').value+'" stroke-linecap').replace('currentColor',color)
  const b=document.createElement('button');function paint(move){b.innerHTML=(move&&pieces[name]?custom(pieces[name][1]):preview(name,svg))+'<span>'+name+'</span>';b.firstChild.style.color='#19233b';if(move&&!pieces[name])play(b)}
- paint(false);b.onpointerenter=b.onfocus=()=>paint(true);b.onclick=()=>show(name,svg);grid.append(b)
+ paint(false);b.onpointerenter=b.onfocus=()=>paint(true);b.onclick=()=>show(name,svg);b.className='open'
+ const cell=document.createElement('div');cell.className='iconcell'
+ const pin=document.createElement('button');pin.className='pin'
+ pin.innerHTML=$('#book svg').outerHTML
+ const updatePin=()=>{
+ pin.setAttribute('aria-pressed',pins.has(name))
+ pin.setAttribute('aria-label','Save '+name)
+ pin.title=pins.has(name)?'Remove from saved':'Save on this device'
+ }
+ updatePin()
+ pin.onclick=()=>{
+ if(pins.has(name))pins.delete(name);else pins.add(name)
+ try{localStorage.setItem('pip-pixel:icons',JSON.stringify([...pins]))}catch{}
+ if(savedOnly){render();$('#book').focus()}else{updatePin();$('#book span').textContent=pins.size?'Saved ('+pins.size+')':'Saved'}
+ }
+ cell.append(b,pin);grid.append(cell)
  }
  $('#total').textContent=grid.childElementCount+' of '+icons.length
- if(!grid.childElementCount)grid.innerHTML='<p style="grid-column:1/-1">No matches. Try another term or reset the filters.</p>'
+ if(savedOnly&&!pins.size)grid.innerHTML='<p style="grid-column:1/-1">Use the bookmark on any icon to save it here. Select Saved again to see all icons.</p>'
+ else if(!grid.childElementCount)grid.innerHTML='<p style="grid-column:1/-1">No matches. Try another term or reset the filters.</p>'
 }
 $('#pack').href='data:application/zip;base64,__BUNDLE__'
 $('#q').oninput=$('#weight').onchange=render
 $('#ink').oninput=e=>{color=e.target.value;render()}
-$('#reset').onclick=()=>{category='All';color='currentColor';$('#ink').value='#19233b';$('#q').value='';$('#weight').value='1.75';render()}
+$('#reset').onclick=()=>{savedOnly=false;category='All';color='currentColor';$('#ink').value='#19233b';$('#q').value='';$('#weight').value='1.75';render()}
 render()
 </script></html>
