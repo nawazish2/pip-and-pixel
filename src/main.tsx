@@ -29,13 +29,14 @@ const pages = {
   library: "Icons",
   motion: "Motion",
   interactions: "Interactions",
-  journal: "Design notes",
+  journal: "Design",
+  mcp: "MCP & Agents",
   docs: "Docs",
 };
 type Page = keyof typeof pages | "home";
 const current = (): Page => {
   const p = location.hash.slice(1);
-  if (p === "agents" || p === "mcp") return "docs";
+  if (p === "agents" || p === "mcp") return "mcp";
   if (!p || p === "home" || p === "campfire" || p === "playground")
     return "home";
   return Object.hasOwn(pages, p)
@@ -850,15 +851,7 @@ function App() {
                 aria-current={page === key ? "page" : undefined}
                 href={"#" + key}
               >
-                {key === "journal" ? (
-                  <>
-                    <span>
-                      <span className="long-note">Design </span>Notes
-                    </span>
-                  </>
-                ) : (
-                  n
-                )}
+                {n}
               </a>
             ))}
           </nav>
@@ -1091,7 +1084,9 @@ function App() {
               </div>
             </>
           ) : page === "docs" ? (
-            <Docs Copy={Copy} />
+            <Docs Copy={Copy} section="docs" />
+          ) : page === "mcp" ? (
+            <Docs Copy={Copy} section="mcp" />
           ) : page === "journal" ? (
             <Journal key={location.hash} />
           ) : (

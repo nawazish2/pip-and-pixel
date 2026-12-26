@@ -1,7 +1,7 @@
 footer.campground {
-  color: #fff9e9;
+  color: #f8fafc;
   position: relative;
-  background: #121f37;
+  background: #0f172a;
   border: 0;
   padding: 0;
   overflow: hidden;
@@ -11,10 +11,10 @@ footer.campground {
   position: relative;
   background: linear-gradient(
     180deg,
-    #111b3a 0%,
-    #223364 51%,
-    #395189 79%,
-    #121f37 98%
+    #0e172e 0%,
+    #1d2e5a 52%,
+    #31487c 80%,
+    #0f172a 98%
   );
   isolation: isolate;
 }
@@ -34,11 +34,11 @@ footer.campground {
       176px,
     radial-gradient(circle at 20% 10%, #769fe3 1px, transparent 1.4px) 0 0/93px
       127px;
-  opacity: 0.63;
+  opacity: 0.6;
   mask-image: linear-gradient(#000 35%, transparent 98%);
 }
 .skyline:after {
-  background: #121f37;
+  background: #0f172a;
   clip-path: polygon(
     0 78%,
     5% 84%,
@@ -56,14 +56,14 @@ footer.campground {
   display: grid;
   grid-template-columns: 44% 56%;
   align-items: center;
-  min-height: 340px;
-  padding-top: 20px;
+  min-height: 310px;
+  padding-top: 16px;
 }
 .camp {
   align-self: end;
   position: relative;
-  width: 113%;
-  left: -5%;
+  width: 112%;
+  left: -4%;
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
@@ -81,52 +81,59 @@ footer.campground {
   position: relative;
   z-index: 1;
   justify-self: start;
-  padding: 40px 0 64px;
+  padding: 36px 0 56px;
 }
 .signoff h2 {
-  font-size: clamp(44px, 6vw, 72px);
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  font-weight: 540;
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  font-weight: 700;
   white-space: nowrap;
 }
 .signoff em {
-  margin-inline: 0.03em;
+  margin-inline: 0.04em;
   color: #ffda75;
-  font-weight: 440;
+  font-weight: 600;
 }
 
 .signoff p {
-  color: #e1e9ff;
-  margin: 12px 0 24px;
+  color: #cbd5e1;
+  margin: 10px 0 20px;
 }
 .wish {
   background: #ffda75;
+  color: #0f172a;
   border: 0;
+  box-shadow: 0 2px 10px rgba(255, 218, 117, 0.25);
 }
 .wish:hover {
   background: #ffe69f;
+  color: #0f172a;
 }
 .up {
-  background: transparent;
-  color: white;
-  border-color: #ffffff4d;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
 }
 .footnav {
   display: grid;
   grid-template-columns: repeat(3, 1fr) auto;
   gap: 16px;
-  padding: 40px 0;
+  padding: 36px 0;
   font-size: var(--action);
 }
 .footnav > div {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
 }
 .footnav strong {
-  color: #adc4ed;
+  color: #94a3b8;
+}
+.footnav a {
+  color: #e2e8f0;
 }
 .campground a:hover,
 .up:hover {
@@ -137,12 +144,13 @@ footer.campground {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  border-top: 1px solid #ffffff26;
-  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
   font-size: var(--label);
-  color: #cfdbef;
+  color: #94a3b8;
 }
 .credits a {
+  color: #cbd5e1;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -243,13 +251,13 @@ footer.campground {
 @media (max-width: 900px) {
   .footnav,
   .footnav > div {
-    gap: 18px;
+    gap: 16px;
   }
   .signoff p {
     max-width: 300px;
   }
   .camp {
-    width: 119%;
+    width: 118%;
     left: -8%;
   }
   .dusk {
@@ -263,7 +271,7 @@ footer.campground {
   .dusk {
     display: flex;
     flex-direction: column;
-    padding: 44px 0 0;
+    padding: 40px 0 0;
   }
   .camp {
     width: 112%;
@@ -295,6 +303,6 @@ footer.campground {
     display: none;
   }
   .skyline {
-    background: linear-gradient(#111b3a, #24396a 75%, #121f37 98%);
+    background: linear-gradient(#0e172e, #203463 75%, #0f172a 98%);
   }
 }

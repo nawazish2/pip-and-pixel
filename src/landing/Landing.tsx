@@ -19,12 +19,24 @@ const samples = [
   "Folder",
   "Search",
 ].map(lookup);
+
+const motionShowcase = [
+  { name: "Heart", note: "Double beat" },
+  { name: "Notification", note: "Bell swing" },
+  { name: "Coffee", note: "Rising steam" },
+  { name: "Search", note: "Lens scan" },
+  { name: "Camera", note: "Shutter blink" },
+  { name: "Moon", note: "Twinkle orbit" },
+].map((entry) => ({ ...entry, item: lookup(entry.name) }));
+
+const mcpCmd = "npm run --silent mcp:config";
+
 function Arrow({ down = false }: { down?: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      width="20"
-      height="20"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -37,6 +49,7 @@ function Arrow({ down = false }: { down?: boolean }) {
     </svg>
   );
 }
+
 function Character({ name, src }: { name: string; src: string }) {
   const [jump, setJump] = useState(0);
   return (
@@ -54,6 +67,7 @@ function Character({ name, src }: { name: string; src: string }) {
     </button>
   );
 }
+
 export function Landing({
   opt,
   update,
@@ -74,9 +88,20 @@ export function Landing({
   const [run, replay] = useState(0);
   const [hover, show] = useState("");
   const [mode, setMode] = useState("SVG");
+  const [motionRuns, setMotionRuns] = useState<Record<string, number>>({});
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [copiedDemo, setCopiedDemo] = useState(false);
+
   const svg = format(item, opt, motion);
+  const staticSvg = format(item, opt, false);
+
+  const replayMotion = (name: string) =>
+    setMotionRuns((prev) => ({ ...prev, [name]: (prev[name] || 0) + 1 }));
+
   return (
     <main className="landing">
+      {/* 1. Hero */}
       <section className="frontispiece">
         <div
           className="scenery"
@@ -88,23 +113,18 @@ export function Landing({
         <Character name="Pip" src={pip} />
         <Character name="Pixel" src={pixel} />
         <div className="pitch">
+          <div className="eyebrow">
+            <span className="eyebrow-dot" aria-hidden="true" />
+            <span>50 SVGs · 13 animations · MCP ready</span>
+          </div>
           <h1>
             Little icons.
             <br />
-            Big{" "}
-            <em>
-              personality.
-              <svg viewBox="0 0 500 26" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M4 20C111-2 399-8 496 16Q501 21 489 20C356 7 169 10 6 25Q-4 25 4 20Z"
-                />
-              </svg>
-            </em>
+            Big <em>personality</em>
           </h1>
           <p>
-            50 SVG icons and 13 animations. Adjust the details,
-            <br className="wide-break" /> then copy the SVG or JSX.
+            Handcrafted SVG icons with smooth motion. Tune size, stroke, and
+            color, then copy clean SVG or JSX.
           </p>
           <div className="launch">
             <a href="#library">
@@ -125,18 +145,44 @@ export function Landing({
                 });
               }}
             >
-              Try it out <Arrow down />
+              Try playground <Arrow down />
             </a>
           </div>
         </div>
       </section>
+
+      {/* Spec strip */}
+      <div className="spec-strip">
+        <div className="shell spec-items">
+          <span>
+            <strong>50</strong> static SVGs
+          </span>
+          <span>
+            <strong>13</strong> CSS animations
+          </span>
+          <span>
+            <strong>24×24</strong> optical grid
+          </span>
+          <span>
+            <strong>0</strong> runtime deps
+          </span>
+          <span>
+            <strong>MCP</strong> stdio + llms.txt
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Interactive SVG Playground */}
       <section className="workbench shell" aria-labelledby="playground">
-        <div className="bench-heading">
-          <h2 ref={play} tabIndex={-1} id="playground">
-            Icon playground
-          </h2>
-          <a href="#library">
-            View all 50 <Arrow />
+        <div className="section-head">
+          <div>
+            <span className="section-kicker">Interactive SVG</span>
+            <h2 ref={play} tabIndex={-1} id="playground">
+              Icon playground
+            </h2>
+          </div>
+          <a className="section-link" href="#library">
+            Browse all 50 icons <Arrow />
           </a>
         </div>
         <div className="samples" role="group" aria-label="Choose a drawing">
@@ -192,12 +238,23 @@ export function Landing({
               dangerouslySetInnerHTML={{ __html: svg }}
             />
             <div className="board-bottom">
-              <span>3× preview</span>
+              <span className="scale-readout">
+                <span
+                  className="actual-icon"
+                  aria-hidden="true"
+                  style={{
+                    width: Math.min(opt.size, 24),
+                    height: Math.min(opt.size, 24),
+                  }}
+                  dangerouslySetInnerHTML={{ __html: staticSvg }}
+                />
+                <span>{opt.size}px · 3× stage</span>
+              </span>
               {motion && (
                 <button onClick={() => replay(run + 1)}>
                   <svg
-                    width="16"
-                    height="16"
+                    width="14"
+                    height="14"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -246,83 +303,226 @@ export function Landing({
           </div>
         </div>
       </section>
-      <section className="handbook">
-        <div className="shell chapters">
-          <div>
-            <h2>
-              Inside the <em>workshop.</em>
-            </h2>
-            <p>
-              See how the icons move, what happens on a click, and how to put
-              them in your own interface.
-            </p>
-            <svg
-              className="sketch"
-              aria-hidden="true"
-              viewBox="0 0 350 78"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path
-                strokeDasharray="4 8"
-                d="M4 53Q57-7 109 43T173 33T145 38Q156 76 246 43"
-              />
-              <g transform="translate(250 32) rotate(-15)">
-                <path fill="#ffcd46" d="M0 13L22 3H93V25H22Z" />
-                <path fill="#ffcfac" d="M0 13L22 3L19 10L22 14L19 19L22 25Z" />
-                <path fill="#ff927e" d="M78 3H93Q106 14 93 25H78Z" />
-                <path d="M72 3V25M22 14H71M7 10V16" />
-              </g>
-            </svg>
+
+      {/* 3. SVG Motion Section */}
+      <section className="land-section motion-band" aria-labelledby="motion-sec">
+        <div className="shell">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">SVG motion</span>
+              <h2 id="motion-sec">Pure CSS motion, zero JS overhead</h2>
+              <p className="section-sub">
+                Self-contained animated SVGs that play cleanly and respect{" "}
+                <code>prefers-reduced-motion</code>. Click any tile to replay.
+              </p>
+            </div>
+            <a className="section-link" href="#motion">
+              Explore all 13 <Arrow />
+            </a>
           </div>
-          <div>
-            {[
-              [
-                "motion",
-                "Heart",
-                "Motion studies",
-                "13 animated SVGs with reduced-motion support.",
-              ],
-              [
-                "interactions",
-                "Bookmark",
-                "Interactions",
-                "Try the Like, Save, and Copy buttons.",
-              ],
-              [
-                "docs",
-                "Folder",
-                "Developer guide",
-                "Copy HTML and React examples or query the JSON registry.",
-              ],
-              [
-                "mcp",
-                "Layers",
-                "Local MCP server",
-                "Search and retrieve icons from a coding assistant.",
-              ],
-              [
-                "journal",
-                "Pen tool",
-                "Design notes",
-                "Explore stroke weight, optical size, and small details.",
-              ],
-            ].map(([key, icon, title, desc]) => (
-              <a key={key} href={"#" + key}>
-                <span
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: lookup(icon).raw }}
-                />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
+          <div className="motion-showcase">
+            {motionShowcase.map(({ name, note, item: mItem }) => (
+              <button
+                key={name}
+                type="button"
+                className="motion-card"
+                onClick={() => replayMotion(name)}
+                aria-label={`Replay ${name} animation`}
+              >
+                <div
+                  className="motion-stage"
+                  style={{ backgroundColor: mItem.tint || "#e9efff" }}
+                >
+                  <span
+                    className="motion-glyph"
+                    key={name + (motionRuns[name] || 0)}
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: mItem.motion! }}
+                  />
+                  <span className="replay-pill" aria-hidden="true">
+                    ↻
+                  </span>
                 </div>
-                <Arrow />
-              </a>
+                <div className="motion-meta">
+                  <strong>{name}</strong>
+                  <span>{note}</span>
+                </div>
+              </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Design System & Interactions Section */}
+      <section className="land-section" aria-labelledby="design-sec">
+        <div className="shell">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">Design &amp; interactions</span>
+              <h2 id="design-sec">Drawn on a strict optical grid</h2>
+              <p className="section-sub">
+                Consistent geometry across every icon, paired with ready-to-use
+                interactive button patterns.
+              </p>
+            </div>
+          </div>
+          <div className="bento-two">
+            <div className="bento-card">
+              <div className="bento-visual grid-anatomy" aria-hidden="true">
+                <div className="keyline-frame">
+                  <svg className="keyline-guides" viewBox="0 0 96 96" fill="none">
+                    <rect x="8" y="8" width="80" height="80" rx="8" stroke="rgba(37,83,212,0.22)" strokeDasharray="3 3" />
+                    <circle cx="48" cy="48" r="36" stroke="rgba(37,83,212,0.18)" strokeDasharray="3 3" />
+                    <path d="M48 0V96M0 48H96" stroke="rgba(37,83,212,0.12)" />
+                  </svg>
+                  <span
+                    className="anatomy-icon"
+                    dangerouslySetInnerHTML={{ __html: lookup("Compass").raw }}
+                  />
+                </div>
+                <div className="anatomy-tags">
+                  <code>24×24</code>
+                  <code>1.75px</code>
+                  <code>round</code>
+                </div>
+              </div>
+              <div className="bento-body">
+                <h3>Design notes</h3>
+                <p>
+                  Read how stroke weights, optical padding, and rounded
+                  terminals keep all 50 drawings balanced next to UI text.
+                </p>
+                <a className="section-link" href="#journal">
+                  Read design notes <Arrow />
+                </a>
+              </div>
+            </div>
+
+            <div className="bento-card">
+              <div className="bento-visual micro-stage">
+                <button
+                  type="button"
+                  className={"micro-pill" + (liked ? " is-liked" : "")}
+                  onClick={() => setLiked((v) => !v)}
+                >
+                  <span
+                    className="micro-ic"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: lookup("Heart").raw }}
+                  />
+                  {liked ? "Liked" : "Like"}
+                </button>
+                <button
+                  type="button"
+                  className={"micro-pill" + (saved ? " is-saved" : "")}
+                  onClick={() => setSaved((v) => !v)}
+                >
+                  <span
+                    className="micro-ic"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: lookup("Bookmark").raw }}
+                  />
+                  {saved ? "Saved" : "Save"}
+                </button>
+                <button
+                  type="button"
+                  className={"micro-pill" + (copiedDemo ? " is-copied" : "")}
+                  onClick={() => {
+                    setCopiedDemo(true);
+                    setTimeout(() => setCopiedDemo(false), 1400);
+                  }}
+                >
+                  <span
+                    className="micro-ic"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{
+                      __html: lookup(copiedDemo ? "Check" : "Copy").raw,
+                    }}
+                  />
+                  {copiedDemo ? "Copied" : "Copy SVG"}
+                </button>
+              </div>
+              <div className="bento-body">
+                <h3>Button interactions</h3>
+                <p>
+                  Try working Like, Save, and Copy buttons with springy icon
+                  feedback, then inspect or download their standalone HTML.
+                </p>
+                <a className="section-link" href="#interactions">
+                  Open interactions <Arrow />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. MCP, Agentic & Docs Section */}
+      <section className="land-section" aria-labelledby="mcp-sec">
+        <div className="shell">
+          <div className="agentic-band">
+            <div className="agentic-copy">
+              <span className="agentic-badge">MCP &amp; Agentic</span>
+              <h2 id="mcp-sec">Built for coding agents and local MCP</h2>
+              <p>
+                Connect your AI coding assistant directly to the library over
+                local stdio without an API key, or point any web-enabled agent
+                at <code>llms.txt</code> and <code>registry.json</code>.
+              </p>
+              <div className="agentic-actions">
+                <a className="primary" href="#mcp">
+                  Setup MCP server <Arrow />
+                </a>
+                <a className="agentic-ghost" href="#agents">
+                  Agent prompts
+                </a>
+                <a className="agentic-ghost" href="#docs">
+                  Developer docs
+                </a>
+              </div>
+            </div>
+            <div className="agentic-panel">
+              <div className="agentic-terminal">
+                <div className="term-bar">
+                  <span>mcp-stdio</span>
+                  <Copy value={mcpCmd} label="Copy command" />
+                </div>
+                <pre>
+                  <code>
+                    <span className="term-dim">$</span> {mcpCmd}
+                    {"\n"}
+                    <span className="term-ok">✓</span> search_icons{" "}
+                    <span className="term-dim">
+                      — query by keyword, category, motion
+                    </span>
+                    {"\n"}
+                    <span className="term-ok">✓</span> inspect_icon{" "}
+                    <span className="term-dim">
+                      — read viewBox, paths &amp; metadata
+                    </span>
+                    {"\n"}
+                    <span className="term-ok">✓</span> get_icon{" "}
+                    <span className="term-dim">
+                      — return tuned static or animated SVG
+                    </span>
+                  </code>
+                </pre>
+              </div>
+              <div className="agentic-links">
+                <a href="#docs">
+                  <strong>HTML &amp; React</strong>
+                  <span>Copy-paste components</span>
+                </a>
+                <a href="#mcp">
+                  <strong>MCP stdio</strong>
+                  <span>Zero-key local tools</span>
+                </a>
+                <a href="#agents">
+                  <strong>llms.txt</strong>
+                  <span>Public JSON registry</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

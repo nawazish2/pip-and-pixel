@@ -28,10 +28,17 @@ const pages = {
     "#ffedb5",
     "#8c4c11",
   ],
+  mcp: [
+    "MCP &",
+    "agents",
+    "Connect coding assistants over local stdio or query the public JSON registry.",
+    "#dbe4ff",
+    "#3730a3",
+  ],
   docs: [
     "Developer",
     "guide",
-    "Explore SVG and React examples, agent prompts, and MCP setup.",
+    "Copy clean HTML, React, and animated SVG snippets or query the registry.",
     "#d1eddd",
     "#16644e",
   ],
@@ -148,6 +155,7 @@ function Prop({ page }: { page: Section }) {
           <path d="m191 176 20 23m-11-11 94-92" />
         </g>
       );
+    case "mcp":
     case "docs":
       return (
         <g transform="rotate(-6 192 138)">
@@ -169,12 +177,12 @@ export function Chapter({ page }: { page: Section }) {
   return (
     <section
       className="chapter"
-      style={{ background: `color-mix(in srgb, ${tint} 72%, var(--paper))` }}
+      style={{ background: `color-mix(in srgb, ${tint} 52%, var(--paper))` }}
     >
       <div className="shell">
         <div>
           <h1>
-            {first} <em style={{ color: accent }}>{last}.</em>
+            {first} <em style={{ color: accent }}>{last}</em>
           </h1>
           <p>{description}</p>
         </div>

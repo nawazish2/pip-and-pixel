@@ -1,13 +1,15 @@
 .modes {
   display: flex;
-  gap: 24px;
+  gap: 8px;
   border-bottom: 1px solid var(--line);
 }
 .modes button {
   color: var(--muted);
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 12px;
   border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 500;
 }
 .modes button:hover,
 .modes [aria-pressed="true"] {
@@ -15,13 +17,46 @@
 }
 .modes [aria-pressed="true"] {
   border-color: currentColor;
+  font-weight: 600;
+}
+.mcp-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 24px 0 0;
+}
+.mcp-tool-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.mcp-tool-card code {
+  display: inline-block;
+  font-size: var(--meta);
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--wash);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.mcp-tool-card p {
+  margin-top: 8px;
+  font-size: var(--label);
+  line-height: 1.5;
+}
+@media (max-width: 800px) {
+  .mcp-tools-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .recipe,
 .guidance {
   display: grid;
-  grid-template-columns: minmax(300px, 0.76fr) minmax(0, 1.24fr);
-  gap: clamp(24px, 4vw, 64px);
-  padding: 36px 0;
+  grid-template-columns: minmax(280px, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding: 32px 0;
   border-bottom: 1px solid var(--line);
 }
 .sample,
@@ -40,7 +75,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
-  font: 600 var(--action)/1.4 var(--sans);
+  font: 500 var(--action)/1.4 var(--sans);
 }
 .sample select {
   width: 62%;
@@ -48,26 +83,27 @@
 .sample a,
 .guidance a {
   color: var(--blue);
-  font-weight: 600;
+  font-weight: 500;
 }
 .install .link {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .drawing,
 .paths {
-  border-radius: var(--radius);
-  margin-top: 20px;
+  border-radius: 12px;
+  margin-top: 18px;
+  border: 1px solid var(--line);
 }
 .drawing {
   display: grid;
   place-items: center;
-  height: 156px;
+  height: 150px;
   position: relative;
 }
 .drawing svg {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   overflow: visible;
 }
 .drawing button {
@@ -76,19 +112,21 @@
   bottom: 8px;
 }
 .paths {
-  padding: 16px;
+  padding: 14px 16px;
   background: var(--soft);
   font-size: var(--label);
 }
 .paths code {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   overflow-wrap: anywhere;
 }
 .docs .snippet {
   background: var(--code);
-  color: #f1f5ff;
+  color: #e2e8f0;
   border-radius: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 .snippet > div:first-child {
@@ -96,22 +134,30 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px var(--pad);
-  border-bottom: 1px solid #ffffff26;
-  font-size: var(--action);
+  padding: 10px 16px 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--mono);
+  font-size: var(--meta);
+  color: #cbd5e1;
   overflow-wrap: anywhere;
 }
 .snippet .primary {
   color: var(--ink);
   background: white;
+  border-color: transparent;
+  min-height: 32px;
   padding-inline: 12px;
+  font-size: var(--label);
+  box-shadow: none;
 }
 .snippet .primary:hover {
-  background: var(--wash);
+  background: #eff4ff;
+  color: var(--blue);
 }
 .snippet pre,
 .agent-copy {
-  padding: var(--pad);
+  padding: 20px;
   max-height: 360px;
   overflow: auto;
   white-space: pre-wrap;
@@ -120,24 +166,24 @@
 .agent-copy p {
   font: 400 var(--label)/1.7 var(--mono);
   color: inherit;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .agent-copy a {
   font-size: var(--action);
-  color: #ffdd88;
+  color: #fde08d;
   margin-right: 16px;
 }
 .agent-copy a:hover {
   text-decoration: underline;
 }
 .string {
-  color: #a9e5c6;
+  color: #86efac;
 }
 .tag {
-  color: #ffd493;
+  color: #fcd34d;
 }
 .keyword {
-  color: #d2beff;
+  color: #c4b5fd;
 }
 .guidance {
   grid-template-columns: repeat(3, 1fr);
@@ -152,7 +198,7 @@
     gap: 24px;
   }
   .modes {
-    gap: 8px;
+    gap: 4px;
     justify-content: space-between;
   }
 }
@@ -168,8 +214,9 @@
   }
   .modes button {
     border: 0;
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 0;
+    margin-bottom: 0;
   }
   .modes [aria-pressed="true"] {
     background: white;

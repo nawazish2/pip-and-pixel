@@ -1,20 +1,13 @@
 @font-face {
-  font-family: DM;
-  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-@font-face {
-  font-family: Fraunces;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2");
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: Fraunces;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2");
-  font-weight: 100 900;
-  font-style: italic;
+  font-family: "Plus Jakarta Sans";
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
@@ -24,53 +17,62 @@
   font-display: swap;
 }
 :root {
-  --sans: DM, system-ui, sans-serif;
-  --display: Fraunces, Georgia, serif;
-  --mono: Plex, ui-monospace, monospace;
-  --hero: clamp(3.5rem, 7vw, 5.5rem);
-  --title: clamp(2.75rem, 4.5vw, 3.5rem);
-  --section: 2.25rem;
-  --card: 1.375rem;
-  --body: 1.0625rem;
-  --action: 0.9375rem;
-  --label: 0.875rem;
-  --meta: 0.8125rem;
-  --ink: #16233b;
-  --muted: #505e72;
-  --blue: #2853c3;
-  --line: #dedfdc;
-  --paper: #fbfaf7;
-  --surface: white;
-  --soft: #f1f1ed;
-  --wash: #e9efff;
-  --code: #19253b;
-  --radius: 12px;
-  --panel: 20px;
-  --control: 44px;
-  --shadow: 0 1px 2px #18243d0a, 0 5px 16px #18243d05;
-  --lift: 0 2px 4px #18243d0a, 0 8px 24px #18243d0c;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --mono: Plex, ui-monospace, SFMono-Regular, Menlo, monospace;
+  --hero: clamp(2.5rem, 4.4vw, 3.625rem);
+  --title: clamp(1.875rem, 2.8vw, 2.375rem);
+  --section: 1.5rem;
+  --card: 1.0625rem;
+  --body: 0.9375rem;
+  --action: 0.875rem;
+  --label: 0.8125rem;
+  --meta: 0.75rem;
+  --ink: #0f172a;
+  --muted: #526075;
+  --blue: #2553d4;
+  --line: rgba(15, 23, 42, 0.085);
+  --line-strong: rgba(15, 23, 42, 0.14);
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --soft: #f2f1ec;
+  --wash: rgba(37, 83, 212, 0.1);
+  --code: #0f172a;
+  --radius: 9px;
+  --panel: 16px;
+  --control: 38px;
+  --header-h: 64px;
+  --shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 20px -4px rgba(15, 23, 42, 0.055);
+  --lift:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 12px 28px -6px rgba(15, 23, 42, 0.1);
   --space: 4px;
   --gap: calc(4 * var(--space));
   --pad: calc(6 * var(--space));
-  --gutter: clamp(24px, 5vw, 80px);
-  --ease: 180ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+  --ease: 170ms cubic-bezier(0.2, 0.65, 0.3, 1);
   color: var(--ink);
   background: var(--paper);
   font: 400 100%/1.55 var(--sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 @media (max-width: 740px) {
   :root {
-    --hero: clamp(2.5rem, 12.3vw, 3rem);
-    --title: 2.25rem;
-    --section: 1.75rem;
-    --card: 1.25rem;
-    --body: 1rem;
+    --hero: clamp(2rem, 8.8vw, 2.5rem);
+    --title: 1.625rem;
+    --section: 1.375rem;
+    --card: 1rem;
+    --body: 0.9375rem;
     --action: 0.875rem;
     --meta: 0.75rem;
     --pad: 16px;
     --gutter: 16px;
-    --panel: 16px;
+    --panel: 14px;
+    --header-h: 56px;
   }
 }
 * {
@@ -89,20 +91,19 @@ pre {
 }
 h1,
 h2 {
-  font: 590 var(--section)/1.14 var(--display);
-  letter-spacing: -0.04em;
-  font-variation-settings:
-    "opsz" 48,
-    "SOFT" 54;
+  font: 700 var(--section)/1.18 var(--display);
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--title);
-  font-weight: 630;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 h1 em,
 h2 em {
-  font-weight: 535;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--blue);
 }
 h3,
@@ -110,13 +111,13 @@ h3,
 .guidance h2,
 .shelfbar h2,
 .controls strong {
-  font: 690 var(--card)/1.25 var(--sans);
-  letter-spacing: -0.035em;
+  font: 600 var(--card)/1.3 var(--display);
+  letter-spacing: -0.02em;
 }
 p {
   font-size: var(--body);
-  line-height: 1.55;
-  letter-spacing: -0.012em;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -168,10 +169,10 @@ nav a,
 .primary,
 .outline {
   font-size: var(--action);
-  font-weight: 610;
+  font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.01em;
 }
 button svg,
 a svg {
@@ -184,7 +185,7 @@ a:hover,
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .link:hover,
 .guidance a:hover,
@@ -193,15 +194,15 @@ a:hover,
   text-underline-offset: 4px;
 }
 :focus-visible {
-  outline: 3px solid #4970e0;
-  outline-offset: 3px;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 ::selection {
-  background: #dbe5ff;
+  background: rgba(37, 83, 212, 0.16);
   color: var(--ink);
 }
 .shell {
-  width: min(1248px, 100% - 2 * var(--gutter));
+  width: min(1220px, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 main.shell {
@@ -232,7 +233,7 @@ nav,
 .agent-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .bar,
 .top,
@@ -243,11 +244,16 @@ nav,
   justify-content: space-between;
 }
 header {
-  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-bottom: 1px solid var(--line);
 }
 .top {
-  min-height: 76px;
+  min-height: var(--header-h);
 }
 .brand,
 .actions a,
@@ -259,35 +265,45 @@ nav a {
   white-space: nowrap;
 }
 .brand {
-  font-size: var(--card);
-  font-weight: 810;
-  letter-spacing: -0.05em;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .brand img {
-  width: 44px;
+  width: 34px;
 }
 nav {
-  gap: clamp(16px, 2.25vw, 36px);
+  gap: 4px;
 }
 nav a {
-  min-height: 44px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
   position: relative;
-  color: #384359;
+  color: var(--muted);
+  font-size: var(--action);
+  font-weight: 500;
+}
+nav a:hover {
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.04);
 }
 nav a[aria-current] {
   color: var(--blue);
-}
-nav a[aria-current]:after {
-  position: absolute;
-  content: "";
-  height: 2px;
-  inset: auto 1px 3px;
-  background: currentColor;
-  border-radius: 4px;
+  background: var(--wash);
+  font-weight: 600;
 }
 .actions a {
-  width: 40px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.actions a:hover {
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.05);
 }
 @media (max-width: 960px) {
   .top,
@@ -295,13 +311,16 @@ nav a[aria-current]:after {
     gap: 8px;
   }
   .brand img {
-    width: 36px;
+    width: 30px;
   }
   .brand {
-    font-size: 1.25rem;
+    font-size: 0.95rem;
   }
   nav {
-    gap: 14px;
+    gap: 2px;
+  }
+  nav a {
+    padding: 0 9px;
   }
   .actions .primary {
     padding-inline: 12px;
@@ -311,11 +330,14 @@ nav a[aria-current]:after {
   }
 }
 @media (max-width: 860px) {
+  header {
+    position: relative;
+  }
   .top {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 4px;
-    padding-top: 12px;
+    padding: 10px 0 6px;
   }
   .brand {
     justify-self: start;
@@ -324,13 +346,15 @@ nav a[aria-current]:after {
     grid-column: 1/-1;
     grid-row: 2;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
+    padding-bottom: 4px;
   }
-  nav a[aria-current]:after {
-    bottom: 0;
+  nav a {
+    padding: 0 8px;
+    font-size: var(--label);
   }
   .actions .primary {
-    min-height: 40px;
+    min-height: 34px;
   }
 }
 @media (max-width: 740px) {
@@ -338,16 +362,17 @@ nav a[aria-current]:after {
     padding-block: 24px 48px;
   }
   .brand {
-    font-size: 1.125rem;
+    font-size: 0.9375rem;
   }
   .brand img {
-    width: 32px;
+    width: 28px;
   }
   .actions {
     gap: 4px;
   }
   .actions a {
     width: 32px;
+    height: 32px;
   }
   .actions .primary {
     padding-inline: 10px;
@@ -365,10 +390,11 @@ nav a[aria-current]:after {
     padding-inline: 8px;
   }
   nav {
-    gap: 6px;
+    gap: 2px;
   }
   nav a {
-    letter-spacing: -0.03em;
+    padding: 0 6px;
+    letter-spacing: -0.02em;
   }
   .long-note {
     display: none;
@@ -400,7 +426,7 @@ nav a[aria-current]:after {
   @keyframes arrive {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(6px) scale(0.99);
     }
   }
 }

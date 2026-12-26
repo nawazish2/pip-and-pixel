@@ -94,26 +94,30 @@ console.log(icon.motion?.svg ?? "Static only");`
 }
 export function Docs({
   Copy,
+  section = "docs",
 }: {
   Copy: ComponentType<{ value: string; label: string }>;
+  section?: "docs" | "mcp";
 }) {
-  const [mode, setMode] = useState<Mode>(() =>
-    location.hash === "#mcp"
-      ? "MCP"
-      : location.hash === "#agents"
-        ? "Agents"
-        : "HTML",
-  );
+  const tabs: Mode[] =
+    section === "mcp" ? ["MCP", "Agents"] : ["HTML", "React", "Motion", "Registry"];
+  const [mode, setMode] = useState<Mode>(() => {
+    if (section === "mcp") return location.hash === "#agents" ? "Agents" : "MCP";
+    return "HTML";
+  });
   const [animated, setAnimated] = useState(false);
   useEffect(() => {
     function sync() {
-      if (location.hash === "#mcp") setMode("MCP");
-      else if (location.hash === "#agents") setMode("Agents");
-      else if (location.hash === "#docs") setMode("HTML");
+      if (section === "mcp") {
+        setMode(location.hash === "#agents" ? "Agents" : "MCP");
+      } else {
+        setMode((prev) => (tabs.includes(prev) ? prev : "HTML"));
+      }
     }
+    sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  }, [section]);
   const [name, select] = useState("Heart");
   const [run, replay] = useState(0);
   const prompt = mode === "Agents" || mode === "MCP";
@@ -121,7 +125,7 @@ export function Docs({
   return (
     <article className="docs">
       <div className="modes" role="group" aria-label="Example format">
-        {(Object.keys(guides) as Mode[]).map((m) => (
+        {tabs.map((m) => (
           <button
             key={m}
             aria-pressed={mode === m}
@@ -133,10 +137,26 @@ export function Docs({
               setMode(m);
             }}
           >
-            {m}
+            {m === "MCP" ? "Local MCP server" : m === "Agents" ? "Agentic registry" : m}
           </button>
         ))}
       </div>
+      {section === "mcp" && (
+        <div className="mcp-tools-grid">
+          <div className="mcp-tool-card">
+            <code>search_icons</code>
+            <p>Filter all 50 icons by keyword, category, or animated capability.</p>
+          </div>
+          <div className="mcp-tool-card">
+            <code>inspect_icon</code>
+            <p>Read exact ID, viewBox, source paths, and motion metadata.</p>
+          </div>
+          <div className="mcp-tool-card">
+            <code>get_icon</code>
+            <p>Return static or animated SVG tuned to custom size, stroke, and color.</p>
+          </div>
+        </div>
+      )}
       {mode === "MCP" && (
         <section className="recipe install">
           <div className="sample">
