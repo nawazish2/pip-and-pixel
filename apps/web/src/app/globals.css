@@ -885,3 +885,102 @@ code, pre {
   .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter-art { display: none; }
 }
+
+/* Step 2: 3-second discovery UX (search shortcut, quick-copy, dark preview, presets) */
+.browser-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+.search-wrap .search-input {
+  padding-right: 36px;
+}
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.icon-card-wrap {
+  position: relative;
+}
+.icon-card-wrap .icon-card {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 26px;
+}
+.quick-copy-bar {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.icon-card-wrap:hover .quick-copy-bar,
+.icon-card-wrap:focus-within .quick-copy-bar {
+  opacity: 1;
+}
+.quick-copy-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.quick-copy-bar button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.is-dark-grid .icon-card {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.is-dark-grid .icon-card span {
+  color: #cbd5e1;
+}
+.is-dark-grid .motion-dot {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+.is-dark-grid .quick-copy-bar button {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+.is-dark-grid .quick-copy-bar button:hover {
+  border-color: #93c5fd;
+  color: #93c5fd;
+}

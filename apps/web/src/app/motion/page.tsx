@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Moon, Sun } from "pip-and-pixel";
 import { registry, getIconComponent } from "@/lib/catalog";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
@@ -12,6 +13,7 @@ export default function MotionPage() {
   const [playAll, setPlayAll] = useState(0);
   const [runs, setRuns] = useState<Record<string, number>>({});
   const [hoverMode, setHoverMode] = useState(false);
+  const [darkPreview, setDarkPreview] = useState(false);
 
   return (
     <main>
@@ -35,6 +37,15 @@ export default function MotionPage() {
               >
                 Trigger: {hoverMode ? "hover" : "mount"}
               </button>
+              <button
+                type="button"
+                className="btn-outline"
+                aria-pressed={darkPreview}
+                onClick={() => setDarkPreview((v) => !v)}
+              >
+                {darkPreview ? <Sun size={15} /> : <Moon size={15} />}
+                {darkPreview ? "Light" : "Dark"}
+              </button>
             </div>
             <span style={{ fontFamily: "var(--mono)", fontSize: "0.75rem", color: "var(--muted)" }}>
               {'<Heart animated trigger="hover" />'}
@@ -49,11 +60,17 @@ export default function MotionPage() {
                 <div key={icon.id} className="motion-tile-card">
                   <div
                     className="motion-tile-stage"
-                    style={{ backgroundColor: TINTS[idx % TINTS.length] }}
+                    style={{
+                      backgroundColor: darkPreview
+                        ? "#0f172a"
+                        : TINTS[idx % TINTS.length],
+                      color: darkPreview ? "#f8fafc" : "var(--ink)",
+                    }}
                   >
                     <Icon
                       key={runKey}
                       size={40}
+                      color={darkPreview ? "#f8fafc" : "#0f172a"}
                       animated
                       trigger={hoverMode ? "hover" : "mount"}
                     />
