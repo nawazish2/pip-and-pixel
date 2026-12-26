@@ -5,7 +5,7 @@ footer.campground {
   border: 0;
   padding: 0;
   overflow: hidden;
-  font-size: 15px;
+  font-size: var(--action);
 }
 .skyline {
   position: relative;
@@ -81,10 +81,10 @@ footer.campground {
   position: relative;
   z-index: 1;
   justify-self: start;
-  padding: 42px 0 68px;
+  padding: 40px 0 64px;
 }
 .signoff h2 {
-  font-size: clamp(54px, 7.5vw, 109px);
+  font-size: clamp(44px, 6vw, 72px);
   letter-spacing: -0.045em;
   line-height: 1.05;
   font-weight: 540;
@@ -95,67 +95,56 @@ footer.campground {
   color: #ffda75;
   font-weight: 440;
 }
+
 .signoff p {
-  color: #e2eaff;
-  margin: 15px 0 26px;
-  font-size: clamp(16px, 1.3vw, 20px);
-  line-height: 1.5;
+  color: #e1e9ff;
+  margin: 12px 0 24px;
 }
 .wish {
-  padding: 14px 21px;
-  min-width: 164px;
-  gap: 10px;
-  background: #fff8ea;
-  box-shadow: 0 4px #101a36;
-  border-radius: 32px;
-  font-size: 15px;
-  color: #15223c;
-  border: 1.5px solid #19213b;
+  background: #ffda75;
+  border: 0;
 }
 .wish:hover {
-  background: #ffde86;
-  transform: translateY(-2px);
+  background: #ffe69f;
 }
-.wish:active {
-  box-shadow: none;
-  transform: translateY(3px);
-}
-.footnav,
-.footnav > div,
-.credits {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  flex-wrap: wrap;
-}
-.footnav,
-.credits {
-  justify-content: space-between;
+.up {
+  background: transparent;
+  color: white;
+  border-color: #ffffff4d;
 }
 .footnav {
-  padding: 22px 0 26px;
-  font-weight: 550;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 16px;
+  padding: 40px 0;
+  font-size: var(--action);
+}
+.footnav > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.footnav strong {
+  color: #adc4ed;
 }
 .campground a:hover,
 .up:hover {
   color: #ffda75;
 }
-.up {
-  border: 1px solid #53647e;
-  padding: 10px 17px;
-  border-radius: 30px;
-}
 .credits {
-  border-top: 1px solid #34425b;
-  padding: 22px 0 32px;
-  color: #bbcae2;
-  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #ffffff26;
+  padding: 24px 0;
+  font-size: var(--label);
+  color: #cfdbef;
 }
-.credits span {
-  margin-right: 0;
-}
-.credits span a {
-  color: white;
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .meteor-shower {
   position: absolute;
@@ -288,29 +277,19 @@ footer.campground {
     padding: 0;
   }
   .signoff h2 {
-    font-size: clamp(56px, 14vw, 88px);
+    font-size: var(--hero);
   }
   .signoff p {
     margin: 10px auto 16px;
   }
-  .wish {
-    min-width: 151px;
-    padding: 11px 17px;
-  }
+
   .footnav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 8px;
     padding: 24px 0;
   }
-  .footnav > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    align-self: start;
-  }
-  .credits {
-    gap: 10px;
-    padding: 18px 0 26px;
+  .footnav > div:last-child {
+    grid-column: 1/-1;
   }
   .skyline:after {
     display: none;

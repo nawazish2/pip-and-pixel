@@ -31,7 +31,7 @@ const pages = {
   docs: [
     "Developer",
     "guide",
-    "Choose a drawing and get the HTML, JSX, or registry lookup.",
+    "Explore SVG and React examples, agent prompts, and MCP setup.",
     "#d1eddd",
     "#16644e",
   ],
@@ -167,7 +167,10 @@ export function Chapter({ page }: { page: Section }) {
   const [first, last, description, tint, accent] = pages[page];
   const [pulse, bump] = useState(0);
   return (
-    <section className="chapter" style={{ background: tint }}>
+    <section
+      className="chapter"
+      style={{ background: `color-mix(in srgb, ${tint} 72%, var(--paper))` }}
+    >
       <div className="shell">
         <div>
           <h1>

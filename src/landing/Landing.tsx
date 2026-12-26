@@ -103,8 +103,8 @@ export function Landing({
             </em>
           </h1>
           <p>
-            50 hand-drawn SVG icons, 13 animations, and playful
-            <br className="wide-break" /> interactions for your next interface.
+            50 SVG icons and 13 animations. Adjust the details,
+            <br className="wide-break" /> then copy the SVG or JSX.
           </p>
           <div className="launch">
             <a href="#library">
@@ -297,6 +297,12 @@ export function Landing({
                 "Folder",
                 "Developer guide",
                 "Copy HTML and React examples or query the JSON registry.",
+              ],
+              [
+                "mcp",
+                "Layers",
+                "Local MCP server",
+                "Search and retrieve icons from a coding assistant.",
               ],
               [
                 "journal",

@@ -26,5 +26,5 @@
 <use xlink:href="#petal" transform="translate(1357 529) rotate(-15)"/><use xlink:href="#petal" transform="translate(55 527) rotate(25) scale(1.15)"/>
 <use xlink:href="#bush" transform="translate(-20 607) rotate(-10) scale(1.4)"/><use xlink:href="#bush" transform="translate(1390 610) rotate(-15) scale(1.5)"/>
 <use xlink:href="#petal" transform="translate(1390 568) rotate(9) scale(.79)"/><use xlink:href="#petal" transform="translate(99 563) rotate(-6) scale(.8)"/>
-<path fill="#fffdf5" d="M-8 603Q145 567 339 596T772 594T1152 591T1450 596V639H-8Z"/>
+<path fill="#fbfaf7" d="M-8 603Q145 567 339 596T772 594T1152 591T1450 596V639H-8Z"/>
 </svg>

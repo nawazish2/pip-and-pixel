@@ -1,275 +1,178 @@
-.docs {
-  max-width: 1120px;
-  margin: 20px auto;
-}
-.docs h1 {
-  font-size: clamp(36px, 5vw, 64px);
-}
-.docs > p {
-  margin: 12px 0 28px;
-  font-size: 18px;
-}
 .modes {
   display: flex;
-  gap: 6px;
-  margin-bottom: 20px;
+  gap: 24px;
   border-bottom: 1px solid var(--line);
 }
 .modes button {
-  padding: 12px 20px;
-  border-bottom: 3px solid transparent;
-  font-size: 16px;
   color: var(--muted);
+  min-height: 44px;
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
 }
-.modes button[aria-pressed="true"] {
+.modes button:hover,
+.modes [aria-pressed="true"] {
   color: var(--blue);
+}
+.modes [aria-pressed="true"] {
   border-color: currentColor;
 }
-.modes button:hover {
-  background: #edf2ff;
-}
-.recipe {
+.recipe,
+.guidance {
   display: grid;
-  grid-template-columns: 35% minmax(0, 1fr);
-  gap: 30px;
-  padding: 26px;
-  background: white;
-  border: 1px solid #dfdfda;
-  border-radius: 24px;
+  grid-template-columns: minmax(300px, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
 }
-.docs h2 {
-  font:
-    730 24px DM,
-    sans-serif;
-  letter-spacing: -0.04em;
-}
-.docs section p {
-  margin: 8px 0 0;
-}
-.sample {
-  display: flex;
-  flex-direction: column;
+.sample,
+.guidance > div {
   min-width: 0;
 }
-.sample label,
-.snippet > div:first-child {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 620;
+.sample p,
+.guidance p {
+  margin-top: 8px;
 }
-.sample label {
-  margin: 18px 0 12px;
+.sample label,
+.agent-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  font: 600 var(--action)/1.4 var(--sans);
 }
 .sample select {
-  font: inherit;
-  border: 1px solid #d7d8d6;
-  border-radius: 10px;
-  padding: 9px 12px;
-  background: white;
-  color: inherit;
-  cursor: pointer;
+  width: 62%;
+}
+.sample a,
+.guidance a {
+  color: var(--blue);
+  font-weight: 600;
+}
+.install .link {
+  margin-top: 16px;
 }
 .drawing,
 .paths {
-  flex: 1;
-  min-height: 148px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 15px;
-  gap: 12px;
-  background-image: radial-gradient(#16233b22 1px, transparent 1px);
-  background-size: 16px 16px;
+  border-radius: var(--radius);
+  margin-top: 20px;
+}
+.drawing {
+  display: grid;
+  place-items: center;
+  height: 156px;
+  position: relative;
 }
 .drawing svg {
   display: block;
   width: 64px;
   height: 64px;
+  overflow: visible;
 }
 .drawing button {
-  background: white;
-  border-radius: 32px;
-  padding: 7px 15px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
 }
 .paths {
-  background: #edf3ff;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  line-height: 1.7;
+  padding: 16px;
+  background: var(--soft);
+  font-size: var(--label);
 }
-.snippet {
-  border-radius: 16px;
-  background: #16233b;
-  color: #fefefe;
+.paths code {
+  display: block;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.docs .snippet {
+  background: var(--code);
+  color: #f1f5ff;
+  border-radius: var(--panel);
   overflow: hidden;
 }
 .snippet > div:first-child {
-  border-bottom: 1px solid #36455c;
-  padding: 14px 20px;
-  color: #c7d6eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid #ffffff26;
+  font-size: var(--action);
+  overflow-wrap: anywhere;
 }
 .snippet .primary {
-  background: #ffe38a;
   color: var(--ink);
-  min-height: 36px;
+  background: white;
+  padding-inline: 12px;
 }
 .snippet .primary:hover {
-  background: #fff0bd;
+  background: var(--wash);
 }
-.snippet pre {
-  padding: 20px;
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.snippet pre,
+.agent-copy {
+  padding: var(--pad);
   max-height: 360px;
   overflow: auto;
-  line-height: 1.75;
-  font-size: 14px;
-  color: #e2ebfa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.guidance {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 40px;
+.agent-copy p {
+  font: 400 var(--label)/1.7 var(--mono);
+  color: inherit;
+  margin-bottom: 16px;
 }
-.guidance h2 {
-  font-size: 19px;
+.agent-copy a {
+  font-size: var(--action);
+  color: #ffdd88;
+  margin-right: 16px;
 }
-.guidance p {
-  font-size: 15px;
-}
-.guidance a {
-  color: var(--blue);
+.agent-copy a:hover {
   text-decoration: underline;
 }
-@media (max-width: 1040px) {
-  header nav {
-    gap: 14px;
-  }
-  .recipe {
-    gap: 18px;
-    padding: 18px;
-  }
-  .snippet pre {
-    font-size: 13px;
-  }
+.string {
+  color: #a9e5c6;
 }
-@media (min-width: 741px) and (max-width: 890px) {
-  header .top {
-    width: 96%;
-  }
-  header nav a {
-    font-size: 13px;
-  }
-  header .actions {
-    gap: 8px;
-  }
-  header .brand {
-    font-size: 18px;
-  }
-  header .primary {
-    padding: 0 10px;
-  }
+.tag {
+  color: #ffd493;
+}
+.keyword {
+  color: #d2beff;
+}
+.guidance {
+  grid-template-columns: repeat(3, 1fr);
+  border: 0;
+  padding-bottom: 0;
 }
 @media (max-width: 800px) {
   .recipe,
   .guidance {
     grid-template-columns: minmax(0, 1fr);
+    padding-top: 24px;
+    gap: 24px;
   }
-  .guidance {
-    gap: 20px;
+  .modes {
+    gap: 8px;
+    justify-content: space-between;
   }
 }
-@media (max-width: 540px) {
-  header nav a {
-    font-size: clamp(11px, 3.3vw, 14px);
-  }
-  header nav {
-    gap: 3px;
-  }
-  .docs {
-    margin-top: 6px;
-  }
-  .docs > p {
-    font-size: 16px;
-    margin-bottom: 15px;
+@media (max-width: 600px) {
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 0;
+    gap: 4px;
+    background: var(--soft);
+    border-radius: var(--radius);
+    padding: 4px;
   }
   .modes button {
-    padding: 10px 4px;
-    flex: 1;
-    font-size: 14px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0;
   }
-  .recipe {
-    padding: 14px;
-    gap: 14px;
-  }
-  .sample p {
-    font-size: 15px;
-  }
-  .drawing,
-  .paths {
-    min-height: 116px;
-  }
-  .drawing svg {
-    width: 48px;
-    height: 48px;
-  }
-  .snippet > div:first-child,
-  .snippet pre {
-    padding: 12px;
-  }
-  .snippet pre {
-    font-size: 12px;
-  }
-  .snippet .primary {
-    padding: 0 10px;
-    font-size: 13px;
-  }
-}
-.agent-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  font-size: 14px;
-}
-.agent-tools a {
-  color: var(--blue);
-  font-weight: 650;
-}
-.agent-copy {
-  padding: 22px;
-}
-.agent-copy p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: #f2f6ff !important;
-  font: 14px/1.7 monospace;
-  margin: 0 !important;
-}
-.agent-copy a {
-  color: #ffe38a;
-  margin: 22px 16px 0 0;
-  font-weight: 600;
-  font-size: 14px;
-}
-.agent-copy a:hover,
-.agent-tools a:hover {
-  text-decoration: underline;
-}
-@media (max-width: 540px) {
-  .agent-copy {
-    padding: 14px;
-  }
-  .agent-copy p {
-    font-size: 13px;
-  }
-  .docs .agent-tools button {
-    padding: 7px 9px;
+  .modes [aria-pressed="true"] {
+    background: white;
+    box-shadow: var(--shadow);
   }
 }

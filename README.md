@@ -8,6 +8,8 @@ Pip & Pixel is an illustrated SVG library built in public. Start with one of ten
 
 The collection includes 50 icons across eight categories, 13 reduced-motion-aware animations, three interactive HTML studies and a [searchable JSON registry](registry.json).
 
+The site uses Fraunces for display headings, DM Sans for interface text and IBM Plex Mono for code. Shared type sizes, colors and spacing live in `src/style.css`. Buttons, switches and the inspector share styles in `src/experience.css`.
+
 **Public preview.** Reuse terms for the project are undecided. The bundled fonts retain their own licenses.
 
 ## Agent discovery

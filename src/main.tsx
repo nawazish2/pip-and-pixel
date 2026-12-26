@@ -17,9 +17,10 @@ import {
 import { Chapter } from "./Chapter";
 import logo from "./mark.svg?inline";
 import "./style.css";
+import "./experience.css";
 import { Docs } from "./Docs";
 import { Footer } from "./Footer";
-import "./experience.css";
+
 import "./organize.css";
 import { Landing } from "./landing/Landing";
 import "./chapters.css";
@@ -849,7 +850,15 @@ function App() {
                 aria-current={page === key ? "page" : undefined}
                 href={"#" + key}
               >
-                {n}
+                {key === "journal" ? (
+                  <>
+                    <span>
+                      <span className="long-note">Design </span>Notes
+                    </span>
+                  </>
+                ) : (
+                  n
+                )}
               </a>
             ))}
           </nav>
