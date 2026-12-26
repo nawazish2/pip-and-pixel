@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upload",
+  "type": "registry:ui",
+  "title": "Upload",
+  "description": "Upload icon from Pip & Pixel (Actions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/upload.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/upload.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface UploadIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const UploadIcon = forwardRef<SVGSVGElement, UploadIconProps>(\n  function UploadIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Upload0{22%{transform:translateY(1.2px)}52%{transform:translateY(-2.4px)}82%{transform:translateY(.4px)}100%{transform:none}}.pipPixel_Upload0{transform-origin:12px 10px;animation:pipPixel_Upload0 1.2s ease-in-out}}\"}</style><path className=\"pipPixel_Upload0\" d=\"M12 15V3M6.5 9L12 3L17.5 8\"/><path d=\"M3 15.5Q3 21.5 8 21L16.5 20.2Q21 20 21 14.5\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M12 15V3M6.5 9L12 3L17.5 8M3 15.5Q3 21.5 8 21L16.5 20.2Q21 20 21 14.5\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default UploadIcon;\n"
+    }
+  ]
+}

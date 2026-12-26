@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pen-tool",
+  "type": "registry:ui",
+  "title": "Pen tool",
+  "description": "Pen tool icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/pen-tool.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/pen-tool.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PenToolIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PenToolIcon = forwardRef<SVGSVGElement, PenToolIconProps>(\n  function PenToolIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 3l13 3 3 9-4 4-9-3ZM3 3l6.5 6.5M13 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM15 19l2 2 4-4-2-2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PenToolIcon;\n"
+    }
+  ]
+}

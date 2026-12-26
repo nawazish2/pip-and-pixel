@@ -1,0 +1,1087 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pip-and-pixel",
+  "homepage": "https://forma-little-icons.knawazish153.chatgpt.site/",
+  "items": [
+    {
+      "name": "add",
+      "type": "registry:ui",
+      "title": "Add",
+      "description": "Add icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/add.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Alert icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aperture",
+      "type": "registry:ui",
+      "title": "Aperture",
+      "description": "Aperture icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/aperture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "type": "registry:ui",
+      "title": "Arrow left",
+      "description": "Arrow left icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/arrow-left.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "type": "registry:ui",
+      "title": "Arrow right",
+      "description": "Arrow right icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/arrow-right.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bag",
+      "type": "registry:ui",
+      "title": "Bag",
+      "description": "Bag icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/bag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bookmark",
+      "type": "registry:ui",
+      "title": "Bookmark",
+      "description": "Bookmark icon from Pip & Pixel (Social, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/bookmark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendar icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "type": "registry:ui",
+      "title": "Camera",
+      "description": "Camera icon from Pip & Pixel (Studio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/camera.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "type": "registry:ui",
+      "title": "Check",
+      "description": "Check icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "type": "registry:ui",
+      "title": "Chevron down",
+      "description": "Chevron down icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/chevron-down.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "type": "registry:ui",
+      "title": "Chevron left",
+      "description": "Chevron left icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/chevron-left.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "type": "registry:ui",
+      "title": "Chevron right",
+      "description": "Chevron right icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/chevron-right.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "type": "registry:ui",
+      "title": "Chevron up",
+      "description": "Chevron up icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/chevron-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clock",
+      "type": "registry:ui",
+      "title": "Clock",
+      "description": "Clock icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/clock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "close",
+      "type": "registry:ui",
+      "title": "Close",
+      "description": "Close icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/close.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "type": "registry:ui",
+      "title": "Cloud",
+      "description": "Cloud icon from Pip & Pixel (Nature).",
+      "files": [
+        {
+          "path": "components/icons/cloud.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:ui",
+      "title": "Code",
+      "description": "Code icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coffee",
+      "type": "registry:ui",
+      "title": "Coffee",
+      "description": "Coffee icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/coffee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compass",
+      "type": "registry:ui",
+      "title": "Compass",
+      "description": "Compass icon from Pip & Pixel (Navigation, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/compass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy",
+      "type": "registry:ui",
+      "title": "Copy",
+      "description": "Copy icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/copy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "database",
+      "type": "registry:ui",
+      "title": "Database",
+      "description": "Database icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/database.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Direction icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/direction.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "document",
+      "type": "registry:ui",
+      "title": "Document",
+      "description": "Document icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/document.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "download",
+      "type": "registry:ui",
+      "title": "Download",
+      "description": "Download icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/download.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "droplet",
+      "type": "registry:ui",
+      "title": "Droplet",
+      "description": "Droplet icon from Pip & Pixel (Nature).",
+      "files": [
+        {
+          "path": "components/icons/droplet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "edit",
+      "type": "registry:ui",
+      "title": "Edit",
+      "description": "Edit icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "external-link",
+      "type": "registry:ui",
+      "title": "External link",
+      "description": "External link icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/external-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eye",
+      "type": "registry:ui",
+      "title": "Eye",
+      "description": "Eye icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/eye.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eye-off",
+      "type": "registry:ui",
+      "title": "Eye off",
+      "description": "Eye off icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/eye-off.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter",
+      "type": "registry:ui",
+      "title": "Filter",
+      "description": "Filter icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/filter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folder",
+      "type": "registry:ui",
+      "title": "Folder",
+      "description": "Folder icon from Pip & Pixel (Workspace, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/folder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gift",
+      "type": "registry:ui",
+      "title": "Gift",
+      "description": "Gift icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/gift.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "git-branch",
+      "type": "registry:ui",
+      "title": "Git branch",
+      "description": "Git branch icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/git-branch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "Globe icon from Pip & Pixel (Objects).",
+      "files": [
+        {
+          "path": "components/icons/globe.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid",
+      "description": "Grid icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "headphones",
+      "type": "registry:ui",
+      "title": "Headphones",
+      "description": "Headphones icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/headphones.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heart",
+      "type": "registry:ui",
+      "title": "Heart",
+      "description": "Heart icon from Pip & Pixel (Social, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/heart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "type": "registry:ui",
+      "title": "Home",
+      "description": "Home icon from Pip & Pixel (Navigation, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/home.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "type": "registry:ui",
+      "title": "Info",
+      "description": "Info icon from Pip & Pixel (Objects).",
+      "files": [
+        {
+          "path": "components/icons/info.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "key",
+      "type": "registry:ui",
+      "title": "Key",
+      "description": "Key icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/key.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layers",
+      "type": "registry:ui",
+      "title": "Layers",
+      "description": "Layers icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/layers.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "leaf",
+      "type": "registry:ui",
+      "title": "Leaf",
+      "description": "Leaf icon from Pip & Pixel (Nature).",
+      "files": [
+        {
+          "path": "components/icons/leaf.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Link icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "List icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "location",
+      "type": "registry:ui",
+      "title": "Location",
+      "description": "Location icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/location.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lock",
+      "type": "registry:ui",
+      "title": "Lock",
+      "description": "Lock icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/lock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mail",
+      "type": "registry:ui",
+      "title": "Mail",
+      "description": "Mail icon from Pip & Pixel (Social, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/mail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "type": "registry:ui",
+      "title": "Map",
+      "description": "Map icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Menu icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Message icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "minus",
+      "type": "registry:ui",
+      "title": "Minus",
+      "description": "Minus icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/minus.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "moon",
+      "type": "registry:ui",
+      "title": "Moon",
+      "description": "Moon icon from Pip & Pixel (Nature, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/moon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mountain",
+      "type": "registry:ui",
+      "title": "Mountain",
+      "description": "Mountain icon from Pip & Pixel (Nature).",
+      "files": [
+        {
+          "path": "components/icons/mountain.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "music",
+      "type": "registry:ui",
+      "title": "Music",
+      "description": "Music icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/music.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification",
+      "type": "registry:ui",
+      "title": "Notification",
+      "description": "Notification icon from Pip & Pixel (Social, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/notification.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "type": "registry:ui",
+      "title": "Package",
+      "description": "Package icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/package.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "type": "registry:ui",
+      "title": "Pause",
+      "description": "Pause icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/pause.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pen-tool",
+      "type": "registry:ui",
+      "title": "Pen tool",
+      "description": "Pen tool icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/pen-tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plant",
+      "type": "registry:ui",
+      "title": "Plant",
+      "description": "Plant icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/plant.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "play",
+      "type": "registry:ui",
+      "title": "Play",
+      "description": "Play icon from Pip & Pixel (Studio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/play.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "type": "registry:ui",
+      "title": "Profile",
+      "description": "Profile icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/profile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "receipt",
+      "type": "registry:ui",
+      "title": "Receipt",
+      "description": "Receipt icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/receipt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "redo",
+      "type": "registry:ui",
+      "title": "Redo",
+      "description": "Redo icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/redo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "refresh",
+      "type": "registry:ui",
+      "title": "Refresh",
+      "description": "Refresh icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "type": "registry:ui",
+      "title": "Search",
+      "description": "Search icon from Pip & Pixel (Navigation, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/search.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "send",
+      "type": "registry:ui",
+      "title": "Send",
+      "description": "Send icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/send.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:ui",
+      "title": "Settings",
+      "description": "Settings icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/settings.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share",
+      "type": "registry:ui",
+      "title": "Share",
+      "description": "Share icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/share.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkle",
+      "type": "registry:ui",
+      "title": "Sparkle",
+      "description": "Sparkle icon from Pip & Pixel (Studio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sparkle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "star",
+      "type": "registry:ui",
+      "title": "Star",
+      "description": "Star icon from Pip & Pixel (Social, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/star.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sun",
+      "type": "registry:ui",
+      "title": "Sun",
+      "description": "Sun icon from Pip & Pixel (Nature, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sun.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Tag icon from Pip & Pixel (Commerce).",
+      "files": [
+        {
+          "path": "components/icons/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "Terminal icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trash",
+      "type": "registry:ui",
+      "title": "Trash",
+      "description": "Trash icon from Pip & Pixel (Objects, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/trash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "undo",
+      "type": "registry:ui",
+      "title": "Undo",
+      "description": "Undo icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/undo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "unlock",
+      "type": "registry:ui",
+      "title": "Unlock",
+      "description": "Unlock icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/unlock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "upload",
+      "type": "registry:ui",
+      "title": "Upload",
+      "description": "Upload icon from Pip & Pixel (Actions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "type": "registry:ui",
+      "title": "Users",
+      "description": "Users icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/users.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like Button",
+      "description": "Interactive Like pill button with animated Heart icon from Pip & Pixel.",
+      "files": [
+        {
+          "path": "components/pip/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "save-button",
+      "type": "registry:ui",
+      "title": "Save Button",
+      "description": "Interactive Save pill button with animated Bookmark icon from Pip & Pixel.",
+      "files": [
+        {
+          "path": "components/pip/save-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-svg-button",
+      "type": "registry:ui",
+      "title": "Copy SVG Button",
+      "description": "Interactive Copy button that confirms clipboard writes using Pip & Pixel icons.",
+      "files": [
+        {
+          "path": "components/pip/copy-svg-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Animated Sun and Moon theme switch powered by Pip & Pixel.",
+      "files": [
+        {
+          "path": "components/pip/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-bell",
+      "type": "registry:ui",
+      "title": "Notification Bell",
+      "description": "Animated Notification bell button with unread dot that clears on click.",
+      "files": [
+        {
+          "path": "components/pip/notification-bell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-pill",
+      "type": "registry:ui",
+      "title": "Share Pill",
+      "description": "Share link button that confirms clipboard copy with an animated Check.",
+      "files": [
+        {
+          "path": "components/pip/share-pill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "download-button",
+      "type": "registry:ui",
+      "title": "Download Button",
+      "description": "Three-state download button transitioning from Download to Refresh to Check.",
+      "files": [
+        {
+          "path": "components/pip/download-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-toggle",
+      "type": "registry:ui",
+      "title": "Password Toggle",
+      "description": "Password input with an animated Eye / EyeOff visibility toggle.",
+      "files": [
+        {
+          "path": "components/pip/password-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "star-rating",
+      "type": "registry:ui",
+      "title": "Star Rating",
+      "description": "Interactive 5-star rating bar using animated Star icons.",
+      "files": [
+        {
+          "path": "components/pip/star-rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-code-button",
+      "type": "registry:ui",
+      "title": "Copy Code Button",
+      "description": "Compact icon-only clipboard button for code blocks with animated Check feedback.",
+      "files": [
+        {
+          "path": "components/pip/copy-code-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

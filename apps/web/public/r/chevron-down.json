@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chevron-down",
+  "type": "registry:ui",
+  "title": "Chevron down",
+  "description": "Chevron down icon from Pip & Pixel (Navigation).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/chevron-down.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/chevron-down.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ChevronDownIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ChevronDownIcon = forwardRef<SVGSVGElement, ChevronDownIconProps>(\n  function ChevronDownIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5.5 9L11.5 14.8Q12 15.3 12.5 14.8L18.5 9\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ChevronDownIcon;\n"
+    }
+  ]
+}

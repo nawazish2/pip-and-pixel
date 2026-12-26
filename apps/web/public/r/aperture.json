@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aperture",
+  "type": "registry:ui",
+  "title": "Aperture",
+  "description": "Aperture icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/aperture.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/aperture.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ApertureIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ApertureIcon = forwardRef<SVGSVGElement, ApertureIconProps>(\n  function ApertureIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM5 5.6 10 15.5M14 2.8 8 11.5M20.6 8.5H10M19 18.4 14 8.5M10 21.2l6-8.7M3.4 15.5H14\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ApertureIcon;\n"
+    }
+  ]
+}

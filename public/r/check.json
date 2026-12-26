@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "check",
+  "type": "registry:ui",
+  "title": "Check",
+  "description": "Check icon from Pip & Pixel (Actions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/check.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/check.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CheckIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const CheckIcon = forwardRef<SVGSVGElement, CheckIconProps>(\n  function CheckIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Check0{0%{stroke-dashoffset:28}65%{stroke-dashoffset:0;transform:scale(1.06)}100%{stroke-dashoffset:0;transform:scale(1)}}.pipPixel_Check0{stroke-dasharray:28;transform-origin:12px 12px;animation:pipPixel_Check0 .95s ease-out}}\"}</style><path className=\"pipPixel_Check0\" d=\"M3.5 12L9.5 18Q10 18.5 10.5 18L21 5.5\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3.5 12L9.5 18Q10 18.5 10.5 18L21 5.5\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default CheckIcon;\n"
+    }
+  ]
+}

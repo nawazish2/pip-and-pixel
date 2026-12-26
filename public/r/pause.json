@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pause",
+  "type": "registry:ui",
+  "title": "Pause",
+  "description": "Pause icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/pause.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/pause.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PauseIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PauseIcon = forwardRef<SVGSVGElement, PauseIconProps>(\n  function PauseIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <rect x=\"6\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1.2\"/><rect x=\"14\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1.2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PauseIcon;\n"
+    }
+  ]
+}

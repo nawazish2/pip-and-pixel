@@ -1,6 +1,6 @@
 # Pip & Pixel
 
-> A public preview of 50 SVG icons, 13 animated variants and three HTML interaction studies. Reuse terms are pending.
+> 80 handcrafted 24x24 SVG icons, 30 pure-CSS animated variants, and 10 icon-first micro-interactions. Licensed under the MIT License.
 
 ## Find a drawing
 

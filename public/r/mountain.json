@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mountain",
+  "type": "registry:ui",
+  "title": "Mountain",
+  "description": "Mountain icon from Pip & Pixel (Nature).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/mountain.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/mountain.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MountainIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const MountainIcon = forwardRef<SVGSVGElement, MountainIconProps>(\n  function MountainIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M2 20 10 4l5 10 3-5 4 11ZM7 10l3 2 3-2M15 14l-1.5 2.5\"/>\n      </svg>\n    );\n  },\n);\n\nexport default MountainIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy",
+  "type": "registry:ui",
+  "title": "Copy",
+  "description": "Copy icon from Pip & Pixel (Actions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/copy.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/copy.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CopyIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const CopyIcon = forwardRef<SVGSVGElement, CopyIconProps>(\n  function CopyIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Copy0{25%{transform:translate(1.8px,-1.8px)}65%{transform:translate(-.4px,.4px)}100%{transform:none}}.pipPixel_Copy0{transform-origin:15px 15px;animation:pipPixel_Copy0 1.15s ease-in-out}}\"}</style><path d=\"M6 15H5Q3 15 3 12V6Q3 4 5 4L12 3Q15 3 15 6\"/><path className=\"pipPixel_Copy0\" d=\"M9 12Q9 10 11 10L18 9Q21 9 21 12V18Q21 21 18 21H12Q9 21 9 18Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M6 15H5Q3 15 3 12V6Q3 4 5 4L12 3Q15 3 15 6M9 12Q9 10 11 10L18 9Q21 9 21 12V18Q21 21 18 21H12Q9 21 9 18Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default CopyIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "redo",
+  "type": "registry:ui",
+  "title": "Redo",
+  "description": "Redo icon from Pip & Pixel (Actions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/redo.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/redo.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface RedoIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const RedoIcon = forwardRef<SVGSVGElement, RedoIconProps>(\n  function RedoIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M15 4L21 9L15 15M20 9L10 10Q3 10 3 15T9 20H12\"/>\n      </svg>\n    );\n  },\n);\n\nexport default RedoIcon;\n"
+    }
+  ]
+}

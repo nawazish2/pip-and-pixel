@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "document",
+  "type": "registry:ui",
+  "title": "Document",
+  "description": "Document icon from Pip & Pixel (Workspace).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/document.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/document.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface DocumentIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const DocumentIcon = forwardRef<SVGSVGElement, DocumentIconProps>(\n  function DocumentIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M14 2.5H7q-2 0-2 2v15q0 2 2 2h10q2 0 2-2v-12ZM14 2.5v4q0 1 1 1h4M9 12h6M9 16h4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default DocumentIcon;\n"
+    }
+  ]
+}

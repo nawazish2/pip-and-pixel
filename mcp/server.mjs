@@ -123,4 +123,78 @@ register(
     return reply({ id, variant, path, svg });
   },
 );
+
+const flows = {
+  auth: {
+    icons: ["mail", "lock", "unlock", "eye", "eye-off", "key", "check", "alert"],
+    stateful: ["LockStateIcon", "EyeStateIcon"],
+    note: "Sign-in, sign-up, password visibility, and verification feedback.",
+  },
+  checkout: {
+    icons: ["bag", "card", "gift", "package", "receipt", "tag", "lock", "check"],
+    stateful: ["LockStateIcon"],
+    note: "Cart, payment, promo tags, and order confirmation.",
+  },
+  toolbar: {
+    icons: ["search", "filter", "copy", "share", "download", "refresh", "settings", "sun", "moon"],
+    stateful: ["CopyStateIcon", "DownloadStateIcon", "ThemeStateIcon"],
+    note: "App header and action toolbar with stateful feedback.",
+  },
+  social: {
+    icons: ["heart", "bookmark", "star", "message", "share", "notification", "users", "profile"],
+    stateful: ["LikeStateIcon", "BookmarkStateIcon"],
+    note: "Feeds, reactions, saves, and team collaboration.",
+  },
+  media: {
+    icons: ["play", "pause", "camera", "music", "headphones", "aperture", "download"],
+    stateful: ["PlayStateIcon", "DownloadStateIcon"],
+    note: "Audio, video, and studio media players.",
+  },
+  developer: {
+    icons: ["terminal", "code", "git-branch", "database", "copy", "link", "external-link", "check"],
+    stateful: ["CopyStateIcon"],
+    note: "Docs, code blocks, CLI panels, and developer dashboards.",
+  },
+};
+
+register(
+  "suggest_flow",
+  "Recommend a curated, visually balanced set of Pip & Pixel icons and stateful React components for a UI flow (e.g. auth, checkout, toolbar, social, media, developer).",
+  {
+    flow: z.string().min(1).max(120).describe("UI flow or screen description"),
+  },
+  ({ flow }) => {
+    const q = flow.toLowerCase();
+    const matchedKey = Object.keys(flows).find((k) => q.includes(k));
+    const spec = matchedKey ? flows[matchedKey] : null;
+    const picked = spec
+      ? spec.icons.map((iconId) => byId.get(iconId)).filter(Boolean)
+      : findIcons(q).slice(0, 8);
+    const iconsOut = picked.map(({ id, name, category, motion }) => ({
+      id,
+      name,
+      category,
+      animated: !!motion,
+    }));
+    const stateful = spec?.stateful ?? [];
+    const importList = [
+      ...stateful,
+      ...iconsOut.slice(0, 5).map((i) =>
+        i.name
+          .replace(/[^a-zA-Z0-9]+/g, " ")
+          .trim()
+          .split(/\s+/)
+          .map((w) => w[0].toUpperCase() + w.slice(1))
+          .join(""),
+      ),
+    ];
+    return reply({
+      flow: matchedKey ?? flow,
+      note: spec?.note ?? "Matched by keyword search across the Pip & Pixel catalog.",
+      statefulComponents: stateful,
+      icons: iconsOut,
+      reactImport: `import { ${[...new Set(importList)].join(", ")} } from "pip-and-pixel";`,
+    });
+  },
+);
 await server.connect(new StdioServerTransport());

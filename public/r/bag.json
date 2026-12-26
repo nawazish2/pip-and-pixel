@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bag",
+  "type": "registry:ui",
+  "title": "Bag",
+  "description": "Bag icon from Pip & Pixel (Commerce).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bag.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bag.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BagIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const BagIcon = forwardRef<SVGSVGElement, BagIconProps>(\n  function BagIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 8h14l1.2 11q.2 2-2 2H5.8q-2.2 0-2-2ZM8.5 10V6.5a3.5 3.5 0 0 1 7 0V10\"/>\n      </svg>\n    );\n  },\n);\n\nexport default BagIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "Home": [
+    "#d9e7ff",
+    "The roof rises first. The doorway follows, then both settle onto the same baseline."
+  ],
+  "Heart": [
+    "#ffdcd9",
+    "The right lobe sits a little higher. Two quick beats land on the same soft point."
+  ],
+  "Bookmark": [
+    "#f9e9b6",
+    "The ribbon slips down and catches. The short line near the top follows the angle of the fold."
+  ],
+  "Notification": [
+    "#e1dffb",
+    "The bell swings from the top loop. The clapper trails behind the rim."
+  ],
+  "Search": [
+    "#d7eddc",
+    "The lens scans left and right. A small curved reflection keeps the glass distinct from the handle."
+  ],
+  "Folder": [
+    "#f6e4b8",
+    "The page peeks above the tab. Its bottom stays open so it reads as a sheet tucked inside a pocket."
+  ],
+  "Coffee": [
+    "#f7deca",
+    "A curved bowl sits just above a shallow saucer. Two curls of steam drift at different speeds."
+  ],
+  "Camera": [
+    "#d6e9f8",
+    "The shutter closes inside a still camera body. Watch the lens reopen just past its resting size."
+  ],
+  "Download": [
+    "#dcead0",
+    "The arrow lands just above the tray. The tray dips a beat later to carry the impact."
+  ],
+  "Settings": [
+    "#e7dff4",
+    "Two rounded sliders trade positions along parallel tracks. The slight incline matches the bookmark."
+  ],
+  "Moon": [
+    "#e5e1f5",
+    "A single curved eyelid closes as the star tips sideways. The crescent stays still."
+  ],
+  "Trash": [
+    "#f4d9d4",
+    "The lid pivots around its left edge and bounces once when it lands."
+  ],
+  "Plant": [
+    "#dce9cf",
+    "Both leaves grow from the same point. Their different sizes keep the silhouette a little off balance."
+  ],
+  "Refresh": [
+    "#dcecff",
+    "The arrows complete a crisp full turn with a soft spring settle."
+  ],
+  "Send": [
+    "#d6e9f8",
+    "The paper plane pulls back slightly, glides toward the top right, and settles home."
+  ],
+  "Lock": [
+    "#e7e1ff",
+    "The shackle drops cleanly into the body as the lock settles with a firm click."
+  ],
+  "Unlock": [
+    "#ddf2dd",
+    "The open shackle springs upward and tilts open before resting."
+  ],
+  "Eye": [
+    "#dcecff",
+    "The eyelids close in a quick natural blink and reopen slightly past rest."
+  ],
+  "Star": [
+    "#ffedb8",
+    "The star pops upward with a cheerful tilt before settling back."
+  ],
+  "Sun": [
+    "#ffedb8",
+    "The rays rotate smoothly around the warm center core."
+  ],
+  "Upload": [
+    "#ddf2dd",
+    "The arrow lifts cleanly out of the tray and lands back in place."
+  ],
+  "Check": [
+    "#ddf2dd",
+    "The checkmark draws itself in one swift stroke and settles with a gentle bounce."
+  ],
+  "Copy": [
+    "#dcecff",
+    "The front sheet lifts off the stack and settles back into alignment."
+  ],
+  "Link": [
+    "#e7e1ff",
+    "Both chain halves pull apart slightly and snap back together."
+  ],
+  "Mail": [
+    "#ffe6cf",
+    "The envelope rises slightly and nods forward as the flap settles."
+  ],
+  "Sparkle": [
+    "#e7e1ff",
+    "The main star pulses while the smaller cross twinkles with a slight turn."
+  ],
+  "Compass": [
+    "#dcecff",
+    "The compass needle swings across the dial before finding true north."
+  ],
+  "Play": [
+    "#ddf2dd",
+    "The triangle nudges forward on press and springs back cleanly."
+  ],
+  "Alert": [
+    "#ffe3e1",
+    "The warning triangle gives a brief left-right shake to catch attention."
+  ],
+  "Key": [
+    "#ffedb8",
+    "The key twists gently around its bow as if turning a tumbler."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "type": "registry:ui",
+  "title": "Link",
+  "description": "Link icon from Pip & Pixel (Actions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/link.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/link.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface LinkIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const LinkIcon = forwardRef<SVGSVGElement, LinkIconProps>(\n  function LinkIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Link0{30%{transform:translate(1.2px,-1.2px)}65%{transform:translate(-.4px,.4px)}100%{transform:none}}.pipPixel_Link0{animation:pipPixel_Link0 1.15s ease-in-out}@keyframes pipPixel_Link1{30%{transform:translate(-1.2px,1.2px)}65%{transform:translate(.4px,-.4px)}100%{transform:none}}.pipPixel_Link1{animation:pipPixel_Link1 1.15s ease-in-out}}\"}</style><path className=\"pipPixel_Link0\" d=\"M9 14.5Q6 11 10 7L13 4A5 5 0 0 1 20 11L18.5 12.5\"/><path className=\"pipPixel_Link1\" d=\"M15 9.5Q18 13 14 17L11 20A5 5 0 0 1 4 13L5.5 11.5\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M9 14.5Q6 11 10 7L13 4A5 5 0 0 1 20 11L18.5 12.5M15 9.5Q18 13 14 17L11 20A5 5 0 0 1 4 13L5.5 11.5\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default LinkIcon;\n"
+    }
+  ]
+}

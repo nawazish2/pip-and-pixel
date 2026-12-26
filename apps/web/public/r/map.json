@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map",
+  "type": "registry:ui",
+  "title": "Map",
+  "description": "Map icon from Pip & Pixel (Navigation).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/map.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/map.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MapIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const MapIcon = forwardRef<SVGSVGElement, MapIconProps>(\n  function MapIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21ZM9 3v15.5M15 5.5V21\"/>\n      </svg>\n    );\n  },\n);\n\nexport default MapIcon;\n"
+    }
+  ]
+}

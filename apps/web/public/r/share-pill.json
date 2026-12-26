@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "share-pill",
+  "type": "registry:ui",
+  "title": "Share Pill",
+  "description": "Share link button that confirms clipboard copy with an animated Check.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/share-pill.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/share-pill.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Check, Link } from \"pip-and-pixel\";\n\nexport function SharePill({ url }: { url: string }) {\n  const [shared, setShared] = useState(false);\n  return (\n    <button\n      type=\"button\"\n      onClick={async () => {\n        await navigator.clipboard.writeText(url);\n        setShared(true);\n        setTimeout(() => setShared(false), 1600);\n      }}\n      className={\n        \"inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition \" +\n        (shared\n          ? \"border-emerald-200 bg-emerald-50 text-emerald-700\"\n          : \"border-slate-200 bg-white text-slate-900 hover:border-slate-300\")\n      }\n    >\n      {shared ? <Check size={18} animated /> : <Link size={18} animated trigger=\"hover\" />}\n      <span>{shared ? \"Link copied\" : \"Share link\"}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

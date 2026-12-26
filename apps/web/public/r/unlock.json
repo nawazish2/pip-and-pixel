@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unlock",
+  "type": "registry:ui",
+  "title": "Unlock",
+  "description": "Unlock icon from Pip & Pixel (Actions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/unlock.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/unlock.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface UnlockIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const UnlockIcon = forwardRef<SVGSVGElement, UnlockIconProps>(\n  function UnlockIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Unlock0{30%{transform:translateY(-2.2px) rotate(-10deg)}65%{transform:translateY(.4px) rotate(2deg)}100%{transform:none}}.pipPixel_Unlock0{transform-origin:8px 10.5px;animation:pipPixel_Unlock0 1.15s ease-in-out}}\"}</style><path className=\"pipPixel_Unlock0\" d=\"M8 10.5V7.5A4 4 0 0 1 15.5 5.6\"/><rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/>\n          </>\n        ) : (\n          <>\n            <rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V7.5A4 4 0 0 1 15.5 5.6\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default UnlockIcon;\n"
+    }
+  ]
+}

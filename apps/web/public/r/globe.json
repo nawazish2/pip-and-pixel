@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe",
+  "type": "registry:ui",
+  "title": "Globe",
+  "description": "Globe icon from Pip & Pixel (Objects).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/globe.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/globe.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface GlobeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const GlobeIcon = forwardRef<SVGSVGElement, GlobeIconProps>(\n  function GlobeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3.5 12H20.5M12 3C14.8 5.6 15.8 8.8 15.8 12C15.8 15.2 14.8 18.4 12 21C9.2 18.4 8.2 15.2 8.2 12C8.2 8.8 9.2 5.6 12 3Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default GlobeIcon;\n"
+    }
+  ]
+}

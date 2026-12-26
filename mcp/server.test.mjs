@@ -31,6 +31,7 @@ test(
       "get_icon",
       "inspect_icon",
       "search_icons",
+      "suggest_flow",
     ]);
     assert(tools.every((x) => x.annotations.readOnlyHint));
     const call = (name, args) => client.callTool({ name, arguments: args });
@@ -41,7 +42,7 @@ test(
         result.structuredContent,
         JSON.parse(result.content[0].text),
       );
-      assert.equal(result.structuredContent.reuseTerms, "pending");
+      assert.equal(result.structuredContent.reuseTerms, "MIT");
       return result.structuredContent;
     }
     assert.equal((await ok("search_icons", {})).count, registry.icons.length);
@@ -92,5 +93,9 @@ test(
     ])
       assert((await call("get_icon", args)).isError);
     assert.equal((await ok("get_icon", { id: "heart" })).variant, "static");
+    const authFlow = await ok("suggest_flow", { flow: "auth form" });
+    assert.equal(authFlow.flow, "auth");
+    assert.ok(authFlow.statefulComponents.includes("LockStateIcon"));
+    assert.ok(authFlow.icons.some((i) => i.id === "lock"));
   },
 );

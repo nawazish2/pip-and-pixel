@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "receipt",
+  "type": "registry:ui",
+  "title": "Receipt",
+  "description": "Receipt icon from Pip & Pixel (Commerce).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/receipt.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/receipt.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ReceiptIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ReceiptIcon = forwardRef<SVGSVGElement, ReceiptIconProps>(\n  function ReceiptIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 21V3l3.5 2L12 3l3.5 2L19 3v18l-3.5-2-3.5 2-3.5-2ZM9 10h6M9 14h4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ReceiptIcon;\n"
+    }
+  ]
+}

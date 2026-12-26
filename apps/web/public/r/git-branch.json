@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "git-branch",
+  "type": "registry:ui",
+  "title": "Git branch",
+  "description": "Git branch icon from Pip & Pixel (Workspace).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/git-branch.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/git-branch.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface GitBranchIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const GitBranchIcon = forwardRef<SVGSVGElement, GitBranchIconProps>(\n  function GitBranchIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <circle cx=\"7\" cy=\"6\" r=\"2.5\"/><circle cx=\"7\" cy=\"18\" r=\"2.5\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M7 8.5V15.5M17 11.5Q17 16 11 16H7\"/>\n      </svg>\n    );\n  },\n);\n\nexport default GitBranchIcon;\n"
+    }
+  ]
+}
