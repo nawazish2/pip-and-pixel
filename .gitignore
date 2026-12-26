@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .next/
+.vercel/
 packages/react/dist/
 .DS_Store
 *.log
