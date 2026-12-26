@@ -19,6 +19,7 @@ for (const [path, data] of Object.entries(files)) {
 }
 files["index.html"] = readFileSync("dist/index.html");
 files["public/pip-and-pixel.png"] = readFileSync("public/pip-and-pixel.png");
+files["mcp/README.md"] = readFileSync("mcp/README.md");
 files["README.md"] = readFileSync("README.md");
 for (const f of ["dm-sans", "fraunces"])
   files["licenses/" + f + ".txt"] = readFileSync(

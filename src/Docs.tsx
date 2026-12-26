@@ -4,6 +4,11 @@ import registry from "../registry.json";
 import "./docs.css";
 
 export const site = "https://forma-little-icons.knawazish153.chatgpt.site/";
+const setup = `git clone https://github.com/nawazish2/pip-and-pixel.git
+cd pip-and-pixel
+npm ci
+npm run test:mcp
+npm run --silent mcp:config`;
 const guides = {
   HTML: [
     "Inline SVG",
@@ -21,6 +26,10 @@ const guides = {
     "Agent prompt",
     "Choose an icon, then paste the prompt into a coding agent with web access. It can look up the drawing directly in the public registry.",
   ],
+  MCP: [
+    "Local MCP server",
+    "Connect a coding assistant to the icon library over stdio. The server reads files from your checkout without an API key.",
+  ],
   Registry: [
     "Registry lookup",
     "Download and unzip the library. Save this as find.mjs beside registry.json and run node find.mjs with Node.js 22 or newer.",
@@ -37,8 +46,17 @@ export function example(name: string, mode: Mode, animated = false) {
   const item = lookup(name);
   const entry = registry.icons.find((i) => i.name === name)!;
   const useMotion =
-    mode === "Motion" || (mode === "Agents" && animated && !!entry.motion);
+    mode === "Motion" ||
+    ((mode === "MCP" || mode === "Agents") && animated && !!entry.motion);
   const raw = useMotion ? item.motion! : item.raw;
+  if (mode === "MCP") {
+    const code = `Use the Pip & Pixel MCP tools. Call search_icons with ${JSON.stringify({ query: entry.id, motion: useMotion })}. Select the exact ID "${entry.id}" and check its metadata with inspect_icon.
+
+Call get_icon with ${JSON.stringify({ id: entry.id, variant: useMotion ? "animated" : "static", size: 32, color: "#315de1" })}.
+
+Show the returned SVG beside the text "${name}" in an HTML preview. Preserve the viewBox${useMotion ? " and reduced-motion styles" : ""}. Report the source path and reuse status.`;
+    return { item, entry, raw, code };
+  }
   if (mode === "Agents") {
     const path = useMotion ? entry.motion!.svg : entry.svg;
     const code = `Read ${site}registry.json and find the exact icon ID "${entry.id}". Resolve its ${useMotion ? "motion.svg" : "svg"} field relative to the registry URL. Verify the path is ${path} and fetch that file.
@@ -80,12 +98,17 @@ export function Docs({
   Copy: ComponentType<{ value: string; label: string }>;
 }) {
   const [mode, setMode] = useState<Mode>(() =>
-    location.hash === "#agents" ? "Agents" : "HTML",
+    location.hash === "#mcp"
+      ? "MCP"
+      : location.hash === "#agents"
+        ? "Agents"
+        : "HTML",
   );
   const [animated, setAnimated] = useState(false);
   useEffect(() => {
     function sync() {
-      if (location.hash === "#agents") setMode("Agents");
+      if (location.hash === "#mcp") setMode("MCP");
+      else if (location.hash === "#agents") setMode("Agents");
       else if (location.hash === "#docs") setMode("HTML");
     }
     window.addEventListener("hashchange", sync);
@@ -93,6 +116,7 @@ export function Docs({
   }, []);
   const [name, select] = useState("Heart");
   const [run, replay] = useState(0);
+  const prompt = mode === "Agents" || mode === "MCP";
   const { item, entry, raw, code } = example(name, mode, animated);
   return (
     <article className="docs">
@@ -103,12 +127,9 @@ export function Docs({
             aria-pressed={mode === m}
             onClick={() => {
               if (m === "Motion" && !item.motion) select("Heart");
-              if (m === "Agents" || mode === "Agents")
-                history.pushState(
-                  null,
-                  "",
-                  m === "Agents" ? "#agents" : "#docs",
-                );
+              const hash =
+                m === "MCP" ? "#mcp" : m === "Agents" ? "#agents" : "#docs";
+              if (location.hash !== hash) history.pushState(null, "", hash);
               setMode(m);
             }}
           >
@@ -116,6 +137,38 @@ export function Docs({
           </button>
         ))}
       </div>
+      {mode === "MCP" && (
+        <section className="recipe install">
+          <div className="sample">
+            <h2>Connect over stdio</h2>
+            <p>
+              Use Node.js 22.12+ or 24+. Run these commands in a terminal. If
+              you already have the source, run the last three from the project
+              root.
+            </p>
+            <p>
+              Merge the generated entry into your client’s{" "}
+              <code>mcpServers</code> settings, or enter the command and
+              arguments separately. Reload your client and try the prompt below.
+            </p>
+            <a
+              className="link"
+              href="https://github.com/nawazish2/pip-and-pixel/blob/main/mcp/README.md"
+            >
+              Tool reference ↗
+            </a>
+          </div>
+          <div className="snippet">
+            <div>
+              <strong>Terminal</strong>
+              <Copy value={setup} label="Copy setup" />
+            </div>
+            <pre>
+              <code>{setup}</code>
+            </pre>
+          </div>
+        </section>
+      )}
       <section className="recipe">
         <div className="sample">
           <h2>{guides[mode][0]}</h2>
@@ -136,7 +189,7 @@ export function Docs({
                 ))}
             </select>
           </label>
-          {mode === "Agents" && (
+          {prompt && (
             <div className="agent-tools">
               {entry.motion ? (
                 <div
@@ -157,7 +210,13 @@ export function Docs({
               ) : (
                 <strong>Static only</strong>
               )}
-              <a href={site + "llms.txt"}>llms.txt ↗</a>
+              {mode === "MCP" ? (
+                <a href="https://github.com/nawazish2/pip-and-pixel">
+                  Source ↗
+                </a>
+              ) : (
+                <a href={site + "llms.txt"}>llms.txt ↗</a>
+              )}
             </div>
           )}
           {mode === "Registry" ? (
@@ -188,7 +247,7 @@ export function Docs({
         <div className="snippet">
           <div>
             <strong>
-              {mode === "Agents"
+              {prompt
                 ? "Prompt"
                 : mode === "Registry"
                   ? "find.mjs"
@@ -199,10 +258,10 @@ export function Docs({
             <Copy
               key={code}
               value={code}
-              label={mode === "Agents" ? "Copy prompt" : "Copy code"}
+              label={prompt ? "Copy prompt" : "Copy code"}
             />
           </div>
-          {mode === "Agents" ? (
+          {prompt ? (
             <div className="agent-copy">
               <p>{code}</p>
               <a href={site + "registry.json"}>registry.json ↗</a>

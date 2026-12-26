@@ -95,6 +95,7 @@ export function Footer() {
           <strong>Learn</strong>
           <a href="#docs">Docs</a>
           <a href="#agents">For agents</a>
+          <a href="#mcp">MCP setup</a>
           <a href="#journal">Design notes</a>
           <a href="#guide">Usage guide</a>
         </div>

@@ -600,3 +600,25 @@ textarea.snippet {
     font-size: 13px;
   }
 }
+.docs .install {
+  margin-bottom: 28px;
+  background: #edf8ef;
+}
+.install .link {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+.install .snippet pre {
+  line-height: 2;
+}
+@media (max-width: 600px) {
+  .docs .modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .docs .modes button {
+    padding: 10px 4px;
+    font-size: 14px;
+  }
+}

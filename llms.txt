@@ -17,6 +17,13 @@ Read icons from the registry. Match an exact id first, then search name, keyword
 
 Preserve the 24 × 24 viewBox, currentColor and reduced-motion rules. Hide decorative SVGs from screen readers and give icon-only controls an accessible name. Use the exact path and report the registry version with the result.
 
+## Local MCP tools
+
+- [Server setup](https://github.com/nawazish2/pip-and-pixel/blob/main/mcp/README.md) — install the source locally and connect a stdio client.
+- [MCP example prompts](https://forma-little-icons.knawazish153.chatgpt.site/#mcp) — choose a specific drawing and variant.
+
+When connected, use search_icons for candidates, inspect_icon for an exact ID and get_icon for SVG markup. The server runs locally. Web clients can use the static registry above.
+
 ## Optional
 
 - [Integration examples](https://forma-little-icons.knawazish153.chatgpt.site/#docs) — HTML, React, motion and Node.js.

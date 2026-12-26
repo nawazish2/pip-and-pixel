@@ -1,8 +1,10 @@
 # Working with Pip & Pixel
 
-This repository contains the React and TypeScript gallery, original SVGs, standalone HTML studies and a static JSON index. The project is a public preview with reuse terms pending. There is no published icon package or MCP server.
+This repository contains the React and TypeScript gallery, original SVGs, standalone HTML studies and a static JSON index. The project is a public preview with reuse terms pending. The local stdio MCP server lives in mcp/server.mjs. There is no hosted MCP endpoint or published icon package.
 
 ## Retrieve an icon
+
+If the local Pip & Pixel MCP tools are connected, use search_icons to find candidates, inspect_icon to check the metadata and get_icon for SVG markup. See mcp/README.md for inputs and setup. Run npm run test:mcp after changing the server. Keep stdout reserved for MCP messages.
 
 Read registry.json at the repository root. Local search needs only Node.js.
 

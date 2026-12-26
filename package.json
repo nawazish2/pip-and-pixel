@@ -1,7 +1,7 @@
 {
   "name": "pip-and-pixel",
   "private": true,
-  "version": "0.12.0",
+  "version": "0.13.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,15 +9,20 @@
     "preview": "vite preview",
     "registry": "node scripts/registry.mjs",
     "search": "node scripts/search.mjs",
-    "test": "node scripts/registry.mjs --check && node --test scripts/registry.test.mjs scripts/exports.test.mjs",
-    "prebuild": "npm test"
+    "test": "node scripts/registry.mjs --check && node --test scripts/registry.test.mjs scripts/exports.test.mjs mcp/server.test.mjs",
+    "prebuild": "npm test",
+    "mcp": "node mcp/server.mjs",
+    "mcp:config": "node mcp/config.mjs",
+    "test:mcp": "node --test mcp/server.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/fraunces": "^6.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "fflate": "^0.8.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

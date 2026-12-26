@@ -14,7 +14,9 @@ The collection includes 50 icons across eight categories, 13 reduced-motion-awar
 
 Open [For agents](https://forma-little-icons.knawazish153.chatgpt.site/#agents) to generate a prompt for a static or animated icon. Copying a prompt runs nothing and sends no data to an AI provider. A web-enabled client can read [llms.txt](https://forma-little-icons.knawazish153.chatgpt.site/llms.txt), fetch the [JSON registry](https://forma-little-icons.knawazish153.chatgpt.site/registry.json) and resolve each SVG path relative to the registry URL. For offline work, use the registry and drawings in the full ZIP. Repository contributors can follow [AGENTS.md](AGENTS.md).
 
-The current integration uses static files. An MCP server is planned.
+## Local MCP server
+
+Connect a coding assistant over stdio to search, inspect and retrieve SVGs from the local checkout. See the [setup guide](mcp/README.md) or [try the prompt builder](https://forma-little-icons.knawazish153.chatgpt.site/#mcp). From an installed checkout, run `npm run test:mcp` and `npm run --silent mcp:config`. The configuration command prints JSON and leaves client settings untouched. The full source checkout is required. The gallery ZIP only contains the assets and discovery files.
 
 ## Developer guide
 

@@ -33,6 +33,22 @@ test("Documentation and downloads use the original drawings", async (t) => {
           code.includes(path),
       );
       assert.equal(strFromU8(archive[path]), raw);
+      const prompt = example(name, "MCP", animated).code;
+      assert.ok(
+        prompt.includes("search_icons") &&
+          prompt.includes("inspect_icon") &&
+          prompt.includes("get_icon"),
+      );
+      assert.ok(
+        prompt.includes(
+          JSON.stringify({
+            id,
+            variant: animated && motion ? "animated" : "static",
+            size: 32,
+            color: "#315de1",
+          }),
+        ),
+      );
     }
     for (const mode of motion ? ["HTML", "Motion"] : ["HTML"]) {
       const { code } = example(name, mode);
