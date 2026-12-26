@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parent
 out = root / "dist"
 out.mkdir(exist_ok=True)
-name = "Forma"
+name = "Pip-and-Pixel"
 icons = json.loads((root / "src/catalog.json").read_text())
 motion = json.loads((root / "src/motion.json").read_text())
 files = {}

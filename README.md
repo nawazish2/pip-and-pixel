@@ -1,29 +1,44 @@
-# Forma 0.6 · Public preview
+# Pip & Pixel
 
-A public preview of an icon library in progress. Licensing is undecided. No reuse license has been granted yet.
+A small design workshop for learning in public. Explore 50 SVG icons, 13 motion studies and three interactions. Try the ribbon on Save, then reload and compare it with Like.
 
-Home, Heart, Bookmark, Notification, Search, Folder, Coffee, Camera, Download and Settings form the signature set. Notification replaces Bell.
+**Public preview.** Reuse terms are undecided. No reuse license has been granted yet.
 
-The signature pack pairs each Static file with a Motion file of the same name. The full collection organizes 50 static drawings by category and puts all 13 animated variants in Motion. The full project also includes index.html, an offline gallery with search, stroke and color controls, and size comparisons in Design notes.
+## Run locally
 
-## Drawing rules
+From the repository root, with Python 3.10 or newer, run
 
-Use a 24 × 24 viewBox, 1.75-unit strokes, round caps and joins. Let a horizontal edge rise by about one unit over ten when it helps the silhouette. Check the result at 16, 20 and 24 pixels. Keep the resting shape recognizable with motion disabled.
-
-## Local experiments
-
-Drag a static SVG into your design editor. To preview motion on a web page, place this beside the Motion folder.
-
-```html
-<button aria-label="Save for later">
-  <img src="Motion/bookmark.svg" width="20" height="20" alt="">
-</button>
+```sh
+python3 build.py
+python3 -m http.server 8000 --directory dist
 ```
 
-Motion SVGs play once on load and honor reduced motion. To inherit text color or trigger an animation at a specific moment, insert the inline SVG at that moment. The gallery exports custom color and weight per icon. Download set always provides the default files.
+Open [the local gallery](http://localhost:8000). Run the build again after changing source files. No third-party Python packages are required.
 
-Try comparing the camera lens and the space beneath the coffee cup at 16 px. Which detail would you simplify first?
+## Deploy from GitHub
 
-## Microinteractions
+In [Cloudflare Workers & Pages](https://dash.cloudflare.com/), create an application and connect the GitHub repository. Choose the following settings.
 
-Open the three standalone files in Interactions in a browser. Like toggles in memory. Save stores a boolean in local storage under forma:save-demo:v1 when available. Copy SVG writes the Camera icon to the clipboard on click and offers manual copying when access is unavailable. Each control supports keyboard activation and reduced motion. These are local demonstrations, with no backend or user accounts.
+| Setting | Value |
+| --- | --- |
+| Worker name | `pip-and-pixel` |
+| Production branch | `main` |
+| Root | Repository root |
+| Build command | `python3 build.py` |
+| Deploy command | `npx wrangler deploy` |
+| Static assets | `./dist`, configured in wrangler.jsonc |
+
+Enable previews for other branches to review changes before merging. [Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/)
+
+## Inside the workshop
+
+- **Icons** contains static drawings by category. Add an entry in `src/catalog.json` for each new file.
+- **Motion** contains standalone SVGs that play once and respect reduced motion. Their colors and notes live in `src/motion.json`.
+- **Interactions** contains standalone HTML studies. Like resets on reload, Save uses local storage and Copy SVG writes a camera drawing to the clipboard.
+- **src** contains the site template and catalog. The build creates a standalone page with an embedded ZIP for offline use.
+
+## Design notes
+
+Use a 24 × 24 grid, round caps and joins, and a 1.75-unit stroke. Tilt a horizontal edge slightly where it helps the silhouette. Check the shape at 16, 20 and 24 px before adding movement.
+
+[Suggest an icon or report a problem](https://github.com/nawazish2/pip-and-pixel/issues). Include the size, what you expected and what you saw.
