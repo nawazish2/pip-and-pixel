@@ -19,9 +19,14 @@ Run `npm run build` to type-check the source, bundle the React application, vali
 
 Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. The previous Python build has been retired.
 
+## After hours
+
+The meadow at the top of the gallery turns into a campsite in the footer. Link to `#campfire` to jump directly to it. The fire, stars and wish animation respect the operating system’s reduced-motion preference.
+
 ## Workshop guide
 
 - Press `/` to search. Bookmark drawings to keep a browser-local collection. Download saved icons as a ZIP with your current stroke, size and color.
+- Switch between compact and comfortable grids. Use the left and right arrow keys in a preview to move through the current results. On desktop, hover over an icon to copy its SVG directly.
 - Open an icon to switch between static and animated SVG, or copy JSX. Default icons inherit the text color. Give icon-only buttons an accessible name.
 - The download in the site header contains the asset library. The release archive also includes the offline site, these notes and the font licenses.
 - Source SVGs live in `Icons` and `Motion`. Update `src/catalog.json` or `src/motion.json` alongside the drawings.

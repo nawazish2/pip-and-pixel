@@ -17,6 +17,8 @@ import {
 import meadow from "./meadow.svg?raw";
 import logo from "./mark.svg?inline";
 import "./style.css";
+import { Footer } from "./Footer";
+import "./experience.css";
 const git = "https://github.com/nawazish2/pip-and-pixel";
 const pages = {
   library: "Icons",
@@ -44,6 +46,9 @@ const symbols: Record<string, string> = {
   play: "M6 4l13 8-13 8Z",
   save: "M6 21V5q0-2 2-2h8q2 0 2 2v16l-6-4Z",
   glass: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+  compact:
+    "M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z",
+  roomy: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   dots: "M4 12h.1M12 12h.1M20 12h.1",
 };
 function Glyph({ n, size = 18 }: { n: string; size?: number }) {
@@ -111,7 +116,15 @@ function Modal({
     </dialog>
   );
 }
-function Copy({ value, label }: { value: string; label: string }) {
+function Copy({
+  value,
+  label,
+  quick = false,
+}: {
+  value: string;
+  label: string;
+  quick?: boolean;
+}) {
   const [ok, set] = useState(false);
   useEffect(() => {
     if (ok) {
@@ -121,7 +134,9 @@ function Copy({ value, label }: { value: string; label: string }) {
   }, [ok]);
   return (
     <button
-      className="primary"
+      className={quick ? "quick" : "primary"}
+      title={label}
+      aria-label={ok ? "Copied" : label}
       aria-live="polite"
       onClick={async () => {
         try {
@@ -133,7 +148,7 @@ function Copy({ value, label }: { value: string; label: string }) {
       }}
     >
       <Glyph n={ok ? "Check" : "Copy"} />
-      {ok ? "Copied" : label}
+      {quick ? ok ? <span>Copied</span> : null : ok ? "Copied" : label}
     </button>
   );
 }
@@ -230,6 +245,8 @@ function Inspector({
   pinned,
   toggle,
   initial,
+  step,
+  canStep,
 }: {
   item: Item;
   opt: Options;
@@ -238,10 +255,28 @@ function Inspector({
   pinned: boolean;
   toggle: () => void;
   initial: boolean;
+  step: (offset: number) => void;
+  canStep: boolean;
 }) {
   const [animated, animate] = useState(initial),
     [frame, replay] = useState(0),
     [react, useReactCode] = useState(false);
+  useEffect(() => {
+    function move(event: KeyboardEvent) {
+      if (
+        !canStep ||
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLTextAreaElement
+      )
+        return;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(event.key === "ArrowRight" ? 1 : -1);
+      }
+    }
+    window.addEventListener("keydown", move);
+    return () => window.removeEventListener("keydown", move);
+  }, [step, canStep]);
   const svg = format(item, opt, animated),
     code = react ? jsx(svg) : svg;
   const pale = isLight(opt.color);
@@ -252,8 +287,28 @@ function Inspector({
         style={{ backgroundColor: pale ? "#1b253c" : item.tint || "#edf2fe" }}
       >
         <Pin {...{ item, pinned, toggle }} />
-        <Art key={frame} svg={svg} size={92} />
-        {animated && (
+        <Art key={item.name + frame} svg={svg} size={92} />
+        {canStep && (
+          <>
+            <button
+              aria-label="Previous icon"
+              title="Previous icon (left key)"
+              className="browse previous"
+              onClick={() => step(-1)}
+            >
+              <Glyph n="back" />
+            </button>
+            <button
+              aria-label="Next icon"
+              title="Next icon (right key)"
+              className="browse next"
+              onClick={() => step(1)}
+            >
+              <Glyph n="next" />
+            </button>
+          </>
+        )}
+        {animated && item.motion && (
           <button
             className="square"
             aria-label="Replay"
@@ -385,6 +440,11 @@ function Card({
         <span>{item.name}</span>
       </button>
       <Pin {...{ item, pinned, toggle }} />
+      <Copy
+        quick
+        label={"Copy " + item.name + " SVG"}
+        value={format(item, opt, motion)}
+      />
     </div>
   );
 }
@@ -412,10 +472,18 @@ function Interactions() {
   ];
   return (
     <>
-      <h2>Microinteractions</h2>
-      <p>
-        Try each button, then explore the HTML, CSS and JavaScript behind it.
-      </p>
+      <div className="storyhead">
+        <span className="stamp">
+          <Glyph n="Heart" size={25} />
+        </span>
+        <h2>
+          Small actions, <em>big feelings.</em>
+        </h2>
+        <p>
+          Three microinteractions to try, with the HTML, CSS and JavaScript
+          behind each one.
+        </p>
+      </div>
       <div className="demos">
         {demos.map(([key, title, note, color]) => {
           const html = examples["../Interactions/" + key + ".html"];
@@ -467,11 +535,44 @@ function Interactions() {
   );
 }
 function Journal() {
+  useEffect(() => {
+    if (location.hash === "#guide")
+      document.getElementById("instructions")?.scrollIntoView();
+  }, []);
   const mail = lookup("Mail").raw;
   return (
     <div className="journal">
-      <h2>Design notes</h2>
-      <p>A notebook for the little decisions behind Pip &amp; Pixel.</p>
+      <div className="storyhead">
+        <span className="stamp">
+          <Glyph n="Edit" size={25} />
+        </span>
+        <h2>
+          Design <em>notes.</em>
+        </h2>
+        <p>A notebook for the little decisions behind Pip &amp; Pixel.</p>
+      </div>
+      <details>
+        <summary>Why does the day end at a campfire?</summary>
+        <p>
+          The header and footer share two characters and one landscape. At the
+          top, Pip and Pixel greet you in daylight. At the bottom, they’re
+          sharing a quiet moment by the fire. Visit the{" "}
+          <a href="#campfire">campfire</a> and try “Make a wish” to send
+          shooting stars over the hills.
+        </p>
+        <div className="palette">
+          {[
+            "#dbeaff",
+            "#d5e993",
+            "#ffca47",
+            "#739aff",
+            "#223364",
+            "#121f37",
+          ].map((color) => (
+            <span key={color} style={{ background: color }} title={color} />
+          ))}
+        </div>
+      </details>
       <details open>
         <summary>How small can a detail go?</summary>
         <p>
@@ -529,7 +630,7 @@ function Journal() {
           for 1.8 seconds. <a href="#interactions">Try all three</a>.
         </p>
       </details>
-      <details open={location.hash === "#guide"}>
+      <details id="instructions" open={location.hash === "#guide"}>
         <summary>How to use the preview</summary>
         <p>
           Choose an icon and adjust size, stroke and color. Copy SVG for HTML,
@@ -553,6 +654,13 @@ function App() {
     [active, inspect] = useState<Item | null>(null);
   const [opt, update] = useState(defaults),
     [tuning, tune] = useState(false),
+    [compact, setCompact] = useState(() => {
+      try {
+        return localStorage.getItem("pip-pixel:density") === "compact";
+      } catch {
+        return false;
+      }
+    }),
     [run, play] = useState(0),
     [hop, jump] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -583,7 +691,20 @@ function App() {
       inspect(null);
       tune(false);
       play(0);
-      window.scrollTo(0, 0);
+      if (location.hash === "#campfire")
+        requestAnimationFrame(() =>
+          document.getElementById("campfire")?.scrollIntoView({ block: "end" }),
+        );
+      else if (location.hash === "#guide")
+        requestAnimationFrame(() => {
+          const guide =
+            document.querySelector<HTMLDetailsElement>("#instructions");
+          if (guide) {
+            guide.open = true;
+            guide.scrollIntoView();
+          }
+        });
+      else window.scrollTo(0, 0);
     }
     const keys = (e: KeyboardEvent) => {
       if (
@@ -634,6 +755,13 @@ function App() {
     ...featured.map(lookup),
     ...list.filter((i) => !featured.includes(i.name)),
   ];
+  const [pastHero, scrollState] = useState(false);
+  useEffect(() => {
+    const onScroll = () => scrollState(window.scrollY > 420);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const selected = list.filter((i) => pins.includes(i.name));
   const items = (isMotion ? moving : ordered).filter(
     (i) =>
@@ -656,6 +784,12 @@ function App() {
           <nav>
             {Object.entries(pages).map(([key, n]) => (
               <a
+                onClick={() => {
+                  if (page === key) {
+                    clear();
+                    window.scrollTo(0, 0);
+                  }
+                }}
                 key={key}
                 aria-current={page === key ? "page" : undefined}
                 href={"#" + key}
@@ -750,27 +884,34 @@ function App() {
       <main className="shell">
         {browse ? (
           <>
-            <div className="toolbar">
-              <div className="filters">
-                {isLibrary ? (
-                  categories.map((n) => (
-                    <button
-                      key={n}
-                      className={group === n ? "chosen" : ""}
-                      aria-pressed={group === n}
-                      onClick={() => category(n)}
-                    >
-                      {n}
-                    </button>
-                  ))
-                ) : (
-                  <button className="chosen" onClick={() => play(run + 1)}>
-                    <Glyph n="replay" />
-                    Play all
-                  </button>
-                )}
+            <div className="collection-head">
+              <div>
+                <h2>{isMotion ? "Motion studies" : "Icon library"}</h2>
+                <span>{isMotion ? moving.length : list.length}</span>
               </div>
               <div className="tools">
+                <div className="layout-switch">
+                  {["Comfortable", "Compact"].map((name, i) => (
+                    <button
+                      key={name}
+                      aria-label={name + " grid"}
+                      title={name + " grid"}
+                      aria-pressed={compact === !!i}
+                      onClick={() => {
+                        setCompact(!!i);
+                        try {
+                          localStorage.setItem(
+                            "pip-pixel:density",
+                            i ? "compact" : "comfortable",
+                          );
+                        } catch {}
+                      }}
+                    >
+                      <Glyph n={i ? "compact" : "roomy"} size={17} />
+                    </button>
+                  ))}
+                </div>
+
                 <button
                   className="saved"
                   title="Saved icons"
@@ -790,11 +931,33 @@ function App() {
                   aria-label="Customize icons"
                   title="Customize icons"
                   aria-expanded={tuning}
-                  className="square"
+                  className="settingsButton"
                   onClick={() => tune(!tuning)}
                 >
-                  <Glyph n="tune" size={20} />
+                  <Glyph n="tune" size={19} />
+                  <span>Customize</span>
                 </button>
+              </div>
+            </div>
+            <div className="toolbar">
+              <div className="filters">
+                {isLibrary ? (
+                  categories.map((n) => (
+                    <button
+                      key={n}
+                      className={group === n ? "chosen" : ""}
+                      aria-pressed={group === n}
+                      onClick={() => category(n)}
+                    >
+                      {n}
+                    </button>
+                  ))
+                ) : (
+                  <button className="chosen" onClick={() => play(run + 1)}>
+                    <Glyph n="replay" />
+                    Play all
+                  </button>
+                )}
               </div>
             </div>
             {tuning && (
@@ -821,7 +984,13 @@ function App() {
                 </button>
               </div>
             )}
-            <div className={"grid " + (isMotion ? "motion" : "")}>
+            <div
+              className={
+                "grid " +
+                (isMotion ? "motion" : "") +
+                (compact ? " compact" : "")
+              }
+            >
               {items.map((i) => (
                 <Card
                   key={i.name}
@@ -853,18 +1022,36 @@ function App() {
             )}
           </>
         ) : page === "journal" ? (
-          <Journal />
+          <Journal key={location.hash} />
         ) : (
           <Interactions />
         )}
       </main>
-      <footer className="shell bar">
-        <span>Public preview · Reuse terms pending</span>
-        <a href="#guide">How to use</a>
-        <a href={git + "/issues"}>Suggest an icon</a>
-      </footer>
+      {pastHero && browse && (
+        <button
+          className="float-search"
+          aria-label="Return to search"
+          onClick={() => {
+            window.scrollTo(0, 0);
+            input.current?.focus();
+          }}
+        >
+          <Glyph n="glass" />
+          Search <kbd>/</kbd>
+        </button>
+      )}
+      <Footer />
       {active && (
         <Inspector
+          canStep={items.length > 1}
+          step={(dir) =>
+            inspect(
+              items[
+                (Math.max(items.indexOf(active), 0) + dir + items.length) %
+                  items.length
+              ],
+            )
+          }
           item={active}
           initial={isMotion}
           opt={opt}
