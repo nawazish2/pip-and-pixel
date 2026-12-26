@@ -1,5 +1,5 @@
 import { useState, type ComponentType } from "react";
-import { moving, lookup, jsx } from "./library";
+import { list, lookup, jsx } from "./library";
 import registry from "../registry.json";
 import "./docs.css";
 
@@ -22,7 +22,12 @@ const guides = {
   ],
 };
 type Mode = keyof typeof guides;
-const choices = [...moving].sort((a, b) => a.name.localeCompare(b.name));
+const componentName = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("") + "Icon";
+const choices = [...list].sort((a, b) => a.name.localeCompare(b.name));
 export function example(name: string, mode: Mode) {
   const item = lookup(name);
   const entry = registry.icons.find((i) => i.name === name)!;
@@ -35,7 +40,7 @@ export function example(name: string, mode: Mode) {
     .replace("  </svg>", "</svg>");
   const code =
     mode === "React"
-      ? `export default function ${name}Icon() {
+      ? `export default function ${componentName(name)}() {
   return (
     ${jsx(markup).replaceAll("\n", "\n    ")}
   );
@@ -64,13 +69,16 @@ export function Docs({
   const { item, entry, raw, code } = example(name, mode);
   return (
     <article className="docs">
-      <h1>
-        Developer <em>guide</em>
-      </h1>
-      <p>Choose an example, pick a drawing and copy the code.</p>
       <div className="modes" role="group" aria-label="Example format">
         {(Object.keys(guides) as Mode[]).map((m) => (
-          <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>
+          <button
+            key={m}
+            aria-pressed={mode === m}
+            onClick={() => {
+              if (m === "Motion" && !item.motion) select("Heart");
+              setMode(m);
+            }}
+          >
             {m}
           </button>
         ))}
@@ -82,9 +90,11 @@ export function Docs({
           <label>
             Example icon
             <select value={name} onChange={(e) => select(e.target.value)}>
-              {choices.map((i) => (
-                <option key={i.name}>{i.name}</option>
-              ))}
+              {choices
+                .filter((i) => mode !== "Motion" || i.motion)
+                .map((i) => (
+                  <option key={i.name}>{i.name}</option>
+                ))}
             </select>
           </label>
           {mode === "Registry" ? (
@@ -93,11 +103,14 @@ export function Docs({
               <code>
                 {entry.svg}
                 <br />
-                {entry.motion?.svg}
+                {entry.motion?.svg ?? "Static only"}
               </code>
             </div>
           ) : (
-            <div className="drawing" style={{ backgroundColor: item.tint }}>
+            <div
+              className="drawing"
+              style={{ backgroundColor: item.tint || "#e8f2ff" }}
+            >
               <span
                 key={name + mode + run}
                 aria-hidden="true"
@@ -115,13 +128,36 @@ export function Docs({
               {mode === "Registry"
                 ? "find.mjs"
                 : mode === "React"
-                  ? name + "Icon.jsx"
+                  ? componentName(name) + ".jsx"
                   : entry.id + ".html"}
             </strong>
             <Copy key={name + mode} value={code} label="Copy code" />
           </div>
           <pre tabIndex={0} aria-label="Example code">
-            <code>{code}</code>
+            <code>
+              {code
+                .split(
+                  /("[^\n"]*"|<\/?[\w-]+|(?<![\w-])(?:const|function|return|export|default|import|from|if|throw|new)\b)/g,
+                )
+                .map((part, i) =>
+                  i % 2 ? (
+                    <span
+                      key={i}
+                      className={
+                        part.startsWith('"')
+                          ? "string"
+                          : part.startsWith("<")
+                            ? "tag"
+                            : "keyword"
+                      }
+                    >
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+            </code>
           </pre>
         </div>
       </section>

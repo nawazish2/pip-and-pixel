@@ -12,7 +12,7 @@ The collection includes 50 icons across eight categories, 13 reduced-motion-awar
 
 ## Developer guide
 
-Open [Docs](https://forma-little-icons.knawazish153.chatgpt.site/#docs) or select Docs in the offline site. The 13 drawings with animated variants each have four examples.
+Open [Docs](https://forma-little-icons.knawazish153.chatgpt.site/#docs) or select Docs in the offline site. All 50 drawings have HTML, React and Registry examples. The Motion tab shows the 13 drawings with animated variants.
 
 - **HTML** embeds a static SVG that inherits text color.
 - **React** exports a standalone JSX component. Save the Heart example as `HeartIcon.jsx`, import it with `import HeartIcon from "./HeartIcon.jsx"` and render `<button type="button"><HeartIcon /> Favorite</button>` in your component.
@@ -42,7 +42,7 @@ The meadow at the top of the gallery turns into a campsite in the footer. Link t
 
 ## Workshop guide
 
-- Press `/` to search. Bookmark drawings to keep a browser-local collection. Download saved icons as a ZIP with your current stroke, size and color.
+- Press `/` to search. Bookmark drawings to keep a browser-local collection. Download saved icons as a ZIP with your current stroke, size and color. The Motion gallery exports saved animations, and the Icons page exports static drawings.
 - Switch between compact and comfortable grids. Use the left and right arrow keys in a preview to move through the current results. On desktop, hover over an icon to copy its SVG directly.
 - Open an icon to switch between static and animated SVG, or copy JSX. Default icons inherit the text color. Give icon-only buttons an accessible name.
 - The download in the site header contains the asset library. The release archive also includes the offline site, these notes and the font licenses.

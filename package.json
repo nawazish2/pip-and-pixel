@@ -1,7 +1,7 @@
 {
   "name": "pip-and-pixel",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.11.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "registry": "node scripts/registry.mjs",
     "search": "node scripts/search.mjs",
-    "test": "node scripts/registry.mjs --check && node --test scripts/registry.test.mjs",
+    "test": "node scripts/registry.mjs --check && node --test scripts/registry.test.mjs scripts/exports.test.mjs",
     "prebuild": "npm test"
   },
   "dependencies": {

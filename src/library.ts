@@ -76,12 +76,12 @@ export function download(
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-export function bundle(saved?: Item[], opt = defaults) {
+export function buildZip(saved?: Item[], opt = defaults, animate = false) {
   const files: Record<string, Uint8Array> = {};
   if (saved) {
     for (const item of saved)
       files[item.name.toLowerCase().replaceAll(" ", "-") + ".svg"] = strToU8(
-        format(item, opt),
+        format(item, opt, animate),
       );
   } else {
     files["registry.json"] = strToU8(registry);
@@ -95,9 +95,16 @@ export function bundle(saved?: Item[], opt = defaults) {
   files["Preview.txt"] = strToU8(
     "Pip & Pixel | Public preview. Reuse terms pending.\nhttps://github.com/nawazish2/pip-and-pixel",
   );
+  return new Uint8Array(zipSync(files)).buffer;
+}
+export function bundle(saved?: Item[], opt = defaults, animate = false) {
   download(
-    saved ? "Pip-and-Pixel-saved.zip" : "Pip-and-Pixel.zip",
-    new Uint8Array(zipSync(files)).buffer,
+    saved
+      ? animate
+        ? "Pip-and-Pixel-motion.zip"
+        : "Pip-and-Pixel-saved.zip"
+      : "Pip-and-Pixel.zip",
+    buildZip(saved, opt, animate),
     "application/zip",
   );
 }

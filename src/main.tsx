@@ -14,7 +14,7 @@ import {
   bundle,
   download,
 } from "./library";
-import meadow from "./meadow.svg?raw";
+import { Chapter } from "./Chapter";
 import logo from "./mark.svg?inline";
 import "./style.css";
 import { Docs } from "./Docs";
@@ -22,6 +22,7 @@ import { Footer } from "./Footer";
 import "./experience.css";
 import "./organize.css";
 import { Landing } from "./landing/Landing";
+import "./chapters.css";
 const git = "https://github.com/nawazish2/pip-and-pixel";
 const pages = {
   library: "Icons",
@@ -288,99 +289,111 @@ function Inspector({
   const pale = isLight(opt.color);
   return (
     <Modal title={item.name} close={close}>
-      <div
-        className={"preview " + (pale ? "dark" : "")}
-        style={{ backgroundColor: pale ? "#1b253c" : item.tint || "#edf2fe" }}
-      >
-        <Pin {...{ item, pinned, toggle }} />
-        <Art key={item.name + frame} svg={svg} size={92} />
-        {canStep && (
-          <>
-            <button
-              aria-label="Previous icon"
-              title="Previous icon (left key)"
-              className="browse previous"
-              onClick={() => step(-1)}
-            >
-              <Glyph n="back" />
-            </button>
-            <button
-              aria-label="Next icon"
-              title="Next icon (right key)"
-              className="browse next"
-              onClick={() => step(1)}
-            >
-              <Glyph n="next" />
-            </button>
-          </>
-        )}
-        {animated && item.motion && (
-          <button
-            className="square"
-            aria-label="Replay"
-            onClick={() => replay(frame + 1)}
+      <div className="inspect-layout">
+        <div className="specimen">
+          <div
+            className={"preview " + (pale ? "dark" : "")}
+            style={{
+              backgroundColor: pale ? "#1b253c" : item.tint || "#edf2fe",
+            }}
           >
-            <Glyph n="replay" />
-          </button>
-        )}
-      </div>
-      <div className="bar variant">
-        <span className={pale ? "actual dark" : "actual"}>
-          <Art svg={format(item, opt)} size={opt.size} />
-          {opt.size}px
-        </span>
-        {item.motion && (
-          <div className="switch">
-            {["Static", "Animated"].map((s, i) => (
+            <Pin {...{ item, pinned, toggle }} />
+            <Art key={item.name + frame} svg={svg} size={92} />
+            {canStep && (
+              <>
+                <button
+                  aria-label="Previous icon"
+                  title="Previous icon (left key)"
+                  className="browse previous"
+                  onClick={() => step(-1)}
+                >
+                  <Glyph n="back" />
+                </button>
+                <button
+                  aria-label="Next icon"
+                  title="Next icon (right key)"
+                  className="browse next"
+                  onClick={() => step(1)}
+                >
+                  <Glyph n="next" />
+                </button>
+              </>
+            )}
+            {animated && item.motion && (
               <button
-                key={s}
-                aria-pressed={animated === !!i}
-                onClick={() => animate(!!i)}
+                className="square"
+                aria-label="Replay"
+                onClick={() => replay(frame + 1)}
               >
-                {s}
+                <Glyph n="replay" />
               </button>
-            ))}
+            )}
           </div>
-        )}
-      </div>
-      {item.note && <p className="caption">{item.note}</p>}
-      <Controls opt={opt} update={update} />
-      <div className="bar">
-        <div className="switch">
-          {["SVG", "JSX"].map((s, i) => (
-            <button
-              key={s}
-              aria-pressed={react === !!i}
-              onClick={() => useReactCode(!!i)}
-            >
-              {s}
-            </button>
-          ))}
+          <div className="bar variant">
+            <span className={pale ? "actual dark" : "actual"}>
+              <Art svg={format(item, opt)} size={opt.size} />
+              {opt.size}px
+            </span>
+            {item.motion && (
+              <div className="switch">
+                {["Static", "Animated"].map((s, i) => (
+                  <button
+                    key={s}
+                    aria-pressed={animated === !!i}
+                    onClick={() => animate(!!i)}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {item.note && <p className="caption">{item.note}</p>}
         </div>
-        <small>Preview · Reuse terms pending</small>
-      </div>
-      <textarea
-        aria-label="Icon source"
-        readOnly
-        value={code}
-        onFocus={(e) => e.target.select()}
-      />
-      <div className="buttons">
-        <Copy key={code} value={code} label={react ? "Copy JSX" : "Copy SVG"} />
-        <button
-          className="outline"
-          onClick={() =>
-            download(
-              item.name.toLowerCase().replaceAll(" ", "-") +
-                (animated ? "-motion" : "") +
-                ".svg",
-              svg,
-            )
-          }
-        >
-          <Glyph n="Download" />
-          Save SVG
-        </button>
+        <div className="inspector-controls">
+          <Controls opt={opt} update={update} />
+          <div className="bar">
+            <div className="switch">
+              {["SVG", "JSX"].map((s, i) => (
+                <button
+                  key={s}
+                  aria-pressed={react === !!i}
+                  onClick={() => useReactCode(!!i)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            <small>Preview · Reuse terms pending</small>
+          </div>
+          <textarea
+            aria-label="Icon source"
+            readOnly
+            value={code}
+            onFocus={(e) => e.target.select()}
+          />
+          <div className="buttons">
+            <Copy
+              key={code}
+              value={code}
+              label={react ? "Copy JSX" : "Copy SVG"}
+            />
+            <button
+              className="outline"
+              onClick={() =>
+                download(
+                  item.name.toLowerCase().replaceAll(" ", "-") +
+                    (animated && item.motion ? "-motion" : "") +
+                    ".svg",
+                  svg,
+                )
+              }
+            >
+              <Glyph n="Download" />
+              Save SVG
+            </button>
+          </div>
+        </div>
       </div>
     </Modal>
   );
@@ -441,10 +454,20 @@ function Card({
         <Art
           key={count + "-" + run}
           svg={format(item, opt, !!(count || run))}
-          size={motion ? 56 : Math.min(48, opt.size + 8)}
+          size={motion ? 58 : Math.min(48, opt.size + 10)}
         />
         <span>{item.name}</span>
       </button>
+      {motion && (
+        <button
+          className="tile-replay"
+          title={"Replay " + item.name}
+          aria-label={"Replay " + item.name}
+          onClick={play}
+        >
+          <Glyph n="replay" size={16} />
+        </button>
+      )}
       <Pin {...{ item, pinned, toggle }} />
       <Copy
         quick
@@ -456,6 +479,7 @@ function Card({
 }
 function Interactions() {
   const [source, select] = useState("");
+  const selectedDemo = examples["../Interactions/" + source + ".html"];
   const demos = [
     [
       "like",
@@ -478,59 +502,63 @@ function Interactions() {
   ];
   return (
     <>
-      <div className="storyhead">
-        <span className="stamp">
-          <Glyph n="Heart" size={25} />
-        </span>
-        <h2>
-          Small actions, <em>big feelings.</em>
-        </h2>
-        <p>
-          Three microinteractions to try, with the HTML, CSS and JavaScript
-          behind each one.
-        </p>
-      </div>
       <div className="demos">
         {demos.map(([key, title, note, color]) => {
           const html = examples["../Interactions/" + key + ".html"];
           return (
             <article key={key}>
-              <iframe
-                style={{ background: color }}
-                title={title + " example"}
-                allow="clipboard-write"
-                srcDoc={
-                  html +
-                  "<style>body{margin:0;height:100dvh;display:grid;place-items:center}</style>"
-                }
-              />
+              <div className="trydemo" style={{ backgroundColor: color }}>
+                <iframe
+                  title={title + " example"}
+                  allow="clipboard-write"
+                  srcDoc={
+                    html +
+                    "<style>body{margin:0;height:100dvh;display:grid;place-items:center}</style>"
+                  }
+                />
+              </div>
               <div className="bar">
                 <h3>{title}</h3>
-                <button className="link" onClick={() => select(html)}>
+                <button className="link" onClick={() => select(key)}>
                   <Glyph n="code" />
                   View code
                 </button>
               </div>
               <p>{note}</p>
+              <div className="demo-tools">
+                <Copy label="Copy code" value={html} />
+                <button
+                  className="outline"
+                  onClick={() => download(key + ".html", html, "text/html")}
+                >
+                  <Glyph n="Download" />
+                  HTML
+                </button>
+              </div>
             </article>
           );
         })}
       </div>
       {source && (
-        <Modal title="Interaction source" close={() => select("")}>
+        <Modal
+          title={demos.find((d) => d[0] === source)?.[1] + " source"}
+          close={() => select("")}
+        >
           <p>Standalone HTML with inline CSS and JavaScript.</p>
           <textarea
             className="snippet"
             aria-label="Interaction HTML"
-            value={source}
+            value={selectedDemo}
             readOnly
             onFocus={(e) => e.target.select()}
           />
           <div className="buttons">
-            <Copy value={source} label="Copy code" />
+            <Copy value={selectedDemo} label="Copy code" />
             <button
               className="outline"
-              onClick={() => download("interaction.html", source, "text/html")}
+              onClick={() =>
+                download(source + ".html", selectedDemo, "text/html")
+              }
             >
               Download HTML
             </button>
@@ -548,16 +576,7 @@ function Journal() {
   const mail = lookup("Mail").raw;
   return (
     <div className="journal">
-      <div className="storyhead">
-        <span className="stamp">
-          <Glyph n="Edit" size={25} />
-        </span>
-        <h2>
-          Design <em>notes.</em>
-        </h2>
-        <p>A notebook for the little decisions behind Pip &amp; Pixel.</p>
-      </div>
-      <details>
+      <details open={location.hash === "#journal"}>
         <summary>Why does the day end at a campfire?</summary>
         <p>
           The header and footer share two characters and one landscape. At the
@@ -678,8 +697,7 @@ function App() {
         return false;
       }
     }),
-    [run, play] = useState(0),
-    [hop, jump] = useState(0);
+    [run, play] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const [pins, setPins] = useState<string[]>(() => {
     try {
@@ -763,7 +781,11 @@ function App() {
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = source.filter((i) => terms.every((t) => i.terms.includes(t)));
   const all = categories[0];
-  const choices = [all, "Saved", ...(isMotion ? [] : categoryOrder)];
+  const choices = [
+    all,
+    "Saved",
+    ...categoryOrder.filter((cat) => source.some((i) => i.category === cat)),
+  ];
   const visible = saved ? "Saved" : group;
   const countFor = (key: string) =>
     matches.filter(
@@ -776,7 +798,7 @@ function App() {
   );
   const sections = (
     isMotion
-      ? [{ name: "Animated icons", entries: filtered }]
+      ? [{ name: group === all ? "Animated icons" : group, entries: filtered }]
       : categoryOrder.map((name) => ({
           name,
           entries: filtered
@@ -854,59 +876,24 @@ function App() {
           </div>
         </div>
       </header>
-      {browse && (
-        <section className="hero">
-          <button
-            aria-label="Make Pip and Pixel jump"
-            className={"scene " + (hop ? "jump" : "")}
-            key={hop}
-            onClick={() => jump(hop + 1)}
-            dangerouslySetInnerHTML={{ __html: meadow }}
-          />
-          <div className="intro">
-            <h1>
-              {isMotion ? "Icons in " : "Icons with "}
-              <em>
-                {isMotion ? "motion." : "character."}
-                <svg
-                  viewBox="0 0 300 17"
-                  fill="none"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M3 14Q112 -1 295 8Q234 6 161 14"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </em>
-            </h1>
-            <p>
-              {isMotion
-                ? "Hover or tap to see 13 little gestures."
-                : "50 playful SVG icons and 13 animations."}
-            </p>
-          </div>
-        </section>
-      )}
+      {page !== "home" && <Chapter page={page} />}
       {page === "home" ? (
         <Landing opt={opt} update={update} Copy={Copy} Controls={Controls} />
       ) : (
         <main className={"shell " + (browse ? "catalogue" : "")}>
           {browse ? (
             <>
-              <div ref={shelf} className="shelf">
+              <div ref={shelf} className={isMotion ? "shelf cinema" : "shelf"}>
                 <div className="shelfbar">
-                  <h2>{isMotion ? "Motion" : "Icon library"}</h2>
+                  <h2>Browse</h2>
                   <div className="search">
                     <Glyph n="glass" size={23} />
                     <input
-                      aria-label="Search icons"
-                      ref={input}
-                      placeholder={
-                        isMotion ? "Find an animation…" : "Search icons…"
+                      aria-label={
+                        isMotion ? "Search animations" : "Search icons"
                       }
+                      ref={input}
+                      placeholder={isMotion ? "Search…" : "Search icons…"}
                       value={query}
                       onChange={(e) => {
                         search(e.target.value);
@@ -993,7 +980,7 @@ function App() {
                   <aside aria-label="Icon filters" className="directory">
                     {choices.map((n) => (
                       <React.Fragment key={n}>
-                        {n === categoryOrder[0] && <h3>Categories</h3>}
+                        {n === choices[2] && <h3>Categories</h3>}
                         <button
                           aria-label={n === "Saved" ? "Saved icons" : n}
                           aria-pressed={visible === n}
@@ -1029,7 +1016,7 @@ function App() {
                         {saved && selected.length > 0 && (
                           <button
                             className="link"
-                            onClick={() => bundle(selected, opt)}
+                            onClick={() => bundle(selected, opt, isMotion)}
                           >
                             Download saved ({selected.length})
                           </button>
