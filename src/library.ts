@@ -1,7 +1,8 @@
 import catalog from "./catalog.json";
 import motion from "./motion.json";
-import { tags } from "./aliases";
+import aliases from "./aliases.json";
 import { zipSync, strToU8 } from "fflate";
+const tags: Record<string, string> = aliases;
 const icons = import.meta.glob<string>("../Icons/**/*.svg", {
   eager: true,
   query: "?raw",
@@ -26,7 +27,7 @@ export const list = catalog.map(([name, category, path]) => ({
     string | undefined,
   note: notes[name]?.[1],
   tint: notes[name]?.[0],
-  terms: [name, category, tags[name]].join(" ").toLowerCase(),
+  terms: [name, category, tags[name] ?? ""].join(" ").toLowerCase(),
 }));
 export type Item = (typeof list)[number];
 export const lookup = (name: string) => list.find((i) => i.name === name)!;

@@ -34,3 +34,17 @@ The meadow at the top of the gallery turns into a campsite in the footer. Link t
 - Typography uses DM Sans and Fraunces. License texts are in `src`.
 
 [Suggest an icon or report a problem](https://github.com/nawazish2/pip-and-pixel/issues). Include the size, the action and what you expected to see.
+
+## Search the registry
+
+[registry.json](./registry.json) lists every drawing by stable filename ID, display name, category and keywords. Each entry has a static SVG path. The motion field is either null or an object with the animated SVG path and a description. Resolve both paths relative to the registry file. The shared viewBox is 24 × 24. Reuse terms are pending.
+
+Search locally with Node.js, with no installation required. Each command prints a JSON array. All search words must match, case-insensitively. Category names match exactly, ignoring case.
+
+```sh
+node scripts/search.mjs bell
+node scripts/search.mjs favorite --category Social --motion
+node scripts/search.mjs --motion
+```
+
+After changing drawings, catalog data, aliases, motion notes or the project version, run `npm run registry` and commit the updated JSON. Run `npm test` to check the index and search behavior. The production build includes the registry and its referenced SVGs in both `dist/` and the offline release ZIP. This is a static file, so clients filter the data locally.

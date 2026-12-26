@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { zipSync, unzipSync } from "fflate";
 const files = {};
 function collect(dir) {
@@ -9,6 +10,12 @@ function collect(dir) {
   }
 }
 for (const dir of ["Icons", "Interactions", "Motion"]) collect(dir);
+files["registry.json"] = readFileSync("registry.json");
+for (const [path, data] of Object.entries(files)) {
+  if (!path.endsWith(".svg") && path !== "registry.json") continue;
+  mkdirSync(dirname("dist/" + path), { recursive: true });
+  writeFileSync("dist/" + path, data);
+}
 files["index.html"] = readFileSync("dist/index.html");
 files["README.md"] = readFileSync("README.md");
 for (const f of ["dm-sans", "fraunces"])
