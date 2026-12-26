@@ -10,6 +10,12 @@ The collection includes 50 icons across eight categories, 13 reduced-motion-awar
 
 **Public preview.** Reuse terms for the project are undecided. The bundled fonts retain their own licenses.
 
+## Agent discovery
+
+Open [For agents](https://forma-little-icons.knawazish153.chatgpt.site/#agents) to generate a prompt for a static or animated icon. Copying a prompt runs nothing and sends no data to an AI provider. A web-enabled client can read [llms.txt](https://forma-little-icons.knawazish153.chatgpt.site/llms.txt), fetch the [JSON registry](https://forma-little-icons.knawazish153.chatgpt.site/registry.json) and resolve each SVG path relative to the registry URL. For offline work, use the registry and drawings in the full ZIP. Repository contributors can follow [AGENTS.md](AGENTS.md).
+
+The current integration uses static files. An MCP server is planned.
+
 ## Developer guide
 
 Open [Docs](https://forma-little-icons.knawazish153.chatgpt.site/#docs) or select Docs in the offline site. All 50 drawings have HTML, React and Registry examples. The Motion tab shows the 13 drawings with animated variants.
@@ -34,7 +40,7 @@ Run `npm run build` to type-check the source, bundle the React application, vali
 
 ## Cloudflare Workers Static Assets
 
-Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. Set the social image URLs in index.html to your production domain when moving the site.
+Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. Set the public URLs in index.html, src/Docs.tsx and llms.txt to your production domain when moving the site.
 
 ## After hours
 

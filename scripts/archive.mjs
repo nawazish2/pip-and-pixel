@@ -10,9 +10,10 @@ function collect(dir) {
   }
 }
 for (const dir of ["Icons", "Interactions", "Motion"]) collect(dir);
-files["registry.json"] = readFileSync("registry.json");
+for (const path of ["registry.json", "llms.txt"])
+  files[path] = readFileSync(path);
 for (const [path, data] of Object.entries(files)) {
-  if (!path.endsWith(".svg") && path !== "registry.json") continue;
+  if (path.endsWith(".html")) continue;
   mkdirSync(dirname("dist/" + path), { recursive: true });
   writeFileSync("dist/" + path, data);
 }

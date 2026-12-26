@@ -1,0 +1,24 @@
+# Pip & Pixel
+
+> A public preview of 50 SVG icons, 13 animated variants and three HTML interaction studies. Reuse terms are pending.
+
+## Find a drawing
+
+- [Icon registry](https://forma-little-icons.knawazish153.chatgpt.site/registry.json) — JSON with schemaVersion, version, reuseTerms, viewBox and icons.
+- [Agent examples](https://forma-little-icons.knawazish153.chatgpt.site/#agents) — copy a task for a particular icon.
+- [Repository instructions](https://github.com/nawazish2/pip-and-pixel/blob/main/AGENTS.md) — local search, editing and verification.
+
+Read icons from the registry. Match an exact id first, then search name, keywords and category. For example, bell matches notification. Resolve the case-sensitive svg path relative to the registry URL. Use motion.svg only for an animated request when motion is present. A null motion means only the static drawing exists.
+
+## Example files
+
+- [Static notification](https://forma-little-icons.knawazish153.chatgpt.site/Icons/Social/notification.svg)
+- [Animated notification](https://forma-little-icons.knawazish153.chatgpt.site/Motion/notification.svg)
+
+Preserve the 24 × 24 viewBox, currentColor and reduced-motion rules. Hide decorative SVGs from screen readers and give icon-only controls an accessible name. Use the exact path and report the registry version with the result.
+
+## Optional
+
+- [Integration examples](https://forma-little-icons.knawazish153.chatgpt.site/#docs) — HTML, React, motion and Node.js.
+- [Interaction studies](https://forma-little-icons.knawazish153.chatgpt.site/#interactions) — Like, Save and Copy SVG.
+- [Source repository](https://github.com/nawazish2/pip-and-pixel) — version history and build instructions.

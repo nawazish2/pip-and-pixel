@@ -12,10 +12,28 @@ test("Documentation and downloads use the original drawings", async (t) => {
     appType: "custom",
   });
   t.after(() => server.close());
-  const { example } = await server.ssrLoadModule("/src/Docs.tsx");
+  const { example, site } = await server.ssrLoadModule("/src/Docs.tsx");
   const { moving, buildZip } = await server.ssrLoadModule("/src/library.ts");
   const { icons } = JSON.parse(readFileSync("registry.json", "utf8"));
+  const archive = unzipSync(new Uint8Array(buildZip()));
+  const discovery = strFromU8(archive["llms.txt"]);
+  assert.equal(discovery, readFileSync("llms.txt", "utf8"));
+  assert.ok(discovery.includes(site + "registry.json"));
+  for (const [, href] of discovery.matchAll(/\]\((https:[^)]+)\)/g)) {
+    if (href.startsWith(site) && !href.includes("#"))
+      assert.ok(archive[href.slice(site.length)], href);
+  }
   for (const { name, id, svg, motion } of icons) {
+    for (const animated of [false, true]) {
+      const { code, raw } = example(name, "Agents", animated);
+      const path = animated && motion ? motion.svg : svg;
+      assert.ok(
+        code.includes(site + "registry.json") &&
+          code.includes(JSON.stringify(id)) &&
+          code.includes(path),
+      );
+      assert.equal(strFromU8(archive[path]), raw);
+    }
     for (const mode of motion ? ["HTML", "Motion"] : ["HTML"]) {
       const { code } = example(name, mode);
       const normalized = code

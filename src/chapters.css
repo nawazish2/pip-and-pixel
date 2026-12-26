@@ -590,3 +590,13 @@ textarea.snippet {
     gap: 6px;
   }
 }
+@media (max-width: 420px) {
+  .docs .modes {
+    flex-wrap: wrap;
+  }
+  .docs .modes button {
+    flex: 1 0 auto;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}

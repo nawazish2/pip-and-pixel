@@ -34,6 +34,7 @@ const pages = {
 type Page = keyof typeof pages | "home";
 const current = (): Page => {
   const p = location.hash.slice(1);
+  if (p === "agents") return "docs";
   if (!p || p === "home" || p === "campfire" || p === "playground")
     return "home";
   return Object.hasOwn(pages, p)

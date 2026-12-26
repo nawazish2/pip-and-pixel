@@ -1,3 +1,4 @@
+import discovery from "../llms.txt?raw";
 import registry from "../registry.json?raw";
 import catalog from "./catalog.json";
 import motion from "./motion.json";
@@ -84,6 +85,7 @@ export function buildZip(saved?: Item[], opt = defaults, animate = false) {
         format(item, opt, animate),
       );
   } else {
+    files["llms.txt"] = strToU8(discovery);
     files["registry.json"] = strToU8(registry);
     for (const [path, source] of Object.entries({
       ...icons,

@@ -1,8 +1,9 @@
-import { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { list, lookup, jsx } from "./library";
 import registry from "../registry.json";
 import "./docs.css";
 
+export const site = "https://forma-little-icons.knawazish153.chatgpt.site/";
 const guides = {
   HTML: [
     "Inline SVG",
@@ -16,6 +17,10 @@ const guides = {
     "Animated SVG",
     "Paste into HTML to play once on load. The drawing stays still when the viewer prefers reduced motion.",
   ],
+  Agents: [
+    "Agent prompt",
+    "Choose an icon, then paste the prompt into a coding agent with web access. It can look up the drawing directly in the public registry.",
+  ],
   Registry: [
     "Registry lookup",
     "Download and unzip the library. Save this as find.mjs beside registry.json and run node find.mjs with Node.js 22 or newer.",
@@ -28,10 +33,21 @@ const componentName = (name: string) =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join("") + "Icon";
 const choices = [...list].sort((a, b) => a.name.localeCompare(b.name));
-export function example(name: string, mode: Mode) {
+export function example(name: string, mode: Mode, animated = false) {
   const item = lookup(name);
   const entry = registry.icons.find((i) => i.name === name)!;
-  const raw = mode === "Motion" ? item.motion! : item.raw;
+  const useMotion =
+    mode === "Motion" || (mode === "Agents" && animated && !!entry.motion);
+  const raw = useMotion ? item.motion! : item.raw;
+  if (mode === "Agents") {
+    const path = useMotion ? entry.motion!.svg : entry.svg;
+    const code = `Read ${site}registry.json and find the exact icon ID "${entry.id}". Resolve its ${useMotion ? "motion.svg" : "svg"} field relative to the registry URL. Verify the path is ${path} and fetch that file.
+
+Show a standalone HTML preview of the ${useMotion ? "animated" : "static"} icon next to the text "${name}". Use the original SVG at 24 × 24 with currentColor and aria-hidden="true".${useMotion ? " Keep the reduced-motion CSS." : ""}
+
+Report the registry version, source URL and reuse status. If the file is unavailable, say so and stop.`;
+    return { item, entry, raw, code };
+  }
   const markup = raw
     .replace("<svg ", '<svg aria-hidden="true" ')
     .replace(" viewBox=", "\n  viewBox=")
@@ -63,10 +79,21 @@ export function Docs({
 }: {
   Copy: ComponentType<{ value: string; label: string }>;
 }) {
-  const [mode, setMode] = useState<Mode>("HTML");
+  const [mode, setMode] = useState<Mode>(() =>
+    location.hash === "#agents" ? "Agents" : "HTML",
+  );
+  const [animated, setAnimated] = useState(false);
+  useEffect(() => {
+    function sync() {
+      if (location.hash === "#agents") setMode("Agents");
+      else if (location.hash === "#docs") setMode("HTML");
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const [name, select] = useState("Heart");
   const [run, replay] = useState(0);
-  const { item, entry, raw, code } = example(name, mode);
+  const { item, entry, raw, code } = example(name, mode, animated);
   return (
     <article className="docs">
       <div className="modes" role="group" aria-label="Example format">
@@ -76,6 +103,12 @@ export function Docs({
             aria-pressed={mode === m}
             onClick={() => {
               if (m === "Motion" && !item.motion) select("Heart");
+              if (m === "Agents" || mode === "Agents")
+                history.pushState(
+                  null,
+                  "",
+                  m === "Agents" ? "#agents" : "#docs",
+                );
               setMode(m);
             }}
           >
@@ -89,7 +122,13 @@ export function Docs({
           <p>{guides[mode][1]}</p>
           <label>
             Example icon
-            <select value={name} onChange={(e) => select(e.target.value)}>
+            <select
+              value={name}
+              onChange={(e) => {
+                select(e.target.value);
+                setAnimated(false);
+              }}
+            >
               {choices
                 .filter((i) => mode !== "Motion" || i.motion)
                 .map((i) => (
@@ -97,6 +136,30 @@ export function Docs({
                 ))}
             </select>
           </label>
+          {mode === "Agents" && (
+            <div className="agent-tools">
+              {entry.motion ? (
+                <div
+                  className="switch"
+                  role="group"
+                  aria-label="Requested variant"
+                >
+                  {["Static", "Animated"].map((label, i) => (
+                    <button
+                      key={label}
+                      aria-pressed={animated === !!i}
+                      onClick={() => setAnimated(!!i)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <strong>Static only</strong>
+              )}
+              <a href={site + "llms.txt"}>llms.txt ↗</a>
+            </div>
+          )}
           {mode === "Registry" ? (
             <div className="paths">
               <b>Expected output</b>
@@ -125,40 +188,61 @@ export function Docs({
         <div className="snippet">
           <div>
             <strong>
-              {mode === "Registry"
-                ? "find.mjs"
-                : mode === "React"
-                  ? componentName(name) + ".jsx"
-                  : entry.id + ".html"}
+              {mode === "Agents"
+                ? "Prompt"
+                : mode === "Registry"
+                  ? "find.mjs"
+                  : mode === "React"
+                    ? componentName(name) + ".jsx"
+                    : entry.id + ".html"}
             </strong>
-            <Copy key={name + mode} value={code} label="Copy code" />
+            <Copy
+              key={code}
+              value={code}
+              label={mode === "Agents" ? "Copy prompt" : "Copy code"}
+            />
           </div>
-          <pre tabIndex={0} aria-label="Example code">
-            <code>
-              {code
-                .split(
-                  /("[^\n"]*"|<\/?[\w-]+|(?<![\w-])(?:const|function|return|export|default|import|from|if|throw|new)\b)/g,
-                )
-                .map((part, i) =>
-                  i % 2 ? (
-                    <span
-                      key={i}
-                      className={
-                        part.startsWith('"')
-                          ? "string"
-                          : part.startsWith("<")
-                            ? "tag"
-                            : "keyword"
-                      }
-                    >
-                      {part}
-                    </span>
-                  ) : (
-                    part
-                  ),
-                )}
-            </code>
-          </pre>
+          {mode === "Agents" ? (
+            <div className="agent-copy">
+              <p>{code}</p>
+              <a href={site + "registry.json"}>registry.json ↗</a>
+              <a
+                href={
+                  site +
+                  (animated && entry.motion ? entry.motion.svg : entry.svg)
+                }
+              >
+                Source SVG ↗
+              </a>
+            </div>
+          ) : (
+            <pre tabIndex={0} aria-label="Example code">
+              <code>
+                {code
+                  .split(
+                    /("[^\n"]*"|<\/?[\w-]+|(?<![\w-])(?:const|function|return|export|default|import|from|if|throw|new)\b)/g,
+                  )
+                  .map((part, i) =>
+                    i % 2 ? (
+                      <span
+                        key={i}
+                        className={
+                          part.startsWith('"')
+                            ? "string"
+                            : part.startsWith("<")
+                              ? "tag"
+                              : "keyword"
+                        }
+                      >
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
+              </code>
+            </pre>
+          )}
         </div>
       </section>
       <div className="guidance">
@@ -182,10 +266,8 @@ export function Docs({
           <h2>Project files</h2>
           <p>
             Download ZIP includes the SVGs and{" "}
-            <a href="https://github.com/nawazish2/pip-and-pixel/blob/main/registry.json">
-              JSON registry
-            </a>
-            . Paths are relative to that file. Reuse terms are still pending.
+            <a href={site + "registry.json"}>JSON registry</a>. Paths are
+            relative to that file. Reuse terms are still pending.
           </p>
         </section>
       </div>
