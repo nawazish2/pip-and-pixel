@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma · Save</title><style>
+.F-save {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}
+.F-save:focus-visible {outline:3px solid #315de1;outline-offset:5px}
+.F-save svg {width:23px;height:23px;flex:none}
+.F-save[aria-pressed=true],.F-save[data-ok] {color:#895510}
+.F-save[aria-pressed=true] svg {fill:currentColor}
+.F-save[aria-pressed=true] .cut {stroke:white}
+@media (prefers-reduced-motion:no-preference){
+ .F-save:active {transform:translateY(2px);box-shadow:none}
+ .F-save[aria-pressed=true] svg,.F-save[data-ok] svg {animation:forma-save .52s ease-out}
+ @keyframes forma-save {0%{transform:translateY(-7px)}35%{transform:translateY(3px)}62%{transform:translateY(-2px)}}
+}
+</style>
+<button type="button" class="F-save" aria-pressed="false" aria-label="Save">
+ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5V6.8Q5.5 4 8 3.8L15.5 3Q18.5 2.8 18.5 6V20L12 15.7Z"/><path class="cut" d="M9.5 8.5L14.5 8"/></svg>
+ <span>Save</span>
+</button>
+<script>
+(() => {
+ const button = document.currentScript.previousElementSibling
+ function update(on) {
+   button.setAttribute('aria-pressed', String(on))
+   button.querySelector('span').textContent = on ? 'Saved' : 'Save'
+ }
+ const key = 'forma:save-demo:v1'
+ try { update(localStorage.getItem(key) === 'true') } catch {}
+ button.onclick = () => {
+   const on = button.getAttribute('aria-pressed') !== 'true'
+   update(on)
+   try { localStorage.setItem(key,String(on)) } catch {
+     button.querySelector('span').textContent = on ? 'Saved for now' : 'Save'
+   }
+ }
+})()
+</script>

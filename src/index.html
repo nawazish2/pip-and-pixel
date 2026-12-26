@@ -1,0 +1,278 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Forma — Icons and microinteractions</title>
+<style>
+:root{--ink:#19233b;--blue:#315de1;--line:#e4e3dc;--paper:#fcfbf6}
+*{box-sizing:border-box}body{margin:auto;width:89%;max-width:1190px;color:var(--ink);background:var(--paper);font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased}button,select,input,textarea{font:inherit;color:inherit}button,a,select,input[type=color],summary{cursor:pointer}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--blue)}button{border:none;background:none;padding:0}header,.brand,.links,#pack,.row,#again,label,.search,nav,#samples,#samples span,footer{display:flex;align-items:center;gap:12px}header,.line,footer,#choice{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--line)}.brand{font-size:30px;font-weight:750;letter-spacing:-1.7px;gap:7px}.links{gap:36px;font-weight:500;font-size:14px}#pack,#copy,#save{background:var(--ink);border-radius:99px;padding:13px 20px;color:white;font-size:14px;font-weight:550}#pack:hover,#copy:hover,#save:hover{background:var(--blue)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;margin:28px 0 34px}h1{font:normal clamp(52px,6.55vw,90px)/.98 Georgia,serif;letter-spacing:-.063em;margin:0}em{position:relative;color:var(--blue)}em svg{position:absolute;bottom:-6%;left:2%;width:99%}p{color:#566071;font-size:16px;line-height:1.56;margin:18px 0}article p{margin:28px 0 0;font-size:clamp(15px,1.34vw,18px)}#scene svg{display:block;width:100%;max-height:310px}#scene *{pointer-events:none}#sun{transform-origin:0 0}#eyes{transform-origin:0 -3px}#flower{transform-origin:89px 240px}
+@keyframes blink{33%,44%{transform:scaleY(.06)}}@keyframes sway{25%{transform:rotate(7deg)}68%{transform:rotate(-5deg)}}@keyframes drift{50%{transform:translateX(15px)}}
+@media(prefers-reduced-motion:no-preference){#scene.play #eyes{animation:blink 1.35s}#scene.play #flower{animation:sway 1.6s ease}#scene.play #cloud{animation:drift 2.3s ease}button,a,main button svg{transition:color .18s,background .18s,transform .18s,box-shadow .18s}#strip button:hover,main button:hover svg{transform:translateY(-4px)}}
+h2{font-size:25px;margin:0;letter-spacing:-1px}#again{color:var(--blue);font-weight:600;gap:7px;padding:8px 0;font-size:14px}#again:hover{text-decoration:underline}#strip,main{display:grid;gap:14px}#strip{grid-template-columns:repeat(6,1fr);margin:16px 0 42px}#strip button,main button{display:grid;justify-items:center;align-content:center;gap:20px;border-radius:21px;font-size:14px;font-weight:500}#strip button{height:clamp(130px,12vw,160px)}#strip button *{pointer-events:none}#strip svg{width:54px;height:54px;overflow:visible}#strip button:hover{box-shadow:0 7px 0 #19233b12}#library{border-top:1px solid var(--line);padding-top:33px}#total,footer{color:#677083;font-size:14px}.tools{margin:20px 0}.search,label,#reset,select{background:white;border:1px solid var(--line);border-radius:14px;padding:0 16px;height:48px;font-size:14px}.search{flex:1;color:#697185;min-width:0}.search:focus-within{outline:2px solid var(--blue)}input[type=search]{outline:none;flex:1;min-width:0;border:0;background:none;color:var(--ink)}kbd{padding:3px 7px;border:1px solid var(--line);border-radius:6px}select,input[type=color]{border:none;padding:0;height:30px}input[type=color]{width:25px;background:none}nav{gap:5px;flex-wrap:wrap;margin-bottom:22px}nav button{border-radius:99px;font-size:14px;padding:9px 15px}nav button:hover,#reset:hover{background:#e8edff}nav button[aria-pressed=true]{background:var(--ink);color:white}
+main{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))}main button{height:122px;border-radius:16px;background:white;border:1px solid #eae9e4;font-size:13px;color:#565f71}main button:hover{background:#eef3ff;color:var(--blue)}main svg{width:32px;height:32px}section{margin:68px 0 32px}section h2{margin-bottom:20px}details,footer{border-top:1px solid var(--line)}summary{font-weight:550;padding:21px 0}details p{max-width:680px}aside,#marks{display:flex;align-items:center;gap:30px;background:#edf1fc;padding:18px;border-radius:18px;width:fit-content}aside svg,#marks svg{width:65px;height:65px;display:block;margin:auto}#marks path:last-child{stroke:#e26231}footer{padding:24px 0 42px}dialog{border:none;border-radius:25px;color:var(--ink);width:min(428px,94vw);max-height:93dvh;padding:24px}dialog::backdrop{background:#131e3959;backdrop-filter:blur(4px)}#closeBtn{margin-left:auto;font-size:18px;padding:8px}figure{margin:14px 0;border-radius:18px;height:142px;display:grid;place-items:center}figure svg{width:86px;height:86px;overflow:visible}#choice[hidden]{display:none}#choice label{height:38px;padding:0;border:0}#feedback,#replay{color:var(--blue);font-weight:550}#replay:disabled{opacity:.4;cursor:default}#explain{font-size:14px;margin:9px 0}#samples{justify-content:center;gap:22px;margin:16px 0}#samples span{gap:5px;font-size:13px}#samples span:last-child{background:var(--ink);color:white;padding:9px;border-radius:9px}textarea{display:block;width:100%;height:72px;background:#f5f6f9;font:12px/1.5 monospace;border:none;padding:10px;border-radius:10px;resize:none;margin-bottom:16px}#copy,#save{flex:1;padding:13px 3px}#save{background:#edf1ff;color:var(--blue)}#save:hover{color:white}#feedback{margin-bottom:18px}
+@media(max-width:860px){#strip{grid-template-columns:repeat(3,1fr)}.links{gap:14px}.tools{flex-wrap:wrap}.search{flex-basis:100%}.hero{grid-template-columns:1.2fr 1fr}article br{display:block}h1 br{display:block}}
+@media(max-width:690px){body{width:91%}header{height:68px}.brand{font-size:25px}.brand svg{width:30px}.links{display:none}#pack{font-size:13px;padding:11px 15px}.hero{display:block;margin:32px 0 14px;text-align:center}h1{font-size:clamp(44px,12.7vw,68px)}article p{margin:18px auto 8px;max-width:350px}#scene{display:block;margin:auto;width:90%;max-width:330px}#strip,main{gap:8px;grid-template-columns:repeat(3,1fr)}#strip button,main button{height:106px;gap:11px;font-size:13px;border-radius:15px}#strip svg{width:40px;height:40px}#strip{margin:10px 0 28px}h2{font-size:22px}.tools{gap:7px}label,#reset{padding:0 10px;gap:5px;flex:1;justify-content:center}nav button{font-size:13px;padding:8px 10px}aside{gap:10px;padding:12px;font-size:12px}footer{font-size:12px}#library{padding-top:24px}#samples{gap:12px}}
+svg.letter{overflow:visible}.love{opacity:0;fill:#c45038;stroke:none;transform-origin:12px 12px}
+.flap{transform-origin:12px 6px}
+@keyframes openmail{22%,72%{transform:scaleY(-.8)}}
+@keyframes peek{0%,18%{opacity:0;transform:translateY(1px) scale(.4)}40%,65%{opacity:1;transform:translateY(-6px) scale(1)}84%,100%{opacity:0;transform:translateY(1px) scale(.4)}}
+@keyframes ring{20%,55%{transform:rotate(14deg)}38%,72%{transform:rotate(-11deg)}87%{transform:rotate(4deg)}}
+@keyframes beat{25%,65%{transform:scale(1.14)}45%{transform:scale(.96)}}
+@keyframes glint{50%{transform:rotate(15deg) scale(1.16)}}
+@media(prefers-reduced-motion:no-preference){
+.play .flap{animation:openmail 1.25s ease-in-out}.play .love{animation:peek 1.25s ease-in-out}
+.play .Bell{animation:ring .76s ease-in-out;transform-origin:50% 12%}.play .Heart{animation:beat .7s ease-in-out}.play .Sparkle{animation:glint .65s ease-in-out}}
+
+#strip{grid-template-columns:repeat(5,1fr);margin-bottom:16px}#bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:20px}#bonus button{display:grid;justify-items:center;gap:12px;border-radius:18px;padding:18px 0}#bonus svg{width:42px;height:42px}#bonus button *{pointer-events:none}#extras{border:none;margin-bottom:12px;color:var(--blue)}#extras button{color:var(--ink)}#sizes{display:grid;grid-template-columns:minmax(108px,1fr) repeat(3,1fr);max-width:610px;align-items:center;margin:24px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;row-gap:16px;text-align:center}#sizes button{text-align:left}#sizes button:hover{color:var(--blue)}#sizes svg{margin:auto}
+@media(max-width:690px){#strip{grid-template-columns:repeat(2,1fr)}#strip button{height:94px;gap:8px}#strip button:last-child:nth-child(odd){grid-column:1/-1}#strip svg{height:38px;width:38px}}
+main button *{pointer-events:none}main button{font-size:14px}article p{font-size:16px}nav{gap:3px}@media(max-width:420px){#pack{font-size:12px;padding:11px 12px}.tools label{padding:0 6px}}
+#interactions{margin:0 0 46px}#interactions .line span{font-size:13px;color:#566071}
+#demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.demo{display:flex;flex-direction:column;align-items:start}.try{display:grid;place-items:center;height:146px;width:100%;border-radius:21px}
+.demo p,#sourceDialog p{margin:14px 0 6px;font-size:16px;line-height:1.45}
+.sourceBtn{margin-top:auto;color:var(--blue);padding:6px 0;font-weight:600;font-size:14px}.sourceBtn:hover{text-decoration:underline}
+#sourceDialog{width:min(660px,94vw)}#snippet{height:42dvh;font-size:13px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;margin:18px 0}
+#copyCode,#fileCode{border-radius:50px;background:var(--ink);color:white;font-size:14px;padding:13px 17px}#fileCode{background:#edf1ff;color:var(--blue)}#dismiss{padding:8px}
+#interactions{scroll-margin-top:20px}#sourceDialog p:last-child{font-size:13px}
+@media(max-width:780px){#demos{grid-template-columns:1fr;gap:22px}.try{height:110px}.demo p{margin:10px 0 2px;text-align:left}#interactions{margin:26px 0}.links{gap:10px}#sourceDialog .row{flex-wrap:wrap}}
+</style><body id=top><header><a class=brand href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="#315de1"><path d="M18 9C23-7 40 7 27 16C45 18 33 38 21 26C21 43 0 34 11 21C-6 24 0 2 14 12Q11 0 18 9Z"/><circle cx="18" cy="18" r="4" fill="#fffdf7"/></svg>Forma</a><div class=links><a href="#library">Icons</a><a href="#interactions">Interactions</a><a href="#journal">Design notes</a><a href="#guide">How to use</a></div><a id=pack href="Forma.zip" download>Download preview <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></header>
+<div class=hero><article><h1>Icons with a<br>little <em>character.<svg viewBox="0 0 300 19"><path d="M3 15Q113 -1 294 8Q202 4 129 15" fill="none" stroke="#3462e6" stroke-width="4" stroke-linecap="round"/></svg></em></h1><p>50 SVG icons and 3 interactive examples.<br> Public preview · Reuse terms pending</p></article><button id=scene aria-label="Play the hillside illustration">
+<svg viewBox="0 0 510 285" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs><clipPath id=window><path d="M52 234Q18 190 66 148C65 74 137 39 206 54C268 -2 363 30 383 78C480 78 512 185 441 231Q243 266 52 234Z"/></clipPath></defs>
+<g clip-path="url(#window)">
+<path fill="#d8e9ff" stroke="none" d="M0 0H510V280H0Z"/>
+<g id=sun transform="translate(302 110)"><g stroke-width="3.5"><path d="M0-53v-14M0 53v14M53 0h14M-53 0h-14M37-37l10-10M-37-37l-10-10M37 37l10 10M-37 37l-10 10M20-50l5-11M-20-50l-5-11M50-20l11-5M-50-20l-11-5M50 20l11 5M-50 20l-11 5M20 50l5 11M-20 50l-5 11"/></g>
+<circle r="42" fill="#ffcf54"/><g id=eyes stroke-width="5"><path d="M-17-5v5M2-6v5"/></g><path d="M-15 11q10 12 22-1" stroke-width="3.5"/><path stroke="#f1874c" stroke-width="6" d="M-29 6h5M12 5h5"/></g>
+<g id=cloud fill="#fffdf7"><path d="M112 112C84 110 95 86 113 88C118 61 158 61 166 84C195 76 206 104 186 108Z"/><path d="M358 135C346 126 357 116 370 116C374 96 401 93 409 111Q435 109 431 129Z"/></g>
+<path fill="#aac984" d="M18 219Q100 129 178 156T313 186Q389 139 508 144V272H0Z"/>
+<path fill="#5280ee" d="M20 249Q95 210 228 194T513 180L501 275H20Z"/>
+<path fill="#cedf91" d="M-20 165Q154 153 382 263H0Z"/>
+<path d="M143 201l-5-8m11 6 3-8M384 165l-3-5m8 4 3-6M223 225l-4-6m10 5 2-7"/>
+<path stroke="#faf8ed" d="M335 216q28-6 57-5m-28 10 12-1M413 193l18-1"/>
+</g>
+<path d="M49 234q183 31 394-3"/>
+<g id=flower stroke-width="3.2"><path d="M89 240Q100 213 84 177"/><path fill="#82b568" d="M93 228q3-33 35-32-4 27-35 32ZM93 236Q59 234 56 207Q87 206 93 236Z"/>
+<path fill="#fffdf7" d="M66 148C47 126 80 104 90 134C103 104 137 134 111 151C145 152 130 193 104 174C112 207 69 207 78 177C55 202 31 167 61 160Q40 147 66 148Z"/>
+<circle cx="88" cy="156" r="14" fill="#ffbf51"/></g>
+<path d="M191 131q7-4 14 3 2-9 13-10M204 110q5-2 9 2 2-6 8-7"/>
+<path fill="#ffb097" d="M423 36Q424 56 441 58Q425 59 423 79Q420 59 404 58Q421 56 423 36Z"/>
+<path fill="#ffcf54" d="M30 76Q31 90 42 91Q31 93 30 106Q28 93 17 91Q28 89 30 76Z"/>
+<path d="M461 104v16m-8-8h16M122 26v12m-6-6h12"/>
+</svg></button>
+</div>
+<section id="interactions"><div class="row line"><h2>Microinteractions</h2><span>HTML + CSS + JS</span></div><div id="demos"><article class="demo"><div class="try" style="background:#fde3e3"><style>
+.F-like {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}
+.F-like:focus-visible {outline:3px solid #315de1;outline-offset:5px}
+.F-like svg {width:23px;height:23px;flex:none}
+.F-like[aria-pressed=true],.F-like[data-ok] {color:#c53758}
+.F-like[aria-pressed=true] svg {fill:currentColor}
+.F-like[aria-pressed=true] .cut {stroke:white}
+@media (prefers-reduced-motion:no-preference){
+ .F-like:active {transform:translateY(2px);box-shadow:none}
+ .F-like[aria-pressed=true] svg,.F-like[data-ok] svg {animation:forma-like .52s ease-out}
+ @keyframes forma-like {25%{transform:scale(1.32) rotate(-9deg)}48%{transform:scale(.94)}70%{transform:scale(1.14)}}
+}
+</style>
+<button type="button" class="F-like" aria-pressed="false" aria-label="Like">
+ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 20.6C10 19 3 14.5 2.8 9.5C2.5 4 8.1 2.7 11.6 6.7C14.8 1.8 21.5 3.2 21.3 9C21.1 13.7 15.7 18.2 12.6 20.6Z"/></svg>
+ <span>Like</span>
+</button>
+<script>
+(() => {
+ const button = document.currentScript.previousElementSibling
+ function update(on) {
+   button.setAttribute('aria-pressed', String(on))
+   button.querySelector('span').textContent = on ? 'Liked' : 'Like'
+ }
+ button.onclick = () => {
+   const on = button.getAttribute('aria-pressed') !== 'true'
+   update(on)
+ }
+})()
+</script></div><p>A double beat marks a new like. Tap again to take it back.</p><button class="sourceBtn" data-demo="like" aria-label="View Like code">View code</button></article><article class="demo"><div class="try" style="background:#f9eac4"><style>
+.F-save {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}
+.F-save:focus-visible {outline:3px solid #315de1;outline-offset:5px}
+.F-save svg {width:23px;height:23px;flex:none}
+.F-save[aria-pressed=true],.F-save[data-ok] {color:#895510}
+.F-save[aria-pressed=true] svg {fill:currentColor}
+.F-save[aria-pressed=true] .cut {stroke:white}
+@media (prefers-reduced-motion:no-preference){
+ .F-save:active {transform:translateY(2px);box-shadow:none}
+ .F-save[aria-pressed=true] svg,.F-save[data-ok] svg {animation:forma-save .52s ease-out}
+ @keyframes forma-save {0%{transform:translateY(-7px)}35%{transform:translateY(3px)}62%{transform:translateY(-2px)}}
+}
+</style>
+<button type="button" class="F-save" aria-pressed="false" aria-label="Save">
+ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5V6.8Q5.5 4 8 3.8L15.5 3Q18.5 2.8 18.5 6V20L12 15.7Z"/><path class="cut" d="M9.5 8.5L14.5 8"/></svg>
+ <span>Save</span>
+</button>
+<script>
+(() => {
+ const button = document.currentScript.previousElementSibling
+ function update(on) {
+   button.setAttribute('aria-pressed', String(on))
+   button.querySelector('span').textContent = on ? 'Saved' : 'Save'
+ }
+ const key = 'forma:save-demo:v1'
+ try { update(localStorage.getItem(key) === 'true') } catch {}
+ button.onclick = () => {
+   const on = button.getAttribute('aria-pressed') !== 'true'
+   update(on)
+   try { localStorage.setItem(key,String(on)) } catch {
+     button.querySelector('span').textContent = on ? 'Saved for now' : 'Save'
+   }
+ }
+})()
+</script></div><p>The ribbon drops into place. Reload to see it stay saved on this device.</p><button class="sourceBtn" data-demo="save" aria-label="View Save code">View code</button></article><article class="demo"><div class="try" style="background:#dceee6"><style>
+.F-copy {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}
+.F-copy:focus-visible {outline:3px solid #315de1;outline-offset:5px}
+.F-copy svg {width:23px;height:23px;flex:none}
+.F-copy[aria-pressed=true],.F-copy[data-ok] {color:#126048}
+.F-copy[aria-pressed=true] svg {fill:currentColor}
+.F-copy[aria-pressed=true] .cut {stroke:white}
+@media (prefers-reduced-motion:no-preference){
+ .F-copy:active {transform:translateY(2px);box-shadow:none}
+ .F-copy[aria-pressed=true] svg,.F-copy[data-ok] svg {animation:forma-copy .52s ease-out}
+ @keyframes forma-copy {0%{transform:scale(.6) rotate(-24deg)}50%{transform:scale(1.18)}}
+}
+</style>
+<button type="button" class="F-copy" aria-live="polite">
+ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15H5Q3 15 3 12V6Q3 4 5 4L12 3Q15 3 15 6M9 12Q9 10 11 10L18 9Q21 9 21 12V18Q21 21 18 21H12Q9 21 9 18Z"/></svg>
+ <span>Copy SVG</span>
+</button>
+<script>
+(() => {
+ const button = document.currentScript.previousElementSibling
+ let timer
+ const original = button.innerHTML
+ const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10Q3 7.5 5.5 7.5L7 7.4L9 4.5L14 4L16 6.6L18 6.5Q21 6.2 21 9.5V17Q21 20 18 20H6Q3 20 3 17Z"/><path d="M15.5 13A3.5 3.5 0 1 1 8.5 13A3.5 3.5 0 1 1 15.5 13Z"/></svg>'
+ button.onclick = async () => {
+   clearTimeout(timer)
+   try {
+     await navigator.clipboard.writeText(svg)
+     button.dataset.ok = 'yes'
+     button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12L9.5 18Q10 18.5 10.5 18L21 5.5"/></svg><span>Copied</span>'
+   } catch {
+     window.prompt('Copy the Camera SVG manually', svg)
+   }
+   timer = setTimeout(() => {
+     button.innerHTML = original
+     delete button.dataset.ok
+   }, 1800)
+ }
+})()
+</script></div><p>Copy the Camera SVG. A check appears when the clipboard is ready.</p><button class="sourceBtn" data-demo="copy" aria-label="View Copy SVG code">View code</button></article></div></section><div class="row line"><h2>Signature ten</h2><button id=again><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Play all</button></div><div id=strip></div><details id=extras><summary>Three more in motion</summary><div id=bonus></div></details>
+<div class="row line" id=library><h2>Icon library</h2><span id=total aria-live=polite></span></div>
+<div class="row tools"><div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search placeholder="Search icons…" aria-label="Search icons" id=q><kbd>/</kbd></div><label>Stroke <select id=weight><option>1</option><option>1.5</option><option selected>1.75</option><option>2</option><option>2.5</option></select></label><label>Color <input type=color id=ink value="#19233b"></label><button id=reset>Reset</button></div><nav></nav><main></main><section id=journal><h2>Design notes</h2>
+<details><summary>04 &nbsp; When should a button say “Done”?</summary><p>Try Like, Save and Copy SVG, then refresh the page. Like resets because the example only holds its state while the page is open. Save reads from this browser’s local storage, so its ribbon stays filled when storage is available.</p><p>Copy has a different job. It waits until the browser confirms the clipboard write, shows a check for 1.8 seconds, then offers the action again. If the browser blocks access, you can copy the SVG manually.</p><a href="#interactions" style="display:inline-block;color:var(--blue);margin-bottom:20px">Try the three controls</a></details><details id=signature><summary>03 &nbsp; How small can a detail go?</summary><p>Compare the same ten drawings at three sizes. Look for the gap under the cup and the open space inside the camera. Change the stroke above to compare weights, or select a name to inspect it.</p><div id=sizes></div><p>The drawings share a 24-unit grid, rounded ends and a 1.75-unit stroke. A slight rise to the right ties the bookmark, tray and sliders together. The motion plays once, then returns to the original outline.</p></details>
+<details id=tilt><summary>02 &nbsp; What ties these three shapes together?</summary><div id=marks></div><p>Follow the top edge of the folder pocket, the plant pot and the coffee cup. Each rises a little to the right. It’s a small way to make everyday objects feel like they belong on the same desk.</p><p>Try the icons at 16 px. Does the tilt still feel intentional? I’d love to know which one you’d straighten.</p></details>
+<details id=note><summary>01 &nbsp; Does an envelope need every fold?</summary><aside><small>MAIL STUDY</small><div id=folds></div><button id=simple aria-label="Play mail animation"></button></aside><p>Look at the two lower corners. In A, the seams meet the flap and make two dark spots. In B, the flap alone suggests a closed envelope. I chose B to leave more space inside the shape.</p><p id=compare></p><p>Try covering the labels. Which would you recognize faster in a toolbar? Try the same comparison at a different size.</p></details>
+<details id=guide><summary>Using Forma in your project</summary><p>Forma is a public preview. You can inspect the SVGs and try them locally. Reuse terms are still undecided.</p><p>Animated SVGs play once when loaded and honor reduced motion. Choose a static SVG for a design editor. For a design file, download an SVG and drag it onto the canvas. For a website, paste the SVG directly into your HTML. The default stroke follows the text color. Choosing a color sets a fixed stroke. Reset restores the default.</p><p>For an icon beside a visible label, add <code>aria-hidden="true"</code> to the SVG. For an icon-only button, give the button a label such as <code>aria-label="Search"</code>.</p></details>
+<details><summary>Suggest an icon or a change</summary><p>What were you trying to do? Mention the icon, its size and what you expected to see. Here’s a prompt you can copy when sharing feedback.</p><textarea readonly id=prompt>In my ___, I needed an icon for ___. At ___ px, the ___ icon looked like ___. I’d change ___.</textarea><button id=feedback>Copy feedback prompt</button></details></section><footer>24 × 24 grid · Preview · License pending <a href="#top">Back to top</a></footer>
+<dialog aria-labelledby=title><div class=row><h2 id=title></h2><button id=closeBtn aria-label=Close>✕</button></div><figure></figure><div id=choice class=row><label><input type=checkbox id=animated> Animated SVG</label><button id=replay>↻ Replay</button></div><p id=explain></p><div id=samples></div><textarea readonly aria-label="SVG code"></textarea><div class=row><button id=copy>Copy SVG</button><button id=save>Download SVG</button></div><small style="display:block;margin-top:14px;color:#596375">Preview only · Reuse terms pending</small></dialog><dialog id="sourceDialog" aria-labelledby="sourceTitle"><div class="row line"><h2 id="sourceTitle"></h2><button id="dismiss" aria-label="Close code">✕</button></div><p>Paste this snippet into an HTML page. No dependencies required.</p><textarea id="snippet" readonly spellcheck="false" aria-label="Component code"></textarea><div class=row><button id="copyCode">Copy code</button><a id="fileCode" download>Download HTML</a></div><p>Preview only · Reuse terms pending</p></dialog>
+<script>
+const icons=__ICON_DATA__, $=s=>document.querySelector(s), grid=$('main'),modal=$('dialog'),code=$('dialog textarea'), pieces=__PIECES__
+
+const demoSources={"like": ["Like", "<style>\n.F-like {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}\n.F-like:focus-visible {outline:3px solid #315de1;outline-offset:5px}\n.F-like svg {width:23px;height:23px;flex:none}\n.F-like[aria-pressed=true],.F-like[data-ok] {color:#c53758}\n.F-like[aria-pressed=true] svg {fill:currentColor}\n.F-like[aria-pressed=true] .cut {stroke:white}\n@media (prefers-reduced-motion:no-preference){\n .F-like:active {transform:translateY(2px);box-shadow:none}\n .F-like[aria-pressed=true] svg,.F-like[data-ok] svg {animation:forma-like .52s ease-out}\n @keyframes forma-like {25%{transform:scale(1.32) rotate(-9deg)}48%{transform:scale(.94)}70%{transform:scale(1.14)}}\n}\n<\/style>\n<button type=\"button\" class=\"F-like\" aria-pressed=\"false\" aria-label=\"Like\">\n <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.6 20.6C10 19 3 14.5 2.8 9.5C2.5 4 8.1 2.7 11.6 6.7C14.8 1.8 21.5 3.2 21.3 9C21.1 13.7 15.7 18.2 12.6 20.6Z\"/><\/svg>\n <span>Like<\/span>\n<\/button>\n<script>\n(() => {\n const button = document.currentScript.previousElementSibling\n function update(on) {\n   button.setAttribute('aria-pressed', String(on))\n   button.querySelector('span').textContent = on ? 'Liked' : 'Like'\n }\n button.onclick = () => {\n   const on = button.getAttribute('aria-pressed') !== 'true'\n   update(on)\n }\n})()\n<\/script>"], "save": ["Save", "<style>\n.F-save {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}\n.F-save:focus-visible {outline:3px solid #315de1;outline-offset:5px}\n.F-save svg {width:23px;height:23px;flex:none}\n.F-save[aria-pressed=true],.F-save[data-ok] {color:#895510}\n.F-save[aria-pressed=true] svg {fill:currentColor}\n.F-save[aria-pressed=true] .cut {stroke:white}\n@media (prefers-reduced-motion:no-preference){\n .F-save:active {transform:translateY(2px);box-shadow:none}\n .F-save[aria-pressed=true] svg,.F-save[data-ok] svg {animation:forma-save .52s ease-out}\n @keyframes forma-save {0%{transform:translateY(-7px)}35%{transform:translateY(3px)}62%{transform:translateY(-2px)}}\n}\n<\/style>\n<button type=\"button\" class=\"F-save\" aria-pressed=\"false\" aria-label=\"Save\">\n <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.5 20.5V6.8Q5.5 4 8 3.8L15.5 3Q18.5 2.8 18.5 6V20L12 15.7Z\"/><path class=\"cut\" d=\"M9.5 8.5L14.5 8\"/><\/svg>\n <span>Save<\/span>\n<\/button>\n<script>\n(() => {\n const button = document.currentScript.previousElementSibling\n function update(on) {\n   button.setAttribute('aria-pressed', String(on))\n   button.querySelector('span').textContent = on ? 'Saved' : 'Save'\n }\n const key = 'forma:save-demo:v1'\n try { update(localStorage.getItem(key) === 'true') } catch {}\n button.onclick = () => {\n   const on = button.getAttribute('aria-pressed') !== 'true'\n   update(on)\n   try { localStorage.setItem(key,String(on)) } catch {\n     button.querySelector('span').textContent = on ? 'Saved for now' : 'Save'\n   }\n }\n})()\n<\/script>"], "copy": ["Copy SVG", "<style>\n.F-copy {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:100px;border:1px solid #19233b12;background:white;color:#19233b;font:600 16px system-ui;box-shadow:0 3px 0 #19233b14;cursor:pointer}\n.F-copy:focus-visible {outline:3px solid #315de1;outline-offset:5px}\n.F-copy svg {width:23px;height:23px;flex:none}\n.F-copy[aria-pressed=true],.F-copy[data-ok] {color:#126048}\n.F-copy[aria-pressed=true] svg {fill:currentColor}\n.F-copy[aria-pressed=true] .cut {stroke:white}\n@media (prefers-reduced-motion:no-preference){\n .F-copy:active {transform:translateY(2px);box-shadow:none}\n .F-copy[aria-pressed=true] svg,.F-copy[data-ok] svg {animation:forma-copy .52s ease-out}\n @keyframes forma-copy {0%{transform:scale(.6) rotate(-24deg)}50%{transform:scale(1.18)}}\n}\n<\/style>\n<button type=\"button\" class=\"F-copy\" aria-live=\"polite\">\n <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 15H5Q3 15 3 12V6Q3 4 5 4L12 3Q15 3 15 6M9 12Q9 10 11 10L18 9Q21 9 21 12V18Q21 21 18 21H12Q9 21 9 18Z\"/><\/svg>\n <span>Copy SVG<\/span>\n<\/button>\n<script>\n(() => {\n const button = document.currentScript.previousElementSibling\n let timer\n const original = button.innerHTML\n const svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10Q3 7.5 5.5 7.5L7 7.4L9 4.5L14 4L16 6.6L18 6.5Q21 6.2 21 9.5V17Q21 20 18 20H6Q3 20 3 17Z\"/><path d=\"M15.5 13A3.5 3.5 0 1 1 8.5 13A3.5 3.5 0 1 1 15.5 13Z\"/><\/svg>'\n button.onclick = async () => {\n   clearTimeout(timer)\n   try {\n     await navigator.clipboard.writeText(svg)\n     button.dataset.ok = 'yes'\n     button.innerHTML = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12L9.5 18Q10 18.5 10.5 18L21 5.5\"/><\/svg><span>Copied<\/span>'\n   } catch {\n     window.prompt('Copy the Camera SVG manually', svg)\n   }\n   timer = setTimeout(() => {\n     button.innerHTML = original\n     delete button.dataset.ok\n   }, 1800)\n }\n})()\n<\/script>"]}
+const sourcePanel=$('#sourceDialog')
+$('#dismiss').onclick=()=>sourcePanel.close()
+document.querySelectorAll('.sourceBtn').forEach(button=>{
+ button.onclick=()=>{
+ const [title,snippet]=demoSources[button.dataset.demo]
+ $('#sourceTitle').textContent=title
+ $('#snippet').value=snippet
+ $('#copyCode').textContent='Copy code'
+ $('#fileCode').download='forma-'+button.dataset.demo+'.html'
+ $('#fileCode').href='data:text/html;charset=utf-8,'+encodeURIComponent('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma · '+title+'</title>'+snippet)
+ sourcePanel.showModal()
+ }
+})
+$('#copyCode').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#snippet').value);$('#copyCode').textContent='Copied'}
+ catch{$('#snippet').select();$('#copyCode').textContent='Press ⌘C or Ctrl+C'}
+}
+
+function resize(svg,n){return svg.replace('width="24" height="24"','width="'+n+'" height="'+n+'"')}
+const mail=icons.find(i=>i[0]==='Mail')[2], detailed=mail.replace('L20 6','L20 6M4 18l6.5-6M20 18l-6.5-6')
+$('#folds').innerHTML=detailed+'A · Full folds'
+function preview(name,svg){
+ if(name==='Heart')return svg
+ if(name==='Mail')return svg.replace('<svg ','<svg class="letter" ').replace('M4 6','"/><path class="flap" d="M4 6').replace('</svg>','<path class="love" d="M12 15C5 10 10 7 12 10C14 7 19 10 12 15Z"/></svg>')
+ return svg.replace('<svg ','<svg class="'+name+'" ')
+}
+function play(el){el.classList.remove('play');void el.offsetWidth;el.classList.add('play')}
+$('#simple').innerHTML=preview('Mail',mail)+'B · Flap only ↻'
+$('#simple').onclick=()=>play($('#simple'))
+$('#simple').onpointerenter=e=>{if(e.pointerType==='mouse')play($('#simple'))}
+$('#compare').innerHTML=[16,24,32].map(n=>'<span style="display:inline-flex;align-items:center;gap:12px;margin:0 24px 10px 0">'+n+' px '+resize(detailed,n)+resize(mail,n)+'</span>').join('')
+document.querySelectorAll('a[href="#guide"]').forEach(a=>a.onclick=()=>$(a.hash).open=true)
+$('#feedback').onclick=async()=>{try{await navigator.clipboard.writeText($('#prompt').value);$('#feedback').textContent='Copied'}catch{$('#prompt').select();$('#feedback').textContent='Press ⌘C or Ctrl+C'}}
+$('#scene').onclick=()=>play($('#scene'))
+$('#scene').onpointerenter=e=>{if(e.pointerType==='mouse')play($('#scene'))}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!sourcePanel.open&&!modal.open&&e.target!==$('#q')){e.preventDefault();$('#q').focus()}})
+let category='All',color='currentColor'
+function show(name,svg,moving=false){
+ const item=pieces[name]
+ $('#choice').hidden=!item
+ $('#animated').checked=moving
+ $('#explain').textContent=item?item[3]:''
+ $('figure').style.background=item?item[2]:'#f4f5ef'
+ function refresh(){
+ const animate=item&&$('#animated').checked
+ code.value=animate?custom(item[1]):svg
+ $('figure').innerHTML=code.value
+ $('#replay').disabled=!animate
+ $('#copy').textContent='Copy SVG'
+ }
+ $('#animated').onchange=$('#replay').onclick=refresh
+ refresh()
+ $('#samples').innerHTML=[16,20,24].map(n=>'<span>'+resize(svg,n)+n+'</span>').join('')
+ $('#title').textContent=name
+ if(!item)$('figure').innerHTML=preview(name,svg)
+ $('#copy').textContent='Copy SVG'
+ $('#save').onclick=()=>{const a=document.createElement('a');a.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(code.value);a.download=name.toLowerCase().replaceAll(' ','-')+($('#animated').checked?'-motion':'')+'.svg';a.click()}
+ modal.showModal();play($("figure"))
+}
+$('#closeBtn').onclick=()=>modal.close()
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value)}catch{code.select();if(!document.execCommand('copy')){$('#copy').textContent='Press ⌘C or Ctrl+C';return}}$('#copy').textContent='Copied'}
+for(const cat of new Set(['All',...icons.map(i=>i[1])])){
+ const b=document.createElement('button');b.textContent=cat;b.onclick=()=>{category=cat;render()};$('nav').append(b)
+}
+const tags={Add:'plus create new',Check:'done confirm tick success',Close:'dismiss cancel cross x',Link:'url chain',Copy:'duplicate clipboard',Share:'send',Undo:'back',Redo:'forward',Upload:'import',Coffee:'cup mug tea',Folder:'file directory',Moon:'night dark',Trash:'bin remove delete',Plant:'sprout grow',Profile:'user person',Heart:'like favorite',Mail:'email envelope',Edit:'pencil write',Search:'find magnifier',Location:'pin marker',Bag:'shop basket',Notification:'bell alert',Settings:'controls preferences sliders',Message:'chat bubble',Bookmark:'save',Card:'credit payment',Document:'file page',Clock:'time',Layers:'stack',Package:'box delivery'}
+function custom(raw){return raw.replace('1.75" stroke-linecap',$('#weight').value+'" stroke-linecap').replace('currentColor',color)}
+$('#marks').innerHTML=['Coffee','Folder','Plant'].map(n=>pieces[n][0].replace('</svg>', '<path d="'+({Coffee:'M3 9.5Q10 10.2 16.5 9',Folder:'M3 12L21.5 10',Plant:'M6 15L18 14'})[n]+'"/></svg>')).join('')
+function strip(run=false){
+ $('#strip').replaceChildren()
+ $('#bonus').replaceChildren()
+ $('#sizes').innerHTML='<b>Icon</b><b>16 px</b><b>20 px</b><b>24 px</b>'
+ for(const [name,[still,motion,tint]] of Object.entries(pieces)){
+ const b=document.createElement('button')
+ b.style.background=tint
+ function draw(move){b.innerHTML=custom(move?motion:still)+'<span>'+name+'</span>'}
+ draw(run)
+ b.onpointerenter=b.onfocus=()=>draw(true)
+ b.onclick=()=>show(name,custom(still),true)
+ if($('#strip').childElementCount<10){
+ $('#strip').append(b)
+ const pick=document.createElement('button');pick.textContent=name;pick.onclick=()=>show(name,custom(still));$('#sizes').append(pick)
+ for(const n of [16,20,24])$('#sizes').insertAdjacentHTML('beforeend',resize(custom(still),n))
+ }else $('#bonus').append(b)
+ }
+}
+$('#again').onclick=()=>strip(true)
+function render(){
+ strip()
+ grid.replaceChildren()
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===category)
+ for(const [name,cat,raw] of icons){
+ if(category!=='All'&&category!==cat||!(name+' '+cat+' '+(tags[name]||'')).toLowerCase().includes($('#q').value.trim().toLowerCase()))continue
+ const svg=raw.replace('1.75" stroke-linecap',$('#weight').value+'" stroke-linecap').replace('currentColor',color)
+ const b=document.createElement('button');function paint(move){b.innerHTML=(move&&pieces[name]?custom(pieces[name][1]):preview(name,svg))+'<span>'+name+'</span>';b.firstChild.style.color='#19233b';if(move&&!pieces[name])play(b)}
+ paint(false);b.onpointerenter=b.onfocus=()=>paint(true);b.onclick=()=>show(name,svg);grid.append(b)
+ }
+ $('#total').textContent=grid.childElementCount+' of '+icons.length
+ if(!grid.childElementCount)grid.innerHTML='<p style="grid-column:1/-1">No matches. Try another term or reset the filters.</p>'
+}
+$('#pack').href='data:application/zip;base64,__BUNDLE__'
+$('#q').oninput=$('#weight').onchange=render
+$('#ink').oninput=e=>{color=e.target.value;render()}
+$('#reset').onclick=()=>{category='All';color='currentColor';$('#ink').value='#19233b';$('#q').value='';$('#weight').value='1.75';render()}
+render()
+</script></html>
