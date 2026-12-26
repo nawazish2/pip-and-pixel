@@ -30,7 +30,7 @@ export function Example() {
 Or add any icon or micro-interaction directly via shadcn:
 
 ```bash
-npx shadcn@latest add https://forma-little-icons.knawazish153.chatgpt.site/r/heart.json
+npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
 ```
 
 ## MCP setup

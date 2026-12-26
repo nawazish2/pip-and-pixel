@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sync-state-icon",
+  "type": "registry:ui",
+  "title": "SyncStateIcon",
+  "description": "Three-state Refresh -> syncing -> Check icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/sync-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/sync-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { SyncStateIcon as default, SyncStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

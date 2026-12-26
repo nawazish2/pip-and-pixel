@@ -19,7 +19,7 @@ import {
 import { CopyButton } from "@/components/CopyButton";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
-const SITE = "https://forma-little-icons.knawazish153.chatgpt.site";
+const SITE = "https://pip-and-pixel.vercel.app";
 
 export default function InteractionsPage() {
   const [liked, setLiked] = useState(false);

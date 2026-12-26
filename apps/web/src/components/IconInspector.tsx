@@ -6,7 +6,7 @@ import { PipProvider } from "pip-and-pixel";
 import { getIconComponent, toPascal, type RegistryIcon } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
-const SITE = "https://forma-little-icons.knawazish153.chatgpt.site";
+const SITE = "https://pip-and-pixel.vercel.app";
 const TINTS: Record<string, string> = {
   heart: "#ffe3e1",
   home: "#dcecff",

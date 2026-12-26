@@ -27,9 +27,9 @@ test("Generated React package and shadcn registry stay synced with source icons"
     assert.ok(lib[pascal + "Icon"], `Missing React export: ${pascal}Icon`);
   }
 
-  // 3. Verify shadcn registry index and every item JSON (80 icons + 10 interactions)
+  // 3. Verify shadcn registry index and every item JSON (100 icons + 10 interactions + 16 stateful)
   const shadcnIndex = JSON.parse(readFileSync("public/r/registry.json", "utf8"));
-  assert.equal(shadcnIndex.items.length, registry.icons.length + 10);
+  assert.equal(shadcnIndex.items.length, registry.icons.length + 26);
   for (const icon of registry.icons) {
     const item = JSON.parse(readFileSync(`public/r/${icon.id}.json`, "utf8"));
     assert.equal(item.name, icon.id);

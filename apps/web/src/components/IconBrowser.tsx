@@ -11,7 +11,7 @@ import {
 } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
-const SITE = "https://forma-little-icons.knawazish153.chatgpt.site";
+const SITE = "https://pip-and-pixel.vercel.app";
 
 const PRESETS = [
   { id: "default", label: "Default", size: 24, stroke: 1.75 },
@@ -196,6 +196,44 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
             );
           })}
         </div>
+        {filtered.length === 0 && (
+          <div
+            className="card-panel"
+            style={{
+              textAlign: "center",
+              padding: "44px 24px",
+              display: "grid",
+              gap: 12,
+              justifyItems: "center",
+            }}
+          >
+            <h3>No icons match &ldquo;{query}&rdquo;</h3>
+            <p style={{ maxWidth: "42ch" }}>
+              Missing an icon you need for your project? Open a one-click
+              request and we will prioritize it in the next release.
+            </p>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+              <a
+                className="btn-primary"
+                target="_blank"
+                rel="noopener"
+                href={`https://github.com/nawazish2/pip-and-pixel/issues/new?template=icon-request.md&title=${encodeURIComponent("[Icon] " + query.trim())}`}
+              >
+                Request &ldquo;{query.trim()}&rdquo; on GitHub ↗
+              </a>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                }}
+              >
+                Clear search
+              </button>
+            </div>
+          </div>
+        )}
       </PipProvider>
     </div>
   );

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expand-state-icon",
+  "type": "registry:ui",
+  "title": "ExpandStateIcon",
+  "description": "Stateful Maximize <-> Minimize icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/expand-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/expand-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { ExpandStateIcon as default, ExpandStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

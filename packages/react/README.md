@@ -39,7 +39,7 @@ Icons default to `aria-hidden="true"` and automatically switch to `role="img"` w
 Install any individual icon directly into `components/icons/`:
 
 ```bash
-npx shadcn@latest add https://forma-little-icons.knawazish153.chatgpt.site/r/heart.json
+npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
 ```
 
 ## License

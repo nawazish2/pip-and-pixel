@@ -4,6 +4,7 @@ import { registry, getIconComponent } from "@/lib/catalog";
 import { HeroArt } from "@/components/HeroArt";
 import { LandingPlayground } from "@/components/LandingPlayground";
 import { StatefulShowcase } from "@/components/StatefulShowcase";
+import { RealUiPreview } from "@/components/RealUiPreview";
 import { CopyButton } from "@/components/CopyButton";
 
 const sampleIds = [
@@ -163,6 +164,21 @@ export default function HomePage() {
             </Link>
           </div>
           <StatefulShowcase />
+        </div>
+      </section>
+
+      <section className="page-section" style={{ paddingTop: 0 }}>
+        <div className="shell">
+          <div className="section-row">
+            <div>
+              <span className="kicker">In a real UI</span>
+              <h2>Crisp at 16px in light and dark apps</h2>
+            </div>
+            <Link href="/icons" className="btn-outline">
+              Browse 100 icons →
+            </Link>
+          </div>
+          <RealUiPreview />
         </div>
       </section>
 

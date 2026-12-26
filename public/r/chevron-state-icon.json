@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chevron-state-icon",
+  "type": "registry:ui",
+  "title": "ChevronStateIcon",
+  "description": "Stateful ChevronRight <-> ChevronDown icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/chevron-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/chevron-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { ChevronStateIcon as default, ChevronStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

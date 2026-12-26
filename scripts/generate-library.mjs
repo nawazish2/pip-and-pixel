@@ -997,11 +997,61 @@ for (const study of interactionItems) {
   });
 }
 
+// 4c. Generate shadcn registry items for all 16 Stateful UI Verb icons
+const statefulRegistrySpecs = [
+  ["copy-state-icon", "CopyStateIcon", "Stateful Copy -> Check icon component."],
+  ["download-state-icon", "DownloadStateIcon", "Three-state Download -> Refresh -> Check icon component."],
+  ["lock-state-icon", "LockStateIcon", "Stateful Lock <-> Unlock icon component."],
+  ["eye-state-icon", "EyeStateIcon", "Stateful Eye <-> EyeOff visibility icon component."],
+  ["play-state-icon", "PlayStateIcon", "Stateful Play <-> Pause media icon component."],
+  ["theme-state-icon", "ThemeStateIcon", "Stateful Sun <-> Moon theme icon component."],
+  ["like-state-icon", "LikeStateIcon", "Stateful Heart idle <-> liked icon component."],
+  ["bookmark-state-icon", "BookmarkStateIcon", "Stateful Bookmark idle <-> saved icon component."],
+  ["volume-state-icon", "VolumeStateIcon", "Stateful Volume <-> VolumeOff icon component."],
+  ["menu-state-icon", "MenuStateIcon", "Stateful Menu <-> Close drawer icon component."],
+  ["chevron-state-icon", "ChevronStateIcon", "Stateful ChevronRight <-> ChevronDown icon component."],
+  ["bell-state-icon", "BellStateIcon", "Stateful Notification <-> BellOff icon component."],
+  ["expand-state-icon", "ExpandStateIcon", "Stateful Maximize <-> Minimize icon component."],
+  ["star-state-icon", "StarStateIcon", "Stateful Star idle <-> starred icon component."],
+  ["sort-state-icon", "SortStateIcon", "Stateful ArrowUp <-> ArrowDown sort icon component."],
+  ["sync-state-icon", "SyncStateIcon", "Three-state Refresh -> syncing -> Check icon component."],
+];
+
+for (const [slug, exportName, description] of statefulRegistrySpecs) {
+  const itemJson = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: slug,
+    type: "registry:ui",
+    title: exportName,
+    description,
+    dependencies: ["pip-and-pixel"],
+    files: [
+      {
+        path: `components/pip/${slug}.tsx`,
+        type: "registry:ui",
+        target: `components/pip/${slug}.tsx`,
+        content: `"use client";\n\nexport { ${exportName} as default, ${exportName} } from "pip-and-pixel";\n`,
+      },
+    ],
+  };
+  writeFileSync(
+    join(shadcnDir, `${slug}.json`),
+    JSON.stringify(itemJson, null, 2) + "\n",
+  );
+  shadcnRegistryItems.push({
+    name: slug,
+    type: "registry:ui",
+    title: exportName,
+    description,
+    files: [{ path: `components/pip/${slug}.tsx`, type: "registry:ui" }],
+  });
+}
+
 // 5. Write public/r/registry.json
 const shadcnRegistry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "pip-and-pixel",
-  homepage: "https://forma-little-icons.knawazish153.chatgpt.site/",
+  homepage: "https://pip-and-pixel.vercel.app/",
   items: shadcnRegistryItems,
 };
 writeFileSync(

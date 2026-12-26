@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "pip-and-pixel",
-  "homepage": "https://forma-little-icons.knawazish153.chatgpt.site/",
+  "homepage": "https://pip-and-pixel.vercel.app/",
   "items": [
     {
       "name": "add",
@@ -1319,6 +1319,198 @@
       "files": [
         {
           "path": "components/pip/copy-code-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-state-icon",
+      "type": "registry:ui",
+      "title": "CopyStateIcon",
+      "description": "Stateful Copy -> Check icon component.",
+      "files": [
+        {
+          "path": "components/pip/copy-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "download-state-icon",
+      "type": "registry:ui",
+      "title": "DownloadStateIcon",
+      "description": "Three-state Download -> Refresh -> Check icon component.",
+      "files": [
+        {
+          "path": "components/pip/download-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lock-state-icon",
+      "type": "registry:ui",
+      "title": "LockStateIcon",
+      "description": "Stateful Lock <-> Unlock icon component.",
+      "files": [
+        {
+          "path": "components/pip/lock-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eye-state-icon",
+      "type": "registry:ui",
+      "title": "EyeStateIcon",
+      "description": "Stateful Eye <-> EyeOff visibility icon component.",
+      "files": [
+        {
+          "path": "components/pip/eye-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "play-state-icon",
+      "type": "registry:ui",
+      "title": "PlayStateIcon",
+      "description": "Stateful Play <-> Pause media icon component.",
+      "files": [
+        {
+          "path": "components/pip/play-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-state-icon",
+      "type": "registry:ui",
+      "title": "ThemeStateIcon",
+      "description": "Stateful Sun <-> Moon theme icon component.",
+      "files": [
+        {
+          "path": "components/pip/theme-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "like-state-icon",
+      "type": "registry:ui",
+      "title": "LikeStateIcon",
+      "description": "Stateful Heart idle <-> liked icon component.",
+      "files": [
+        {
+          "path": "components/pip/like-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bookmark-state-icon",
+      "type": "registry:ui",
+      "title": "BookmarkStateIcon",
+      "description": "Stateful Bookmark idle <-> saved icon component.",
+      "files": [
+        {
+          "path": "components/pip/bookmark-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume-state-icon",
+      "type": "registry:ui",
+      "title": "VolumeStateIcon",
+      "description": "Stateful Volume <-> VolumeOff icon component.",
+      "files": [
+        {
+          "path": "components/pip/volume-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu-state-icon",
+      "type": "registry:ui",
+      "title": "MenuStateIcon",
+      "description": "Stateful Menu <-> Close drawer icon component.",
+      "files": [
+        {
+          "path": "components/pip/menu-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chevron-state-icon",
+      "type": "registry:ui",
+      "title": "ChevronStateIcon",
+      "description": "Stateful ChevronRight <-> ChevronDown icon component.",
+      "files": [
+        {
+          "path": "components/pip/chevron-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bell-state-icon",
+      "type": "registry:ui",
+      "title": "BellStateIcon",
+      "description": "Stateful Notification <-> BellOff icon component.",
+      "files": [
+        {
+          "path": "components/pip/bell-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "expand-state-icon",
+      "type": "registry:ui",
+      "title": "ExpandStateIcon",
+      "description": "Stateful Maximize <-> Minimize icon component.",
+      "files": [
+        {
+          "path": "components/pip/expand-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "star-state-icon",
+      "type": "registry:ui",
+      "title": "StarStateIcon",
+      "description": "Stateful Star idle <-> starred icon component.",
+      "files": [
+        {
+          "path": "components/pip/star-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sort-state-icon",
+      "type": "registry:ui",
+      "title": "SortStateIcon",
+      "description": "Stateful ArrowUp <-> ArrowDown sort icon component.",
+      "files": [
+        {
+          "path": "components/pip/sort-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sync-state-icon",
+      "type": "registry:ui",
+      "title": "SyncStateIcon",
+      "description": "Three-state Refresh -> syncing -> Check icon component.",
+      "files": [
+        {
+          "path": "components/pip/sync-state-icon.tsx",
           "type": "registry:ui"
         }
       ]

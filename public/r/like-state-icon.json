@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "like-state-icon",
+  "type": "registry:ui",
+  "title": "LikeStateIcon",
+  "description": "Stateful Heart idle <-> liked icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/like-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/like-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { LikeStateIcon as default, LikeStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}

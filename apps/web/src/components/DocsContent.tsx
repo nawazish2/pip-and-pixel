@@ -13,7 +13,7 @@ import {
 import { getIconComponent, registry } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
-const SITE = "https://forma-little-icons.knawazish153.chatgpt.site";
+const SITE = "https://pip-and-pixel.vercel.app";
 
 const PM_COMMANDS = {
   npm: "npm install pip-and-pixel",

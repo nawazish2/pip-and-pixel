@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "play-state-icon",
+  "type": "registry:ui",
+  "title": "PlayStateIcon",
+  "description": "Stateful Play <-> Pause media icon component.",
+  "dependencies": [
+    "pip-and-pixel"
+  ],
+  "files": [
+    {
+      "path": "components/pip/play-state-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/pip/play-state-icon.tsx",
+      "content": "\"use client\";\n\nexport { PlayStateIcon as default, PlayStateIcon } from \"pip-and-pixel\";\n"
+    }
+  ]
+}
