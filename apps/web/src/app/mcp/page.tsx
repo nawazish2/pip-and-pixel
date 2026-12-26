@@ -23,7 +23,7 @@ export default function McpPage() {
           <div className="two-col">
             <div className="card-panel">
               <code>search_icons</code>
-              <p style={{ marginTop: 8 }}>Filter all 80 icons by keyword, category, or motion support.</p>
+              <p style={{ marginTop: 8 }}>Filter all 100 icons by keyword, category, or motion support.</p>
             </div>
             <div className="card-panel">
               <code>inspect_icon</code>

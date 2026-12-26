@@ -136,23 +136,23 @@ const flows = {
     note: "Cart, payment, promo tags, and order confirmation.",
   },
   toolbar: {
-    icons: ["search", "filter", "copy", "share", "download", "refresh", "settings", "sun", "moon"],
-    stateful: ["CopyStateIcon", "DownloadStateIcon", "ThemeStateIcon"],
+    icons: ["search", "filter", "sort", "copy", "share", "download", "refresh", "sidebar", "sun", "moon"],
+    stateful: ["CopyStateIcon", "DownloadStateIcon", "ThemeStateIcon", "MenuStateIcon", "SortStateIcon", "SyncStateIcon"],
     note: "App header and action toolbar with stateful feedback.",
   },
   social: {
-    icons: ["heart", "bookmark", "star", "message", "share", "notification", "users", "profile"],
-    stateful: ["LikeStateIcon", "BookmarkStateIcon"],
+    icons: ["heart", "bookmark", "star", "thumbs-up", "message", "share", "notification", "bell-off", "users", "profile"],
+    stateful: ["LikeStateIcon", "BookmarkStateIcon", "StarStateIcon", "BellStateIcon"],
     note: "Feeds, reactions, saves, and team collaboration.",
   },
   media: {
-    icons: ["play", "pause", "camera", "music", "headphones", "aperture", "download"],
-    stateful: ["PlayStateIcon", "DownloadStateIcon"],
+    icons: ["play", "pause", "volume", "volume-off", "maximize", "minimize", "camera", "music", "headphones"],
+    stateful: ["PlayStateIcon", "VolumeStateIcon", "ExpandStateIcon", "DownloadStateIcon"],
     note: "Audio, video, and studio media players.",
   },
   developer: {
-    icons: ["terminal", "code", "git-branch", "database", "copy", "link", "external-link", "check"],
-    stateful: ["CopyStateIcon"],
+    icons: ["terminal", "code", "file-code", "git-branch", "database", "server", "cpu", "copy", "link", "check-circle"],
+    stateful: ["CopyStateIcon", "ChevronStateIcon", "SyncStateIcon"],
     note: "Docs, code blocks, CLI panels, and developer dashboards.",
   },
 };

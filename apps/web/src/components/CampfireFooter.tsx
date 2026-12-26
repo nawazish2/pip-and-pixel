@@ -14,8 +14,8 @@ export function CampfireFooter() {
             Pip &amp; Pixel
           </Link>
           <p>
-            80 handcrafted 24×24 SVGs, 30 pure-CSS animations, and 10
-            micro-interactions for React, shadcn, and MCP.
+            100 handcrafted 24×24 SVGs, 30 pure-CSS animations, 16 stateful
+            icons, and 10 micro-interactions for React, shadcn, and MCP.
           </p>
           <div className="pip-footer-install">
             <code>npm install pip-and-pixel</code>

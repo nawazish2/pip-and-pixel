@@ -398,5 +398,105 @@
     "Pause",
     "Studio",
     "Icons/Studio/pause.svg"
+  ],
+  [
+    "Volume",
+    "Studio",
+    "Icons/Studio/volume.svg"
+  ],
+  [
+    "Volume off",
+    "Studio",
+    "Icons/Studio/volume-off.svg"
+  ],
+  [
+    "Maximize",
+    "Studio",
+    "Icons/Studio/maximize.svg"
+  ],
+  [
+    "Minimize",
+    "Studio",
+    "Icons/Studio/minimize.svg"
+  ],
+  [
+    "Sidebar",
+    "Navigation",
+    "Icons/Navigation/sidebar.svg"
+  ],
+  [
+    "Arrow up",
+    "Navigation",
+    "Icons/Navigation/arrow-up.svg"
+  ],
+  [
+    "Arrow down",
+    "Navigation",
+    "Icons/Navigation/arrow-down.svg"
+  ],
+  [
+    "More",
+    "Navigation",
+    "Icons/Navigation/more.svg"
+  ],
+  [
+    "Sort",
+    "Actions",
+    "Icons/Actions/sort.svg"
+  ],
+  [
+    "Check circle",
+    "Actions",
+    "Icons/Actions/check-circle.svg"
+  ],
+  [
+    "Sliders",
+    "Actions",
+    "Icons/Actions/sliders.svg"
+  ],
+  [
+    "Pin",
+    "Actions",
+    "Icons/Actions/pin.svg"
+  ],
+  [
+    "Power",
+    "Actions",
+    "Icons/Actions/power.svg"
+  ],
+  [
+    "Bell off",
+    "Social",
+    "Icons/Social/bell-off.svg"
+  ],
+  [
+    "Thumbs up",
+    "Social",
+    "Icons/Social/thumbs-up.svg"
+  ],
+  [
+    "Inbox",
+    "Social",
+    "Icons/Social/inbox.svg"
+  ],
+  [
+    "File code",
+    "Workspace",
+    "Icons/Workspace/file-code.svg"
+  ],
+  [
+    "Paperclip",
+    "Workspace",
+    "Icons/Workspace/paperclip.svg"
+  ],
+  [
+    "Server",
+    "Workspace",
+    "Icons/Workspace/server.svg"
+  ],
+  [
+    "Cpu",
+    "Workspace",
+    "Icons/Workspace/cpu.svg"
   ]
 ]

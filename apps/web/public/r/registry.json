@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "arrow-down",
+      "type": "registry:ui",
+      "title": "Arrow down",
+      "description": "Arrow down icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/arrow-down.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "arrow-left",
       "type": "registry:ui",
       "title": "Arrow left",
@@ -64,6 +76,18 @@
       ]
     },
     {
+      "name": "arrow-up",
+      "type": "registry:ui",
+      "title": "Arrow up",
+      "description": "Arrow up icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/arrow-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bag",
       "type": "registry:ui",
       "title": "Bag",
@@ -71,6 +95,18 @@
       "files": [
         {
           "path": "components/icons/bag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bell-off",
+      "type": "registry:ui",
+      "title": "Bell off",
+      "description": "Bell off icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/bell-off.tsx",
           "type": "registry:ui"
         }
       ]
@@ -131,6 +167,18 @@
       "files": [
         {
           "path": "components/icons/check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "check-circle",
+      "type": "registry:ui",
+      "title": "Check circle",
+      "description": "Check circle icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/check-circle.tsx",
           "type": "registry:ui"
         }
       ]
@@ -268,6 +316,18 @@
       ]
     },
     {
+      "name": "cpu",
+      "type": "registry:ui",
+      "title": "Cpu",
+      "description": "Cpu icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/cpu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "database",
       "type": "registry:ui",
       "title": "Database",
@@ -376,6 +436,18 @@
       ]
     },
     {
+      "name": "file-code",
+      "type": "registry:ui",
+      "title": "File code",
+      "description": "File code icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/file-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "filter",
       "type": "registry:ui",
       "title": "Filter",
@@ -479,6 +551,18 @@
       "files": [
         {
           "path": "components/icons/home.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:ui",
+      "title": "Inbox",
+      "description": "Inbox icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/inbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -604,6 +688,18 @@
       ]
     },
     {
+      "name": "maximize",
+      "type": "registry:ui",
+      "title": "Maximize",
+      "description": "Maximize icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/maximize.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -628,6 +724,18 @@
       ]
     },
     {
+      "name": "minimize",
+      "type": "registry:ui",
+      "title": "Minimize",
+      "description": "Minimize icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/minimize.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "minus",
       "type": "registry:ui",
       "title": "Minus",
@@ -647,6 +755,18 @@
       "files": [
         {
           "path": "components/icons/moon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "more",
+      "type": "registry:ui",
+      "title": "More",
+      "description": "More icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/more.tsx",
           "type": "registry:ui"
         }
       ]
@@ -700,6 +820,18 @@
       ]
     },
     {
+      "name": "paperclip",
+      "type": "registry:ui",
+      "title": "Paperclip",
+      "description": "Paperclip icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/paperclip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pause",
       "type": "registry:ui",
       "title": "Pause",
@@ -724,6 +856,18 @@
       ]
     },
     {
+      "name": "pin",
+      "type": "registry:ui",
+      "title": "Pin",
+      "description": "Pin icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/pin.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "plant",
       "type": "registry:ui",
       "title": "Plant",
@@ -743,6 +887,18 @@
       "files": [
         {
           "path": "components/icons/play.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "type": "registry:ui",
+      "title": "Power",
+      "description": "Power icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/power.tsx",
           "type": "registry:ui"
         }
       ]
@@ -820,6 +976,18 @@
       ]
     },
     {
+      "name": "server",
+      "type": "registry:ui",
+      "title": "Server",
+      "description": "Server icon from Pip & Pixel (Workspace).",
+      "files": [
+        {
+          "path": "components/icons/server.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "settings",
       "type": "registry:ui",
       "title": "Settings",
@@ -839,6 +1007,42 @@
       "files": [
         {
           "path": "components/icons/share.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Sidebar icon from Pip & Pixel (Navigation).",
+      "files": [
+        {
+          "path": "components/icons/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sliders",
+      "type": "registry:ui",
+      "title": "Sliders",
+      "description": "Sliders icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/sliders.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sort",
+      "type": "registry:ui",
+      "title": "Sort",
+      "description": "Sort icon from Pip & Pixel (Actions).",
+      "files": [
+        {
+          "path": "components/icons/sort.tsx",
           "type": "registry:ui"
         }
       ]
@@ -904,6 +1108,18 @@
       ]
     },
     {
+      "name": "thumbs-up",
+      "type": "registry:ui",
+      "title": "Thumbs up",
+      "description": "Thumbs up icon from Pip & Pixel (Social).",
+      "files": [
+        {
+          "path": "components/icons/thumbs-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trash",
       "type": "registry:ui",
       "title": "Trash",
@@ -959,6 +1175,30 @@
       "files": [
         {
           "path": "components/icons/users.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume",
+      "type": "registry:ui",
+      "title": "Volume",
+      "description": "Volume icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/volume.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume-off",
+      "type": "registry:ui",
+      "title": "Volume off",
+      "description": "Volume off icon from Pip & Pixel (Studio).",
+      "files": [
+        {
+          "path": "components/icons/volume-off.tsx",
           "type": "registry:ui"
         }
       ]

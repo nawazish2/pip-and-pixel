@@ -2,26 +2,42 @@
 
 import { useState } from "react";
 import {
+  BellStateIcon,
   BookmarkStateIcon,
+  ChevronStateIcon,
   CopyStateIcon,
   DownloadStateIcon,
+  ExpandStateIcon,
   EyeStateIcon,
   LikeStateIcon,
   LockStateIcon,
+  MenuStateIcon,
   PlayStateIcon,
+  SortStateIcon,
+  StarStateIcon,
+  SyncStateIcon,
   ThemeStateIcon,
+  VolumeStateIcon,
 } from "pip-and-pixel";
 import { CopyButton } from "./CopyButton";
 
 type DemoKey =
-  | "copy"
   | "download"
+  | "copy"
   | "lock"
   | "eye"
-  | "play"
   | "theme"
+  | "play"
   | "like"
-  | "bookmark";
+  | "bookmark"
+  | "volume"
+  | "menu"
+  | "chevron"
+  | "bell"
+  | "expand"
+  | "star"
+  | "sort"
+  | "sync";
 
 export function StatefulShowcase() {
   const [copy, setCopy] = useState<"idle" | "done">("idle");
@@ -32,6 +48,14 @@ export function StatefulShowcase() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [like, setLike] = useState<"idle" | "liked">("idle");
   const [save, setSave] = useState<"idle" | "saved">("idle");
+  const [vol, setVol] = useState<"on" | "muted">("on");
+  const [menu, setMenu] = useState<"closed" | "open">("closed");
+  const [chev, setChev] = useState<"collapsed" | "expanded">("collapsed");
+  const [bell, setBell] = useState<"active" | "muted">("active");
+  const [exp, setExp] = useState<"normal" | "expanded">("normal");
+  const [star, setStar] = useState<"idle" | "starred">("idle");
+  const [sort, setSort] = useState<"asc" | "desc">("asc");
+  const [sync, setSync] = useState<"idle" | "syncing" | "done">("idle");
   const [active, setActive] = useState<DemoKey>("download");
 
   const items: {
@@ -51,7 +75,7 @@ export function StatefulShowcase() {
       snippet: `<DownloadStateIcon state="${dl}" />`,
       onClick: () =>
         setDl((s) => (s === "idle" ? "loading" : s === "loading" ? "done" : "idle")),
-      icon: <DownloadStateIcon size={28} state={dl} />,
+      icon: <DownloadStateIcon size={26} state={dl} />,
     },
     {
       key: "copy",
@@ -60,7 +84,7 @@ export function StatefulShowcase() {
       tint: "#dcecff",
       snippet: `<CopyStateIcon state="${copy}" />`,
       onClick: () => setCopy((s) => (s === "idle" ? "done" : "idle")),
-      icon: <CopyStateIcon size={28} state={copy} />,
+      icon: <CopyStateIcon size={26} state={copy} />,
     },
     {
       key: "lock",
@@ -69,7 +93,7 @@ export function StatefulShowcase() {
       tint: "#e7e1ff",
       snippet: `<LockStateIcon state="${lock}" />`,
       onClick: () => setLock((s) => (s === "locked" ? "open" : "locked")),
-      icon: <LockStateIcon size={28} state={lock} />,
+      icon: <LockStateIcon size={26} state={lock} />,
     },
     {
       key: "eye",
@@ -78,7 +102,7 @@ export function StatefulShowcase() {
       tint: "#dcecff",
       snippet: `<EyeStateIcon state="${eye}" />`,
       onClick: () => setEye((s) => (s === "show" ? "hide" : "show")),
-      icon: <EyeStateIcon size={28} state={eye} />,
+      icon: <EyeStateIcon size={26} state={eye} />,
     },
     {
       key: "theme",
@@ -87,7 +111,7 @@ export function StatefulShowcase() {
       tint: "#ffedb8",
       snippet: `<ThemeStateIcon state="${theme}" />`,
       onClick: () => setTheme((s) => (s === "light" ? "dark" : "light")),
-      icon: <ThemeStateIcon size={28} state={theme} />,
+      icon: <ThemeStateIcon size={26} state={theme} />,
     },
     {
       key: "play",
@@ -96,7 +120,7 @@ export function StatefulShowcase() {
       tint: "#ddf2dd",
       snippet: `<PlayStateIcon state="${play}" />`,
       onClick: () => setPlay((s) => (s === "play" ? "pause" : "play")),
-      icon: <PlayStateIcon size={28} state={play} />,
+      icon: <PlayStateIcon size={26} state={play} />,
     },
     {
       key: "like",
@@ -107,7 +131,7 @@ export function StatefulShowcase() {
       onClick: () => setLike((s) => (s === "idle" ? "liked" : "idle")),
       icon: (
         <LikeStateIcon
-          size={28}
+          size={26}
           state={like}
           color={like === "liked" ? "#be123c" : "currentColor"}
         />
@@ -122,11 +146,90 @@ export function StatefulShowcase() {
       onClick: () => setSave((s) => (s === "idle" ? "saved" : "idle")),
       icon: (
         <BookmarkStateIcon
-          size={28}
+          size={26}
           state={save}
           color={save === "saved" ? "#2553d4" : "currentColor"}
         />
       ),
+    },
+    {
+      key: "volume",
+      name: "VolumeStateIcon",
+      state: vol,
+      tint: "#e7e1ff",
+      snippet: `<VolumeStateIcon state="${vol}" />`,
+      onClick: () => setVol((s) => (s === "on" ? "muted" : "on")),
+      icon: <VolumeStateIcon size={26} state={vol} />,
+    },
+    {
+      key: "menu",
+      name: "MenuStateIcon",
+      state: menu,
+      tint: "#dcecff",
+      snippet: `<MenuStateIcon state="${menu}" />`,
+      onClick: () => setMenu((s) => (s === "closed" ? "open" : "closed")),
+      icon: <MenuStateIcon size={26} state={menu} />,
+    },
+    {
+      key: "chevron",
+      name: "ChevronStateIcon",
+      state: chev,
+      tint: "#f2f1ec",
+      snippet: `<ChevronStateIcon state="${chev}" />`,
+      onClick: () => setChev((s) => (s === "collapsed" ? "expanded" : "collapsed")),
+      icon: <ChevronStateIcon size={26} state={chev} />,
+    },
+    {
+      key: "bell",
+      name: "BellStateIcon",
+      state: bell,
+      tint: "#e7e1ff",
+      snippet: `<BellStateIcon state="${bell}" />`,
+      onClick: () => setBell((s) => (s === "active" ? "muted" : "active")),
+      icon: <BellStateIcon size={26} state={bell} />,
+    },
+    {
+      key: "expand",
+      name: "ExpandStateIcon",
+      state: exp,
+      tint: "#ddf2dd",
+      snippet: `<ExpandStateIcon state="${exp}" />`,
+      onClick: () => setExp((s) => (s === "normal" ? "expanded" : "normal")),
+      icon: <ExpandStateIcon size={26} state={exp} />,
+    },
+    {
+      key: "star",
+      name: "StarStateIcon",
+      state: star,
+      tint: "#ffedb8",
+      snippet: `<StarStateIcon state="${star}" />`,
+      onClick: () => setStar((s) => (s === "idle" ? "starred" : "idle")),
+      icon: (
+        <StarStateIcon
+          size={26}
+          state={star}
+          color={star === "starred" ? "#d97706" : "currentColor"}
+        />
+      ),
+    },
+    {
+      key: "sort",
+      name: "SortStateIcon",
+      state: sort,
+      tint: "#dcecff",
+      snippet: `<SortStateIcon state="${sort}" />`,
+      onClick: () => setSort((s) => (s === "asc" ? "desc" : "asc")),
+      icon: <SortStateIcon size={26} state={sort} />,
+    },
+    {
+      key: "sync",
+      name: "SyncStateIcon",
+      state: sync,
+      tint: "#ddf2dd",
+      snippet: `<SyncStateIcon state="${sync}" />`,
+      onClick: () =>
+        setSync((s) => (s === "idle" ? "syncing" : s === "syncing" ? "done" : "idle")),
+      icon: <SyncStateIcon size={26} state={sync} />,
     },
   ];
 
@@ -139,7 +242,7 @@ export function StatefulShowcase() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-          gap: 12,
+          gap: 10,
         }}
       >
         {items.map((item) => (
@@ -153,9 +256,9 @@ export function StatefulShowcase() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 14,
-              padding: "12px 14px",
-              borderRadius: 14,
+              gap: 12,
+              padding: "10px 12px",
+              borderRadius: 12,
               background: "var(--surface)",
               border:
                 active === item.key
@@ -171,8 +274,8 @@ export function StatefulShowcase() {
           >
             <span
               style={{
-                width: 48,
-                height: 48,
+                width: 44,
+                height: 44,
                 borderRadius: 10,
                 backgroundColor: item.tint,
                 display: "grid",
@@ -183,12 +286,12 @@ export function StatefulShowcase() {
               {item.icon}
             </span>
             <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
-              <strong style={{ fontSize: "0.84rem", color: "var(--ink)" }}>
+              <strong style={{ fontSize: "0.82rem", color: "var(--ink)" }}>
                 {item.name}
               </strong>
               <code
                 style={{
-                  fontSize: "0.72rem",
+                  fontSize: "0.7rem",
                   color: "var(--blue)",
                   background: "var(--wash)",
                   padding: "1px 6px",
@@ -205,7 +308,7 @@ export function StatefulShowcase() {
 
       <div className="code-box">
         <div className="code-head">
-          <span>Click any card above to cycle its UI state</span>
+          <span>Click any of the 16 stateful icons above to cycle its UI state</span>
           <CopyButton value={fullCode} label="Copy JSX" />
         </div>
         <pre>

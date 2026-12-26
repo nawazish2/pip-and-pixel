@@ -8,7 +8,7 @@ const search = (...args) =>
     }),
   );
 test("catalog and animations", () => {
-  assert.equal(search().length, 80);
+  assert.equal(search().length, 100);
   const moving = search("--motion");
   assert.equal(moving.length, 30);
   assert(moving.every((icon) => icon.motion.svg && icon.motion.description));
@@ -16,7 +16,7 @@ test("catalog and animations", () => {
 test("keyword, category and motion filters combine", () => {
   assert.deepEqual(
     search("BELL").map((i) => i.id),
-    ["notification"],
+    ["bell-off", "notification"],
   );
   assert.deepEqual(
     search("favorite", "--category", "social", "--motion").map((i) => i.id),

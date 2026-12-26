@@ -6,7 +6,7 @@ const pages = {
   library: [
     "Icon",
     "library",
-    "80 SVG icons in eight categories. Click any icon for React JSX, shadcn CLI, and live controls.",
+    "100 SVG icons in eight categories. Click any icon for React JSX, shadcn CLI, and live controls.",
     "#d4eaff",
     "#2553d4",
   ],

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "volume",
+  "type": "registry:ui",
+  "title": "Volume",
+  "description": "Volume icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/volume.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/volume.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface VolumeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const VolumeIcon = forwardRef<SVGSVGElement, VolumeIconProps>(\n  function VolumeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M11 5.5L6.5 9.5H3.5Q2.8 9.5 2.8 10.2V13.8Q2.8 14.5 3.5 14.5H6.5L11 18.5Z\"/><path d=\"M15.2 8.8A4.8 4.8 0 0 1 15.2 15.2M18.2 6.2A8.4 8.4 0 0 1 18.2 17.8\"/>\n      </svg>\n    );\n  },\n);\n\nexport default VolumeIcon;\n"
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 
 Handcrafted React icons with pure-CSS motion and built-in UI states. Zero JS overhead, MIT licensed.
 
-- **80** handcrafted `24×24` SVG icons (`1.75px` stroke, round caps & joins, `currentColor`)
+- **100** handcrafted `24×24` SVG icons (`1.75px` stroke, round caps & joins, `currentColor`)
 - **30** pure-CSS animated SVGs with `@media (prefers-reduced-motion: no-preference)`
-- **8** stateful React icon components (`CopyStateIcon`, `DownloadStateIcon`, `LockStateIcon`, `EyeStateIcon`, `PlayStateIcon`, `ThemeStateIcon`, `LikeStateIcon`, `BookmarkStateIcon`)
-- **10** installable shadcn micro-interaction components (`90` total `/r/*.json` registry items)
+- **16** stateful React icon components (`CopyStateIcon`, `DownloadStateIcon`, `LockStateIcon`, `EyeStateIcon`, `PlayStateIcon`, `ThemeStateIcon`, `LikeStateIcon`, `BookmarkStateIcon`, `VolumeStateIcon`, `MenuStateIcon`, `ChevronStateIcon`, `BellStateIcon`, `ExpandStateIcon`, `StarStateIcon`, `SortStateIcon`, `SyncStateIcon`)
+- **10** installable shadcn micro-interaction components (`110` total `/r/*.json` registry items)
 - **4** local stdio MCP tools (`search_icons`, `inspect_icon`, `get_icon`, `suggest_flow`) plus `registry.json` and `llms.txt`
 
 ## Install

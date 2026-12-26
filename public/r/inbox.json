@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inbox",
+  "type": "registry:ui",
+  "title": "Inbox",
+  "description": "Inbox icon from Pip & Pixel (Social).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/inbox.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/inbox.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface InboxIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const InboxIcon = forwardRef<SVGSVGElement, InboxIconProps>(\n  function InboxIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4.5 13H8.5L10 15.5H14L15.5 13H19.5M5.8 4.5H18.2L20 13V17.5Q20 19.5 18 19.5H6Q4 19.5 4 17.5V13Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default InboxIcon;\n"
+    }
+  ]
+}

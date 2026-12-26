@@ -54,7 +54,7 @@ export default function HomePage() {
         <div className="shell hero-content">
           <div className="eyebrow">
             <i aria-hidden="true" />
-            <span>80 SVGs · 30 animations · 8 stateful icons · MCP ready</span>
+            <span>100 SVGs · 30 animations · 16 stateful icons · MCP ready</span>
           </div>
           <h1>
             Little icons.
@@ -67,7 +67,7 @@ export default function HomePage() {
           </p>
           <div className="hero-cta">
             <Link href="/icons" className="btn-primary">
-              Browse 80 icons →
+              Browse 100 icons →
             </Link>
             <Link href="/docs" className="btn-outline">
               Install library
@@ -82,7 +82,7 @@ export default function HomePage() {
       <div className="spec-bar">
         <div className="shell spec-inner">
           <span>
-            <strong>80</strong> static SVGs
+            <strong>100</strong> static SVGs
           </span>
           <span>
             <strong>30</strong> CSS animations
@@ -107,7 +107,7 @@ export default function HomePage() {
               <h2>Powered directly by pip-and-pixel</h2>
             </div>
             <Link href="/icons" className="btn-outline">
-              View all 80 →
+              View all 100 →
             </Link>
           </div>
           <LandingPlayground icons={sampleIcons} />

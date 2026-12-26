@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "maximize",
+  "type": "registry:ui",
+  "title": "Maximize",
+  "description": "Maximize icon from Pip & Pixel (Studio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/maximize.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/maximize.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MaximizeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const MaximizeIcon = forwardRef<SVGSVGElement, MaximizeIconProps>(\n  function MaximizeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M15 4.5H19.5V9M9 19.5H4.5V15M19.5 4.5L14 10M4.5 19.5L10 14\"/>\n      </svg>\n    );\n  },\n);\n\nexport default MaximizeIcon;\n"
+    }
+  ]
+}

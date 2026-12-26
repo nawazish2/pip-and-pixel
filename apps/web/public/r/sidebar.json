@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "type": "registry:ui",
+  "title": "Sidebar",
+  "description": "Sidebar icon from Pip & Pixel (Navigation).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sidebar.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sidebar.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SidebarIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SidebarIcon = forwardRef<SVGSVGElement, SidebarIconProps>(\n  function SidebarIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <rect x=\"3.5\" y=\"4\" width=\"17\" height=\"16\" rx=\"2.5\"/><path d=\"M9.5 4V20\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SidebarIcon;\n"
+    }
+  ]
+}
