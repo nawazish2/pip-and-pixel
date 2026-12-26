@@ -1,10 +1,25 @@
 # Pip & Pixel MCP server
 
-A local, read-only Model Context Protocol server. Your client starts a Node.js process over stdio. The server reads the checked-out catalog and drawings. It opens no network port and needs no API key. Your client controls which results it sends to its model.
+A local, read-only Model Context Protocol server over stdio. It reads the Pip & Pixel catalog and source drawings with zero network ports and no API keys. Licensed under the MIT License.
 
 ## Connect a client
 
-Use Node.js 22.12+ or 24+ and npm. If you have already cloned the repository, run the last three commands from its root.
+### Via npx (recommended once published)
+
+```json
+{
+  "mcpServers": {
+    "pip-and-pixel": {
+      "command": "npx",
+      "args": ["-y", "pip-and-pixel-mcp"]
+    }
+  }
+}
+```
+
+### From a local checkout
+
+Requires Node.js 22+ and npm:
 
 ```sh
 git clone https://github.com/nawazish2/pip-and-pixel.git
@@ -14,20 +29,17 @@ npm run test:mcp
 npm run --silent mcp:config
 ```
 
-The last command prints JSON with absolute paths for this checkout. For clients that use an `mcpServers` object, merge the `pip-and-pixel` entry into the existing object. For other local stdio clients, use the generated command and args in their server settings. Reload the client and check that it lists the three tools below. Regenerate the configuration after moving the repository or changing the Node installation.
+Merge the printed `pip-and-pixel` entry into your client's `mcpServers` config (Cursor, Claude Desktop, Antigravity, or Claude Code) and reload.
 
-For manual configuration, the executable is Node and the sole argument is the absolute path to `mcp/server.mjs`. The client manages the server lifetime. A manually started process waits silently for protocol input. The hosted gallery is a static site. Clients that only accept remote HTTP servers cannot use this transport directly.
-
-## Try it
-
-Ask your connected agent to find an animated bell, inspect the matching icon and retrieve it as a blue 32 px SVG. Keep the reduced-motion styles intact.
+## Available tools
 
 | Tool | Example arguments | Output |
-| --- | --- | --- |
-| `search_icons` | `{"query":"bell","category":"Social","motion":true}` | Matching IDs, names, categories and animation availability |
-| `inspect_icon` | `{"id":"notification"}` | ViewBox, keywords, paths and motion description |
-| `get_icon` | `{"id":"notification","variant":"animated","size":32,"stroke":2,"color":"#315de1"}` | SVG markup and the source path |
+| :--- | :--- | :--- |
+| `search_icons` | `{"query":"bell","category":"Social","motion":true}` | Matching IDs, names, categories, and animation availability |
+| `inspect_icon` | `{"id":"notification"}` | ViewBox, keywords, source paths, and motion description |
+| `get_icon` | `{"id":"notification","variant":"animated","size":32,"stroke":2,"color":"#2553d4"}` | Static or animated SVG markup and source path |
+| `suggest_flow` | `{"flow":"auth"}` | Curated icon list, stateful React components, and ready-to-paste import statement |
 
-All search filters are optional. Search terms match together and category ignores case. Use an exact returned ID for inspection or retrieval. The default variant is static. Options support integer size 12–64, stroke width 1–2.5, and currentColor or a six-digit hex color. Omitted options preserve the source drawing. Missing variants and invalid inputs return tool errors.
+All search filters are optional. `get_icon` supports integer `size` (12 to 64), `stroke` (1 to 2.5), and `currentColor` or a six-digit hex `color`. Successful responses return both structured content and JSON text including catalog `version` and `reuseTerms: "MIT"`.
 
-Successful calls include the catalog version and reuse status, both in structured content and JSON text. Reuse terms are pending. Run `npm run test:mcp` to verify tool discovery, file fidelity and errors against a real local client.
+Run `npm run test:mcp` to verify tool discovery, SVG fidelity, `suggest_flow`, and error handling against a real stdio client.

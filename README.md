@@ -71,6 +71,15 @@ npm run build    # validates SVGs, generates packages/react + /r/*, runs tests, 
 npm test         # runs registry, library sync, and MCP stdio tests
 ```
 
+## Documentation
+
+- **Live site & interactive docs:** https://pip-and-pixel.vercel.app/docs
+- **React package README:** [packages/react/README.md](packages/react/README.md)
+- **MCP server guide:** [mcp/README.md](mcp/README.md) and [packages/mcp/README.md](packages/mcp/README.md)
+- **Agent instructions:** [AGENTS.md](AGENTS.md)
+- **Contributing guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+
 ## License
 
 MIT

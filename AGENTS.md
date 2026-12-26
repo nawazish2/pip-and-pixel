@@ -1,29 +1,31 @@
 # Working with Pip & Pixel
 
-This repository contains the React and TypeScript gallery, original SVGs, standalone HTML studies and a static JSON index. The project is a public preview with reuse terms pending. The local stdio MCP server lives in mcp/server.mjs. There is no hosted MCP endpoint or published icon package.
+This monorepo contains the source `24×24` SVGs (`Icons/`, `Motion/`), icon metadata (`data/`), the React package (`packages/react`), the stdio MCP server (`mcp/` and `packages/mcp`), the shadcn registry (`public/r/`), and the Next.js App Router site (`apps/web`, deployed at https://pip-and-pixel.vercel.app). Licensed under the MIT License.
 
 ## Retrieve an icon
 
-If the local Pip & Pixel MCP tools are connected, use search_icons to find candidates, inspect_icon to check the metadata and get_icon for SVG markup. See mcp/README.md for inputs and setup. Run npm run test:mcp after changing the server. Keep stdout reserved for MCP messages.
+When the Pip & Pixel MCP server is connected, use:
+- `search_icons` to filter all 100 icons by keyword, category, or motion support.
+- `inspect_icon` to read viewBox, keywords, source paths, and motion descriptions.
+- `get_icon` to retrieve static or animated SVG markup with custom size, stroke, and color.
+- `suggest_flow` to get a curated icon set, recommended stateful React components, and an import snippet for a full UI flow (`auth`, `checkout`, `toolbar`, `social`, `media`, `developer`).
 
-Read registry.json at the repository root. Local search needs only Node.js.
+See `mcp/README.md` for full inputs and setup. Run `npm run test:mcp` after changing the server, and keep stdout reserved for MCP protocol messages.
+
+For local CLI search without MCP:
 
 ```sh
 node scripts/search.mjs bell --category Social --motion
 node scripts/search.mjs "pen tool"
 ```
 
-Each search prints a JSON array. Use an exact id for a known icon. For a descriptive query, match the name, category and keywords. When several results fit, show the matching IDs. If nothing matches, say so.
-
-Resolve svg and motion.svg relative to registry.json, preserving case. When motion is null, explain that the drawing is static. The bell query above returns notification. Its animated file is Motion/notification.svg.
-
-Keep the viewBox, rounded strokes and currentColor unless the design calls for a different color. Preserve prefers-reduced-motion in animated SVGs. Pair decorative drawings with visible text or give icon-only controls an accessible name.
+Keep the `24×24` viewBox, `1.75` default stroke, rounded caps and joins, and `currentColor`. Preserve `@media (prefers-reduced-motion: no-preference)` in animated SVGs. Pair decorative icons with visible text or pass `aria-label` for icon-only controls.
 
 ## Make and verify changes
 
-- Install dependencies with npm ci using Node.js 22.12+ or 24+. Start the app with npm run dev.
-- Add drawings to Icons and update src/catalog.json. Keep existing IDs stable. Put search synonyms in src/aliases.json. Pair animations in Motion with entries in src/motion.json.
-- Run npm run registry after catalog, alias, motion or package version changes. Commit the generated registry.json alongside the source changes.
-- Update the collection counts and checks in scripts and the site copy when the inventory changes. Keep llms.txt links aligned with the public origin and actual paths.
-- Run npm run build to test the registry and exports, type-check, bundle and create the offline archive. Check the touched pages on desktop and mobile. Verify keyboard access, reduced motion and copied output when changing interactions.
-- Edit source files and rebuild to update dist. The release HTML should still work offline.
+- Install dependencies with `npm install` (Node.js 22+). Start the Next.js site locally with `npm run dev` (`http://localhost:3000`).
+- Add static drawings to `Icons/<Category>/<id>.svg` and register them in `data/catalog.json` (with search keywords in `data/aliases.json`).
+- Add pure-CSS animated variants to `Motion/<id>.svg` and register them in `data/motion.json`.
+- Run `npm run registry` after catalog, alias, or motion changes to update `registry.json`.
+- Run `npm run build` to validate all SVGs (`scripts/validate-icons.mjs`), regenerate `packages/react` and all 126 shadcn `/r/*.json` items (`scripts/generate-library.mjs`), compile TypeScript, run all test suites (`npm test`), and build `apps/web`.
+- Keep `llms.txt`, `README.md`, and `CHANGELOG.md` counts aligned with `registry.json` whenever icons or stateful components change.
