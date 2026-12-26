@@ -4,6 +4,17 @@ A design workshop built in public. Browse 50 icons and 13 animations, export cus
 
 **Public preview.** Reuse terms for the project are undecided. The bundled fonts retain their own licenses.
 
+## Developer guide
+
+Open [Docs](https://forma-little-icons.knawazish153.chatgpt.site/#docs) or select Docs in the offline site. The 13 drawings with animated variants each have four examples.
+
+- **HTML** embeds a static SVG that inherits text color.
+- **React** exports a standalone JSX component. Save the Heart example as `HeartIcon.jsx`, import it with `import HeartIcon from "./HeartIcon.jsx"` and render `<button type="button"><HeartIcon /> Favorite</button>` in your component.
+- **Motion** embeds a self-contained animated SVG. It plays once and respects reduced motion.
+- **Registry** looks up both SVG paths. Extract the full ZIP, save the example as `find.mjs` next to `registry.json` and run `node find.mjs` from that directory.
+
+The snippets treat drawings as decorative. Provide a visible label or accessible name for each control. The icon library also exports static SVG and JSX for all 50 drawings.
+
 ## Local development
 
 Use Node.js 22.12+ or 24+ and npm.

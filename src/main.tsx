@@ -17,6 +17,7 @@ import {
 import meadow from "./meadow.svg?raw";
 import logo from "./mark.svg?inline";
 import "./style.css";
+import { Docs } from "./Docs";
 import { Footer } from "./Footer";
 import "./experience.css";
 import "./organize.css";
@@ -26,6 +27,7 @@ const pages = {
   motion: "Motion",
   interactions: "Interactions",
   journal: "Design notes",
+  docs: "Docs",
 };
 type Page = keyof typeof pages;
 const current = (): Page => {
@@ -1074,6 +1076,8 @@ function App() {
               </div>
             </div>
           </>
+        ) : page === "docs" ? (
+          <Docs Copy={Copy} />
         ) : page === "journal" ? (
           <Journal key={location.hash} />
         ) : (

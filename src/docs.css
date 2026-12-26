@@ -1,0 +1,233 @@
+.docs {
+  max-width: 1120px;
+  margin: 20px auto;
+}
+.docs h1 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+.docs > p {
+  margin: 12px 0 28px;
+  font-size: 18px;
+}
+.modes {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.modes button {
+  padding: 12px 20px;
+  border-bottom: 3px solid transparent;
+  font-size: 16px;
+  color: var(--muted);
+}
+.modes button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.modes button:hover {
+  background: #edf2ff;
+}
+.recipe {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  gap: 30px;
+  padding: 26px;
+  background: white;
+  border: 1px solid #dfdfda;
+  border-radius: 24px;
+}
+.docs h2 {
+  font:
+    730 24px DM,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.docs section p {
+  margin: 8px 0 0;
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sample label,
+.snippet > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 620;
+}
+.sample label {
+  margin: 18px 0 12px;
+}
+.sample select {
+  font: inherit;
+  border: 1px solid #d7d8d6;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+.drawing,
+.paths {
+  flex: 1;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  gap: 12px;
+  background-image: radial-gradient(#16233b22 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.drawing svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+.drawing button {
+  background: white;
+  border-radius: 32px;
+  padding: 7px 15px;
+}
+.paths {
+  background: #edf3ff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.snippet {
+  border-radius: 16px;
+  background: #16233b;
+  color: #fefefe;
+  overflow: hidden;
+}
+.snippet > div {
+  border-bottom: 1px solid #36455c;
+  padding: 14px 20px;
+  color: #c7d6eb;
+}
+.snippet .primary {
+  background: #ffe38a;
+  color: var(--ink);
+  min-height: 36px;
+}
+.snippet .primary:hover {
+  background: #fff0bd;
+}
+.snippet pre {
+  padding: 20px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+  line-height: 1.75;
+  font-size: 14px;
+  color: #e2ebfa;
+}
+.guidance {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+.guidance h2 {
+  font-size: 19px;
+}
+.guidance p {
+  font-size: 15px;
+}
+.guidance a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+@media (max-width: 1040px) {
+  header nav {
+    gap: 14px;
+  }
+  .recipe {
+    gap: 18px;
+    padding: 18px;
+  }
+  .snippet pre {
+    font-size: 13px;
+  }
+}
+@media (min-width: 741px) and (max-width: 890px) {
+  header .top {
+    width: 96%;
+  }
+  header nav a {
+    font-size: 13px;
+  }
+  header .actions {
+    gap: 8px;
+  }
+  header .brand {
+    font-size: 18px;
+  }
+  header .primary {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 800px) {
+  .recipe,
+  .guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guidance {
+    gap: 20px;
+  }
+}
+@media (max-width: 540px) {
+  header nav a {
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  header nav {
+    gap: 3px;
+  }
+  .docs {
+    margin-top: 6px;
+  }
+  .docs > p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  .modes button {
+    padding: 10px 4px;
+    flex: 1;
+    font-size: 14px;
+  }
+  .recipe {
+    padding: 14px;
+    gap: 14px;
+  }
+  .sample p {
+    font-size: 15px;
+  }
+  .drawing,
+  .paths {
+    min-height: 116px;
+  }
+  .drawing svg {
+    width: 48px;
+    height: 48px;
+  }
+  .snippet > div,
+  .snippet pre {
+    padding: 12px;
+  }
+  .snippet pre {
+    font-size: 12px;
+  }
+  .snippet .primary {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}

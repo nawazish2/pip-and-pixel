@@ -1,3 +1,4 @@
+import registry from "../registry.json?raw";
 import catalog from "./catalog.json";
 import motion from "./motion.json";
 import aliases from "./aliases.json";
@@ -83,6 +84,7 @@ export function bundle(saved?: Item[], opt = defaults) {
         format(item, opt),
       );
   } else {
+    files["registry.json"] = strToU8(registry);
     for (const [path, source] of Object.entries({
       ...icons,
       ...animations,

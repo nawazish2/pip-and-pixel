@@ -93,6 +93,7 @@ export function Footer() {
         </div>
         <div>
           <strong>Learn</strong>
+          <a href="#docs">Docs</a>
           <a href="#journal">Design notes</a>
           <a href="#guide">Usage guide</a>
         </div>
