@@ -5,11 +5,6 @@ const repo = "https://github.com/nawazish2/pip-and-pixel";
 export function Footer() {
   useEffect(() => {
     const footer = document.querySelector("footer.campground")!;
-    const observer = new IntersectionObserver(
-      ([e]) => document.body.classList.toggle("at-camp", e.isIntersecting),
-      { rootMargin: "0px 0px 25px 0px" },
-    );
-    observer.observe(footer);
     const visit = () => {
       if (location.hash === "#campfire")
         requestAnimationFrame(() => footer.scrollIntoView({ block: "end" }));
@@ -17,8 +12,6 @@ export function Footer() {
     visit();
     window.addEventListener("hashchange", visit);
     return () => {
-      observer.disconnect();
-      document.body.classList.remove("at-camp");
       window.removeEventListener("hashchange", visit);
     };
   }, []);
@@ -81,31 +74,44 @@ export function Footer() {
         className="shell footnav"
         onClick={(e) => {
           const el = (e.target as HTMLElement).closest("a");
-          if (el && el.hash && location.hash === el.hash)
+          if (el?.hash === "#guide" && location.hash === el.hash) {
+            const guide =
+              document.querySelector<HTMLDetailsElement>("#instructions");
+            if (guide) {
+              guide.open = true;
+              guide.scrollIntoView();
+            }
+          } else if (el && el.hash && location.hash === el.hash)
             document.querySelector("header")?.scrollIntoView();
         }}
       >
         <div>
+          <strong>Explore</strong>
           <a href="#library">Icons</a>
           <a href="#motion">Motion</a>
           <a href="#interactions">Interactions</a>
-          <a href="#journal">Design notes</a>
         </div>
         <div>
+          <strong>Learn</strong>
+          <a href="#journal">Design notes</a>
+          <a href="#guide">Usage guide</a>
+        </div>
+        <div>
+          <strong>Community</strong>
           <a href={repo}>GitHub</a>
           <a href={repo + "/issues/new"}>Request an icon</a>
+        </div>
+        <div>
+          {" "}
           <button
             className="up"
             onClick={() => {
-              document
-                .querySelector("header a")
-                ?.scrollIntoView({
-                  block: "center",
-                  behavior: matchMedia("(prefers-reduced-motion: reduce)")
-                    .matches
-                    ? "instant"
-                    : "smooth",
-                });
+              document.querySelector("header a")?.scrollIntoView({
+                block: "center",
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
               document
                 .querySelector<HTMLAnchorElement>("header a")
                 ?.focus({ preventScroll: true });
