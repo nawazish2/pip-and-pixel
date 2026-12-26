@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 125" stroke="#192a44" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+<path stroke-dasharray="6 9" stroke-width="2.5" d="M75 52C140 124 198 106 198 64C198 19 127 44 163 76Q199 110 285 71"/>
+<g transform="rotate(8 61 45)"><path fill="#fffdf6" d="M10 25L115 10L83 44L85 78Z"/><path fill="#92b9fd" d="M10 25L83 44L54 62Z"/><path fill="#6c8fd6" d="M54 62V45L65 54Z"/></g>
+</svg>

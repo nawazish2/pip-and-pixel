@@ -21,6 +21,7 @@ import { Docs } from "./Docs";
 import { Footer } from "./Footer";
 import "./experience.css";
 import "./organize.css";
+import { Landing } from "./landing/Landing";
 const git = "https://github.com/nawazish2/pip-and-pixel";
 const pages = {
   library: "Icons",
@@ -29,9 +30,11 @@ const pages = {
   journal: "Design notes",
   docs: "Docs",
 };
-type Page = keyof typeof pages;
+type Page = keyof typeof pages | "home";
 const current = (): Page => {
   const p = location.hash.slice(1);
+  if (!p || p === "home" || p === "campfire" || p === "playground")
+    return "home";
   return Object.hasOwn(pages, p)
     ? (p as Page)
     : ["guide", "note", "tilt", "signature"].includes(p)
@@ -709,6 +712,10 @@ function App() {
         requestAnimationFrame(() =>
           document.getElementById("campfire")?.scrollIntoView({ block: "end" }),
         );
+      else if (location.hash === "#playground")
+        requestAnimationFrame(() =>
+          document.getElementById("playground")?.scrollIntoView(),
+        );
       else if (location.hash === "#guide")
         requestAnimationFrame(() => {
           const guide =
@@ -793,9 +800,16 @@ function App() {
   };
   return (
     <>
-      <header>
+      <header className={page === "home" ? "welcome" : undefined}>
         <div className="shell top">
-          <a className="brand" href="#library" onClick={clear}>
+          <a
+            className="brand"
+            href="#home"
+            onClick={() => {
+              clear();
+              if (page === "home") window.scrollTo(0, 0);
+            }}
+          >
             <img src={logo} alt="" />
             Pip &amp; Pixel
           </a>
@@ -876,214 +890,218 @@ function App() {
           </div>
         </section>
       )}
-      <main className={"shell " + (browse ? "catalogue" : "")}>
-        {browse ? (
-          <>
-            <div ref={shelf} className="shelf">
-              <div className="shelfbar">
-                <h2>{isMotion ? "Motion" : "Icon library"}</h2>
-                <div className="search">
-                  <Glyph n="glass" size={23} />
-                  <input
-                    aria-label="Search icons"
-                    ref={input}
-                    placeholder={
-                      isMotion ? "Find an animation…" : "Search icons…"
-                    }
-                    value={query}
-                    onChange={(e) => {
-                      search(e.target.value);
-                      backToList();
-                    }}
-                  />
-                  {query ? (
-                    <button
-                      onClick={() => {
-                        search("");
-                        input.current?.focus();
+      {page === "home" ? (
+        <Landing opt={opt} update={update} Copy={Copy} Controls={Controls} />
+      ) : (
+        <main className={"shell " + (browse ? "catalogue" : "")}>
+          {browse ? (
+            <>
+              <div ref={shelf} className="shelf">
+                <div className="shelfbar">
+                  <h2>{isMotion ? "Motion" : "Icon library"}</h2>
+                  <div className="search">
+                    <Glyph n="glass" size={23} />
+                    <input
+                      aria-label="Search icons"
+                      ref={input}
+                      placeholder={
+                        isMotion ? "Find an animation…" : "Search icons…"
+                      }
+                      value={query}
+                      onChange={(e) => {
+                        search(e.target.value);
+                        backToList();
                       }}
-                      aria-label="Clear search"
-                    >
-                      <Glyph n="Close" />
-                    </button>
-                  ) : (
-                    <kbd>/</kbd>
-                  )}
-                </div>
-                <div className="mobile-select">
-                  <select
-                    aria-label="Filter icons"
-                    value={visible}
-                    onChange={(e) => choose(e.target.value)}
-                  >
-                    {choices.map((n) => (
-                      <option key={n} value={n}>
-                        {n} ({countFor(n)})
-                      </option>
-                    ))}
-                  </select>
-                  <Glyph n="arrow" size={15} />
-                </div>
-                <div className="tools">
-                  <div className="layout-switch">
-                    {["Comfortable", "Compact"].map((name, i) => (
+                    />
+                    {query ? (
                       <button
-                        key={name}
-                        aria-label={name + " grid"}
-                        title={name + " grid"}
-                        aria-pressed={compact === !!i}
                         onClick={() => {
-                          setCompact(!!i);
-                          try {
-                            localStorage.setItem(
-                              "pip-pixel:density",
-                              i ? "compact" : "comfortable",
-                            );
-                          } catch {}
+                          search("");
+                          input.current?.focus();
                         }}
+                        aria-label="Clear search"
                       >
-                        <Glyph n={i ? "compact" : "roomy"} size={17} />
+                        <Glyph n="Close" />
                       </button>
-                    ))}
+                    ) : (
+                      <kbd>/</kbd>
+                    )}
                   </div>
-
-                  {isMotion && (
-                    <button
-                      className="playall"
-                      aria-label="Play all"
-                      onClick={() => play(run + 1)}
+                  <div className="mobile-select">
+                    <select
+                      aria-label="Filter icons"
+                      value={visible}
+                      onChange={(e) => choose(e.target.value)}
                     >
-                      <Glyph n="replay" />
-                      <span>Play all</span>
-                    </button>
-                  )}
-                  <button
-                    aria-label="Customize icons"
-                    title="Customize icons"
-                    aria-expanded={tuning}
-                    className="settingsButton"
-                    onClick={() => {
-                      tune(!tuning);
-                      backToList();
-                    }}
-                  >
-                    <Glyph n="tune" size={19} />
-                    <span>Customize</span>
-                  </button>
-                </div>
-              </div>
-              <div className="shelfbody">
-                <aside aria-label="Icon filters" className="directory">
-                  {choices.map((n) => (
-                    <React.Fragment key={n}>
-                      {n === categoryOrder[0] && <h3>Categories</h3>}
-                      <button
-                        aria-label={n === "Saved" ? "Saved icons" : n}
-                        aria-pressed={visible === n}
-                        onClick={() => choose(n)}
-                      >
-                        <Glyph
-                          n={
-                            n === all
-                              ? "roomy"
-                              : n === "Saved"
-                                ? "save"
-                                : categoryMarks[n]
-                          }
-                        />
-                        {n}
-                        <span>{countFor(n)}</span>
-                      </button>
-                    </React.Fragment>
-                  ))}
-                </aside>
-                <div className="listing">
-                  {tuning && (
-                    <div className="tune">
-                      <Controls opt={opt} update={update} />
-                    </div>
-                  )}
-                  {(query || saved || group !== categories[0]) && (
-                    <div className="bar results">
-                      <span aria-live="polite">
-                        {items.length} {saved ? "saved " : ""}
-                        {items.length === 1 ? "icon" : "icons"}
-                      </span>
-                      {saved && selected.length > 0 && (
+                      {choices.map((n) => (
+                        <option key={n} value={n}>
+                          {n} ({countFor(n)})
+                        </option>
+                      ))}
+                    </select>
+                    <Glyph n="arrow" size={15} />
+                  </div>
+                  <div className="tools">
+                    <div className="layout-switch">
+                      {["Comfortable", "Compact"].map((name, i) => (
                         <button
-                          className="link"
-                          onClick={() => bundle(selected, opt)}
+                          key={name}
+                          aria-label={name + " grid"}
+                          title={name + " grid"}
+                          aria-pressed={compact === !!i}
+                          onClick={() => {
+                            setCompact(!!i);
+                            try {
+                              localStorage.setItem(
+                                "pip-pixel:density",
+                                i ? "compact" : "comfortable",
+                              );
+                            } catch {}
+                          }}
                         >
-                          Download saved ({selected.length})
+                          <Glyph n={i ? "compact" : "roomy"} size={17} />
                         </button>
-                      )}
-                      <button className="link" onClick={resetList}>
-                        Clear filters
-                      </button>
+                      ))}
                     </div>
-                  )}
-                  {sections.map(({ name, entries }) => (
-                    <section
-                      key={name}
-                      className="icon-section"
-                      aria-label={name + " collection"}
-                    >
-                      <div className="section-cap">
-                        <h3>{name}</h3>
-                        <span>{entries.length}</span>
-                      </div>
-                      <div
-                        className={
-                          "grid " +
-                          (isMotion ? "motion" : "") +
-                          (compact ? " compact" : "")
-                        }
+
+                    {isMotion && (
+                      <button
+                        className="playall"
+                        aria-label="Play all"
+                        onClick={() => play(run + 1)}
                       >
-                        {entries.map((i) => (
-                          <Card
-                            key={i.name}
-                            item={i}
-                            open={() => inspect(i)}
-                            pinned={pins.includes(i.name)}
-                            toggle={() => toggle(i.name)}
-                            opt={opt}
-                            motion={isMotion}
-                            run={run}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                  {!items.length && (
-                    <div className="empty">
-                      <Glyph n="Bookmark" size={40} />
-                      <h2>
-                        {saved && !pins.length
-                          ? "No saved icons yet"
-                          : "No matches"}
-                      </h2>
-                      <p>
-                        {saved && !pins.length
-                          ? "Select the bookmark on an icon to keep it in this browser."
-                          : "Try another search or clear your filters."}
-                      </p>
-                      <button className="outline" onClick={clear}>
-                        Show all
+                        <Glyph n="replay" />
+                        <span>Play all</span>
                       </button>
-                    </div>
-                  )}
+                    )}
+                    <button
+                      aria-label="Customize icons"
+                      title="Customize icons"
+                      aria-expanded={tuning}
+                      className="settingsButton"
+                      onClick={() => {
+                        tune(!tuning);
+                        backToList();
+                      }}
+                    >
+                      <Glyph n="tune" size={19} />
+                      <span>Customize</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="shelfbody">
+                  <aside aria-label="Icon filters" className="directory">
+                    {choices.map((n) => (
+                      <React.Fragment key={n}>
+                        {n === categoryOrder[0] && <h3>Categories</h3>}
+                        <button
+                          aria-label={n === "Saved" ? "Saved icons" : n}
+                          aria-pressed={visible === n}
+                          onClick={() => choose(n)}
+                        >
+                          <Glyph
+                            n={
+                              n === all
+                                ? "roomy"
+                                : n === "Saved"
+                                  ? "save"
+                                  : categoryMarks[n]
+                            }
+                          />
+                          {n}
+                          <span>{countFor(n)}</span>
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </aside>
+                  <div className="listing">
+                    {tuning && (
+                      <div className="tune">
+                        <Controls opt={opt} update={update} />
+                      </div>
+                    )}
+                    {(query || saved || group !== categories[0]) && (
+                      <div className="bar results">
+                        <span aria-live="polite">
+                          {items.length} {saved ? "saved " : ""}
+                          {items.length === 1 ? "icon" : "icons"}
+                        </span>
+                        {saved && selected.length > 0 && (
+                          <button
+                            className="link"
+                            onClick={() => bundle(selected, opt)}
+                          >
+                            Download saved ({selected.length})
+                          </button>
+                        )}
+                        <button className="link" onClick={resetList}>
+                          Clear filters
+                        </button>
+                      </div>
+                    )}
+                    {sections.map(({ name, entries }) => (
+                      <section
+                        key={name}
+                        className="icon-section"
+                        aria-label={name + " collection"}
+                      >
+                        <div className="section-cap">
+                          <h3>{name}</h3>
+                          <span>{entries.length}</span>
+                        </div>
+                        <div
+                          className={
+                            "grid " +
+                            (isMotion ? "motion" : "") +
+                            (compact ? " compact" : "")
+                          }
+                        >
+                          {entries.map((i) => (
+                            <Card
+                              key={i.name}
+                              item={i}
+                              open={() => inspect(i)}
+                              pinned={pins.includes(i.name)}
+                              toggle={() => toggle(i.name)}
+                              opt={opt}
+                              motion={isMotion}
+                              run={run}
+                            />
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                    {!items.length && (
+                      <div className="empty">
+                        <Glyph n="Bookmark" size={40} />
+                        <h2>
+                          {saved && !pins.length
+                            ? "No saved icons yet"
+                            : "No matches"}
+                        </h2>
+                        <p>
+                          {saved && !pins.length
+                            ? "Select the bookmark on an icon to keep it in this browser."
+                            : "Try another search or clear your filters."}
+                        </p>
+                        <button className="outline" onClick={clear}>
+                          Show all
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          </>
-        ) : page === "docs" ? (
-          <Docs Copy={Copy} />
-        ) : page === "journal" ? (
-          <Journal key={location.hash} />
-        ) : (
-          <Interactions />
-        )}
-      </main>
+            </>
+          ) : page === "docs" ? (
+            <Docs Copy={Copy} />
+          ) : page === "journal" ? (
+            <Journal key={location.hash} />
+          ) : (
+            <Interactions />
+          )}
+        </main>
+      )}
       <Footer />
       {active && (
         <Inspector

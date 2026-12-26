@@ -1,6 +1,12 @@
 # Pip & Pixel
 
-A design workshop built in public. Browse 50 icons and 13 animations, export custom SVG or JSX and explore three standalone HTML interactions.
+[![Pip and Pixel running through a meadow. Little icons. Big personality.](public/pip-and-pixel.png)](https://forma-little-icons.knawazish153.chatgpt.site/)
+
+[Try the playground](https://forma-little-icons.knawazish153.chatgpt.site/#playground) · [Browse 50 icons](https://forma-little-icons.knawazish153.chatgpt.site/#library) · [Explore motion](https://forma-little-icons.knawazish153.chatgpt.site/#motion) · [Read the guide](https://forma-little-icons.knawazish153.chatgpt.site/#docs)
+
+Pip & Pixel is an illustrated SVG library built in public. Start with one of ten drawings in the playground. Switch between still and animated versions, set the size, stroke and color, then copy SVG or JSX. Your settings carry into the full library.
+
+The collection includes 50 icons across eight categories, 13 reduced-motion-aware animations, three interactive HTML studies and a [searchable JSON registry](registry.json).
 
 **Public preview.** Reuse terms for the project are undecided. The bundled fonts retain their own licenses.
 
@@ -28,7 +34,7 @@ Run `npm run build` to type-check the source, bundle the React application, vali
 
 ## Cloudflare Workers Static Assets
 
-Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. The previous Python build has been retired.
+Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. Set the social image URLs in index.html to your production domain when moving the site.
 
 ## After hours
 
