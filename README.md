@@ -1,44 +1,31 @@
 # Pip & Pixel
 
-A small design workshop for learning in public. Explore 50 SVG icons, 13 motion studies and three interactions. Try the ribbon on Save, then reload and compare it with Like.
+A design workshop built in public. Browse 50 icons and 13 animations, export custom SVG or JSX and explore three standalone HTML interactions.
 
-**Public preview.** Reuse terms are undecided. No reuse license has been granted yet.
+**Public preview.** Reuse terms for the project are undecided. The bundled fonts retain their own licenses.
 
-## Run locally
+## Local development
 
-From the repository root, with Python 3.10 or newer, run
+Use Node.js 22.12+ or 24+ and npm.
 
 ```sh
-python3 build.py
-python3 -m http.server 8000 --directory dist
+npm ci
+npm run dev
 ```
 
-Open [the local gallery](http://localhost:8000). Run the build again after changing source files. No third-party Python packages are required.
+Run `npm run build` to type-check the source, bundle the React application, validate the exported assets and build the offline archive. Use `npm run preview` to serve the production build.
 
-## Deploy from GitHub
+## Cloudflare Workers Static Assets
 
-In [Cloudflare Workers & Pages](https://dash.cloudflare.com/), create an application and connect the GitHub repository. Choose the following settings.
+Connect this repository to Workers Builds. Use the repository root and production branch `main`. Set the name to `pip-and-pixel`, the build command to `npm run build` and the deploy command to `npx wrangler deploy`. The included `wrangler.jsonc` serves `dist`. The previous Python build has been retired.
 
-| Setting | Value |
-| --- | --- |
-| Worker name | `pip-and-pixel` |
-| Production branch | `main` |
-| Root | Repository root |
-| Build command | `python3 build.py` |
-| Deploy command | `npx wrangler deploy` |
-| Static assets | `./dist`, configured in wrangler.jsonc |
+## Workshop guide
 
-Enable previews for other branches to review changes before merging. [Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/)
+- Press `/` to search. Bookmark drawings to keep a browser-local collection. Download saved icons as a ZIP with your current stroke, size and color.
+- Open an icon to switch between static and animated SVG, or copy JSX. Default icons inherit the text color. Give icon-only buttons an accessible name.
+- The download in the site header contains the asset library. The release archive also includes the offline site, these notes and the font licenses.
+- Source SVGs live in `Icons` and `Motion`. Update `src/catalog.json` or `src/motion.json` alongside the drawings.
+- `Interactions` contains standalone HTML studies. Like resets on reload, Save uses browser storage, and Copy SVG confirms success after writing to the clipboard.
+- Typography uses DM Sans and Fraunces. License texts are in `src`.
 
-## Inside the workshop
-
-- **Icons** contains static drawings by category. Add an entry in `src/catalog.json` for each new file.
-- **Motion** contains standalone SVGs that play once and respect reduced motion. Their colors and notes live in `src/motion.json`.
-- **Interactions** contains standalone HTML studies. Like resets on reload, Save uses local storage and Copy SVG writes a camera drawing to the clipboard.
-- **src** contains the site template and catalog. The build creates a standalone page with an embedded ZIP for offline use.
-
-## Design notes
-
-Use a 24 × 24 grid, round caps and joins, and a 1.75-unit stroke. Tilt a horizontal edge slightly where it helps the silhouette. Check the shape at 16, 20 and 24 px before adding movement.
-
-[Suggest an icon or report a problem](https://github.com/nawazish2/pip-and-pixel/issues). Include the size, what you expected and what you saw.
+[Suggest an icon or report a problem](https://github.com/nawazish2/pip-and-pixel/issues). Include the size, the action and what you expected to see.
