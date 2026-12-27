@@ -2,6 +2,12 @@ import { registry } from "@/lib/catalog";
 import { IconBrowser } from "@/components/IconBrowser";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
+export const metadata = {
+  title: "SVG icon library · Pip & Pixel",
+  description: "Search 100 handcrafted icons, preview animations and copy SVG or React code.",
+  alternates: { canonical: "/icons" },
+};
+
 export default function IconsPage() {
   return (
     <main>

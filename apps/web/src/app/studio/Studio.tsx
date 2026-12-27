@@ -32,12 +32,6 @@ type Projects = Record<string, string[]>;
 const storage = "pip-studio-projects-v1";
 const uri = (svg: string) =>
   "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-function save(url: string, name: string) {
-  const a = document.createElement("a");
-  a.download = name;
-  a.href = url;
-  a.click();
-}
 function Tabs<T extends string>({
   label,
   values,
@@ -196,7 +190,17 @@ function Workbench({ drawings }: Props) {
       canvas
         .getContext("2d")!
         .drawImage(img, 0, 0, canvas.width, canvas.height);
-      save(canvas.toDataURL(), s.id + "@4x.png");
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+      );
+      if (!blob) throw new Error("PNG encoding failed");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = s.id + "@4x.png";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     } catch {
       tell("PNG export failed. Try Save SVG.");
     }
@@ -471,13 +475,10 @@ function Workbench({ drawings }: Props) {
               )}
             </>
           )}
-          <button
-            className="btn-primary"
-            onClick={() => save(uri(svg), s.id + ".svg")}
-          >
+          <a className="btn-primary" download={s.id + ".svg"} href={uri(svg)}>
             <Download size={16} />
             Save SVG
-          </button>
+          </a>
           <button className="btn-outline" onClick={png}>
             PNG · 4× static
           </button>
@@ -599,18 +600,16 @@ function Workbench({ drawings }: Props) {
               </div>
               <div>
                 <CopyButton value={bundle} label="Copy React" />
-                <button
+                <a
                   className="btn-outline"
-                  onClick={() =>
-                    save(
-                      "data:text/plain;charset=utf-8," +
-                        encodeURIComponent(bundle),
-                      "pip-icons.jsx",
-                    )
+                  href={
+                    "data:text/plain;charset=utf-8," +
+                    encodeURIComponent(bundle)
                   }
+                  download="pip-icons.jsx"
                 >
                   Save JSX
-                </button>
+                </a>
               </div>
             </>
           ) : (

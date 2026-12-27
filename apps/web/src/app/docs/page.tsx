@@ -1,6 +1,12 @@
 import { ChapterBanner } from "@/components/ChapterBanner";
 import { DocsContent } from "@/components/DocsContent";
 
+export const metadata = {
+  title: "Documentation · Pip & Pixel",
+  description: "Install the React library, customize icons and add components with shadcn.",
+  alternates: { canonical: "/docs" },
+};
+
 export default function DocsPage() {
   return (
     <main>

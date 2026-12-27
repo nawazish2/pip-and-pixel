@@ -8,6 +8,7 @@ import { Commands } from "@/components/Commands";
 import "./globals.css";
 import "./workshop.css";
 import "./theme.css";
+import "./finish.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
@@ -39,6 +40,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a className="skip" href="#content">Skip to content</a>
         <header className="site-header">
           <div className="shell header-inner">
             <Link href="/" className="brand">
@@ -55,7 +57,7 @@ export default function RootLayout({
             </div>
           </div>
         </header>
-        {children}
+        <div id="content" tabIndex={-1}>{children}</div>
         <CampfireFooter />
         <Analytics />
       </body>

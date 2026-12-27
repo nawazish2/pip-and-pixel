@@ -8,6 +8,28 @@ export function generateStaticParams() {
   return registry.icons.map((icon) => ({ id: icon.id }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const icon = registry.icons.find((i) => i.id === id);
+  if (!icon) notFound();
+  return {
+    title: icon.name + " SVG icon · Pip & Pixel",
+    description:
+      "Customize the " +
+      icon.name +
+      " icon from the " +
+      icon.category +
+      " collection. Preview stroke, size" +
+      (icon.motion ? ", motion" : "") +
+      " and color, then copy SVG or React code.",
+    alternates: { canonical: "/icons/" + icon.id },
+  };
+}
+
 export default async function IconDetailPage({
   params,
 }: {
@@ -67,7 +89,14 @@ export default async function IconDetailPage({
               : " · Static 24×24 SVG"}
           </p>
           {icon.keywords.length > 0 && (
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 6,
+                flexWrap: "wrap",
+                marginTop: 12,
+              }}
+            >
               {icon.keywords.map((kw) => (
                 <span
                   key={kw}

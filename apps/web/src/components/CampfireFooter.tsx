@@ -46,6 +46,7 @@ export function CampfireFooter() {
         <div className="pip-footer-col">
           <strong>Explore</strong>
           <Link href="/icons">Icons</Link>
+          <Link href="/studio">Icon Studio</Link>
           <Link href="/motion">Motion</Link>
           <Link href="/interactions">Interactions</Link>
           <Link href="/design">Design notes</Link>

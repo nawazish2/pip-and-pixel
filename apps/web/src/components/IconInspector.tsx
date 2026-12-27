@@ -42,7 +42,8 @@ export function IconInspector({
   const [size, setSize] = useState(initialSize);
   const [stroke, setStroke] = useState(initialStroke);
   const [color, setColor] = useState(dark ? "#f8fafc" : "#0f172a");
-  const [animated, setAnimated] = useState(Boolean(icon.motion));
+  const [motionEnabled, setAnimated] = useState(true);
+  const animated = motionEnabled && Boolean(icon.motion);
   const [run, setRun] = useState(0);
   const [codeTab, setCodeTab] = useState<"react" | "shadcn">("react");
 
@@ -76,6 +77,7 @@ export function IconInspector({
     );
     return () => clearTimeout(timer);
   }, [phase]);
+  useEffect(() => setPhase("idle"), [icon.id]);
   const file = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   const Icon = getIconComponent(icon.name);
   const comp = toPascal(icon.name);
@@ -91,7 +93,7 @@ export function IconInspector({
         style={{ backgroundColor: tint }}
       >
         <div className="desk-stage-top">
-          {hideDetailLink ? <span /> : <h3>{icon.name}</h3>}
+          {hideDetailLink ? <span /> : <h3 aria-live="polite">{icon.name}</h3>}
           {icon.motion && (
             <div className="segmented" role="group" aria-label="Icon style">
               <button
@@ -124,7 +126,7 @@ export function IconInspector({
               animated={animated}
             />
           </span>
-          <div className="scene" key={view + "-" + run + "-" + animated}>
+          <div className="scene" key={icon.id + view + "-" + run + "-" + animated}>
             {view === "Icon" ? (
               <Icon
                 size={size * 3}

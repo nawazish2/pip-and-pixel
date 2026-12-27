@@ -7,10 +7,12 @@ import { StatefulShowcase } from "@/components/StatefulShowcase";
 import { RealUiPreview } from "@/components/RealUiPreview";
 import { CopyButton } from "@/components/CopyButton";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const sampleIds = [
-  "download",
-  "heart",
   "coffee",
+  "heart",
+  "download",
   "camera",
   "bookmark",
   "plant",
@@ -38,7 +40,7 @@ export default function HomePage() {
   );
 
   return (
-    <main>
+    <main className="landing">
       <section className="hero">
         <HeroArt />
         <div className="shell hero-content">
@@ -48,15 +50,14 @@ export default function HomePage() {
             Big <em>personality.</em>
           </h1>
           <p>
-            Handcrafted icons that move, respond and feel at home in your
-            interface.
+            100 hand-drawn SVG icons with playful motion and ready-to-use React components.
           </p>
           <div className="hero-cta">
             <Link href="/icons" className="btn-primary">
               Explore icons →
             </Link>
-            <Link href="/docs" className="btn-outline">
-              Install package
+            <Link href="/studio" className="btn-outline">
+              Open Studio
             </Link>
           </div>
         </div>
@@ -69,7 +70,7 @@ export default function HomePage() {
               <h2>Icon playground</h2>
             </div>
             <Link href="/icons" className="btn-outline">
-              View all 100 →
+              Browse all {registry.icons.length} →
             </Link>
           </div>
           <LandingPlayground icons={sampleIcons} />
@@ -80,7 +81,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-row">
             <div>
-              <h2>Icons with states</h2>
+              <h2>Icons that respond</h2>
             </div>
             <Link href="/docs" className="btn-outline">
               Read usage docs →
@@ -94,7 +95,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-row">
             <div>
-              <h2>Try them in a workspace</h2>
+              <h2>In the workspace</h2>
             </div>
             <Link href="/icons" className="btn-outline">
               Explore icons →
