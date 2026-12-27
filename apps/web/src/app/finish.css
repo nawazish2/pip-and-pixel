@@ -140,10 +140,6 @@
     background 0.18s,
     transform 0.18s;
 }
-[data-dark] .sampler .sample-tile:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--tint) 10%, var(--surface));
-  color: var(--ink);
-}
 .sampler .sample-tile:is(:hover, [aria-pressed="true"]) {
   background: var(--tint);
 }
@@ -166,7 +162,7 @@
 }
 .sampler .desk-stage {
   border-radius: 15px;
-  transition: background-color 0.25s;
+
 }
 .sampler .desk-controls {
   padding-right: 12px;

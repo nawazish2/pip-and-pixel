@@ -421,3 +421,13 @@
 .design-stage {
   scroll-margin-top: 84px;
 }
+
+.studio .design-stage[data-bg="Ink"] .segmented {
+  --ink: #f3f4fa;
+  --muted: #bdc9de;
+  --surface: #344362;
+  background: #10192b;
+}
+.studio .design-stage[data-bg="Ink"] .segmented button[aria-pressed="true"] {
+  background: var(--surface);
+}

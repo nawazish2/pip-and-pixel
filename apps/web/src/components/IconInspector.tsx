@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewTheme, needsDarkCanvas } from "@/lib/preview";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export function IconInspector({
   hideDetailLink = false,
   initialSize = 24,
   initialStroke = 1.75,
-  dark = false,
+  dark,
 }: {
   icon: RegistryIcon;
   hideDetailLink?: boolean;
@@ -41,7 +42,12 @@ export function IconInspector({
 }) {
   const [size, setSize] = useState(initialSize);
   const [stroke, setStroke] = useState(initialStroke);
-  const [color, setColor] = useState(dark ? "#f8fafc" : "#0f172a");
+  const [theme, , pending] = usePreviewTheme();
+  const [customInk, setColor] = useState<string>();
+  const [linkedNight, setNight] = useState<boolean>();
+  const preferred = linkedNight ?? dark ?? theme;
+  const color = customInk ?? (preferred ? "#f8fafc" : "#0f172a");
+  const night = customInk ? needsDarkCanvas(customInk) : preferred;
   const [motionEnabled, setAnimated] = useState(true);
   const animated = motionEnabled && Boolean(icon.motion);
   const [run, setRun] = useState(0);
@@ -50,7 +56,6 @@ export function IconInspector({
   const [view, setView] = useState(icon.id === "download" ? "Button" : "Icon");
   const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
   const source = useRef<HTMLSpanElement>(null);
-  const [night, setNight] = useState(dark);
   useEffect(() => {
     if (!hideDetailLink) return;
     const params = new URLSearchParams(location.search);
@@ -63,7 +68,7 @@ export function IconInspector({
     if (ink && /^[a-f0-9]{6}$/i.test(ink)) setColor("#" + ink);
     if (params.has("animated"))
       setAnimated(Boolean(icon.motion) && params.get("animated") === "1");
-    setNight(params.get("night") === "1");
+    if (params.has("night")) setNight(params.get("night") === "1");
   }, [hideDetailLink, icon]);
   const [svg, setSvg] = useState("");
   useEffect(() => {
@@ -81,7 +86,7 @@ export function IconInspector({
   const file = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   const Icon = getIconComponent(icon.name);
   const comp = toPascal(icon.name);
-  const tint = night ? "#1b293e" : (TINTS[icon.id] ?? "#f3f6ff");
+  const tint = night ? "var(--preview-night, #202b42)" : (TINTS[icon.id] ?? "#f3f6ff");
   const reactSnippet = `import { ${comp} } from "pip-and-pixel";\n\n<${comp} size={${size}} strokeWidth={${stroke}}${color !== "#0f172a" ? ` color="${color}"` : ""}${animated && icon.motion ? " animated" : ""} />`;
   const shadcnCmd = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
 
@@ -89,7 +94,7 @@ export function IconInspector({
     <div className="desk-panel">
       <div
         className="desk-stage"
-        data-night={night}
+        data-preview-pending={pending || undefined} data-night={night}
         style={{ backgroundColor: tint }}
       >
         <div className="desk-stage-top">
@@ -135,7 +140,7 @@ export function IconInspector({
                 animated={animated}
               />
             ) : (
-              <div className="context-preview" data-night={night}>
+              <div className="context-preview" data-preview-pending={pending || undefined} data-night={night}>
                 {view === "Toolbar" && (
                   <>
                     <Search size={20} />
@@ -243,7 +248,9 @@ export function IconInspector({
           <div className="control-row">
             <span>Color</span>
             <div className="swatch-row">
-              {["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"].map(
+              {(preferred
+                ? ["#f8fafc", "#91b4ff", "#ff988b", "#85dcaf", "#c4a8ff"]
+                : ["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"]).map(
                 (c) => (
                   <button
                     key={c}
@@ -251,7 +258,7 @@ export function IconInspector({
                     aria-label={`Color ${c}`}
                     aria-pressed={color === c}
                     className="swatch-dot"
-                    onClick={() => setColor(c)}
+                    onClick={() => setColor(c === (preferred ? "#f8fafc" : "#0f172a") ? undefined : c)}
                     style={{ background: c }}
                   />
                 ),

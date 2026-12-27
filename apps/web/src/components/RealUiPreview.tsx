@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewTheme } from "@/lib/preview";
 
 import { useState } from "react";
 import {
@@ -19,7 +20,7 @@ import {
 } from "pip-and-pixel";
 
 export function RealUiPreview() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark, pending] = usePreviewTheme();
   const [nav, setNav] = useState("Inbox");
   const [bell, setBell] = useState<"active" | "muted">("active");
   const [dl, setDl] = useState<"idle" | "loading" | "done">("idle");
@@ -27,12 +28,12 @@ export function RealUiPreview() {
   const [liked, setLiked] = useState<"idle" | "liked">("idle");
   const [saved, setSaved] = useState<"idle" | "saved">("idle");
 
-  const bg = dark ? "#0f172a" : "#ffffff";
-  const sidebarBg = dark ? "#111c33" : "#f7f6f2";
-  const surface = dark ? "#17233d" : "#faf9f6";
+  const bg = dark ? "#191e2a" : "#ffffff";
+  const sidebarBg = dark ? "#131824" : "#f7f6f2";
+  const surface = dark ? "#222938" : "#faf9f6";
   const border = dark ? "rgba(255,255,255,0.1)" : "rgba(15,23,42,0.09)";
   const ink = dark ? "#f8fafc" : "#0f172a";
-  const muted = dark ? "#94a3b8" : "#526075";
+  const muted = dark ? "#b5bfd2" : "#526075";
 
   const sidebarItems = [
     { label: "Home", Icon: Home },
@@ -46,7 +47,7 @@ export function RealUiPreview() {
   return (
     <PipProvider size={16} strokeWidth={1.75} color={ink}>
       <div
-        className="workspace"
+        data-preview-pending={pending || undefined} className="workspace"
         style={{
           borderRadius: 16,
           border: `1px solid ${border}`,
@@ -57,7 +58,6 @@ export function RealUiPreview() {
           display: "grid",
           gridTemplateColumns: "200px minmax(0, 1fr)",
           minHeight: 280,
-          transition: "background 180ms, color 180ms",
         }}
       >
         {/* Mini Sidebar */}
@@ -276,7 +276,7 @@ export function RealUiPreview() {
                     borderRadius: 8,
                     border: `1px solid ${border}`,
                     background: bg,
-                    color: liked === "liked" ? "#e11d48" : ink,
+                    color: liked === "liked" ? (dark ? "#ff91a6" : "#e11d48") : ink,
                     fontSize: "0.78rem",
                     cursor: "pointer",
                   }}
@@ -298,7 +298,7 @@ export function RealUiPreview() {
                     borderRadius: 8,
                     border: `1px solid ${border}`,
                     background: bg,
-                    color: saved === "saved" ? "#2553d4" : ink,
+                    color: saved === "saved" ? (dark ? "#9fbaff" : "#2553d4") : ink,
                     fontSize: "0.78rem",
                     cursor: "pointer",
                   }}

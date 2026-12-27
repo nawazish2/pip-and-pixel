@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewTheme } from "@/lib/preview";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconInspector } from "./IconInspector";
@@ -30,7 +31,7 @@ const filters = [...shortcuts, ...collections];
 export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const [darkPreview, setDarkPreview] = useState(false);
+  const [darkPreview, setDarkPreview, pending] = usePreviewTheme();
   const [preset, setPreset] = useState<(typeof PRESETS)[number]>(PRESETS[0]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { shelf, record } = useCollection();
@@ -44,9 +45,6 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
       if (filters.includes(data.category))
         setCategory(data.category);
       setPreset(PRESETS.find((p) => p.id === data.preset) || PRESETS[0]);
-      setDarkPreview(
-        data.dark ?? document.documentElement.hasAttribute("data-dark"),
-      );
     } catch {}
     const params = new URLSearchParams(window.location.search);
     const filter = params.get("category");
@@ -60,10 +58,6 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
       if (match) select(match);
     }
     setReady(true);
-    const sync = () =>
-      setDarkPreview(document.documentElement.hasAttribute("data-dark"));
-    window.addEventListener("pip-mode-change", sync);
-    return () => window.removeEventListener("pip-mode-change", sync);
   }, [icons]);
   useEffect(() => {
     if (ready)
@@ -74,11 +68,10 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
             query,
             category,
             preset: preset.id,
-            dark: darkPreview,
           }),
         );
       } catch {}
-  }, [ready, query, category, preset, darkPreview]);
+  }, [ready, query, category, preset]);
   useEffect(() => {
     if (selected) dialog.current?.showModal();
     if (!ready) return;
@@ -189,12 +182,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           <button
             type="button"
             className="btn-outline"
-            aria-pressed={darkPreview}
+            title="Change only the icon preview background"
             onClick={() => setDarkPreview((v) => !v)}
             style={{ minHeight: 34, padding: "0 12px", fontSize: "0.8rem" }}
           >
             {darkPreview ? <Sun size={15} /> : <Moon size={15} />}
-            {darkPreview ? "Light" : "Dark"}
+            {darkPreview ? "Light canvas" : "Dark canvas"}
           </button>
         </div>
       </div>
@@ -243,7 +236,7 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         color={darkPreview ? "#f8fafc" : "#0f172a"}
       >
         <div
-          className={
+          data-preview-pending={pending || undefined} className={
             "icon-grid library-grid" + (darkPreview ? " is-dark-grid" : "")
           }
         >

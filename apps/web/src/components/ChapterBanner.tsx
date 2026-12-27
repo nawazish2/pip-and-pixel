@@ -183,13 +183,13 @@ export function ChapterBanner({ page }: { page: Section }) {
   return (
     <section
       className="chapter-banner"
-      style={{ background: `color-mix(in srgb, ${tint} 52%, var(--paper))` }}
+      style={{ background: `color-mix(in oklab, ${tint} var(--chapter-tint, 52%), var(--paper))` }}
     >
       <div className="shell chapter-inner">
         <div>
           <h1>
             {first}{" "}
-            <em style={{ color: accent, fontStyle: "normal" }}>{last}</em>
+            <em style={{ color: `color-mix(in srgb, ${accent} var(--chapter-accent, 100%), ${tint})`, fontStyle: "normal" }}>{last}</em>
           </h1>
           <p>{description}</p>
         </div>

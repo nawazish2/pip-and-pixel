@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewTheme } from "@/lib/preview";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { Check, Copy, Moon, Sun } from "pip-and-pixel";
 import { registry, getIconComponent, matchesIcon, toPascal, releaseCategories } from "@/lib/catalog";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
+const NIGHT = ["#1c2c46", "#372632", "#362e22", "#2a2641", "#183430", "#382821"];
 const TINTS = ["#dcecff", "#ffe3e1", "#ffedb8", "#e7e1ff", "#ddf2dd", "#ffe6cf"];
 
 const featured = ["bot", "tiny-rocket", "happy-folder", "sleepy-cloud"];
@@ -20,7 +22,7 @@ export default function MotionPage() {
   const [playAll, setPlayAll] = useState(0);
   const [runs, setRuns] = useState<Record<string, number>>({});
   const [hoverMode, setHoverMode] = useState(false);
-  const [darkPreview, setDarkPreview] = useState(false);
+  const [darkPreview, setDarkPreview, pending] = usePreviewTheme();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const replay = (id: string) =>
@@ -74,11 +76,11 @@ export default function MotionPage() {
               <button
                 type="button"
                 className="btn-outline"
-                aria-pressed={darkPreview}
+                title="Change only the icon preview background"
                 onClick={() => setDarkPreview((v) => !v)}
               >
                 {darkPreview ? <Sun size={15} /> : <Moon size={15} />}
-                {darkPreview ? "Light" : "Dark"}
+                {darkPreview ? "Light canvas" : "Dark canvas"}
               </button>
             </div>
             <input
@@ -99,7 +101,8 @@ export default function MotionPage() {
                 <div key={icon.id} className="motion-tile-card">
                   <button
                     type="button"
-                    className="motion-tile-stage"
+                    data-preview-pending={pending || undefined} className="motion-tile-stage"
+                    data-night={darkPreview}
                     aria-label={`Replay ${icon.name}`}
                     title={icon.motion?.description}
                     onPointerEnter={(event) => {
@@ -107,9 +110,7 @@ export default function MotionPage() {
                     }}
                     onClick={() => replay(icon.id)}
                     style={{
-                      backgroundColor: darkPreview
-                        ? "#0f172a"
-                        : TINTS[motions.indexOf(icon) % TINTS.length],
+                      backgroundColor: (darkPreview ? NIGHT : TINTS)[motions.indexOf(icon) % TINTS.length],
                       color: darkPreview ? "#f8fafc" : "var(--ink)",
                     }}
                   >

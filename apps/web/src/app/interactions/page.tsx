@@ -231,7 +231,7 @@ export default function InteractionsPage() {
             gap: 8,
             padding: "6px 12px",
             borderRadius: 10,
-            background: "white",
+            background: "var(--surface)",
             border: "1px solid var(--line-strong)",
           }}
         >
@@ -279,7 +279,7 @@ export default function InteractionsPage() {
             gap: 4,
             padding: "6px 12px",
             borderRadius: 999,
-            background: "white",
+            background: "var(--surface)",
             border: "1px solid var(--line-strong)",
           }}
         >
@@ -359,7 +359,7 @@ export default function InteractionsPage() {
             >
               <div
                 className="stage-dots"
-                style={{ minHeight: 152, marginBottom: 16, backgroundColor: item.tint }}
+                style={{ minHeight: 152, marginBottom: 16, backgroundColor: `color-mix(in oklab, ${item.tint} var(--chip-tint, 100%), var(--surface))` }}
               >
                 {item.render}
               </div>

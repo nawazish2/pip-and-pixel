@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewTheme, needsDarkCanvas } from "@/lib/preview";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -62,13 +63,17 @@ export default function Studio(props: Props) {
 }
 function Workbench({ drawings }: Props) {
   const params = useSearchParams();
-  const [s, set] = useState(() =>
+  const [night, , pending] = usePreviewTheme();
+  const [settings, set] = useState(() =>
     fromParams(new URLSearchParams(params.toString()), drawings),
   );
   const [view, show] = useState("Icon"),
-    [bg, background] = useState("Sky"),
+    [canvas, background] = useState<string>(),
     [query, search] = useState(""),
     [filter, filterBy] = useState("All");
+  const [autoInk, setAutoInk] = useState(!params.has("ink"));
+  const s = autoInk && night ? { ...settings, color: "#b3caff" } : settings;
+  const bg = canvas ?? (needsDarkCanvas(s.color) ? "Ink" : "Sky");
   const [custom, saveColors] = useState<string[]>([]);
   useEffect(() => {
     try {
@@ -87,7 +92,8 @@ function Workbench({ drawings }: Props) {
   useEffect(() => {
     const next = fromParams(new URLSearchParams(params.toString()), drawings);
     set(next);
-    if (next.color === "#f8fafc") background("Ink");
+    setAutoInk(!params.has("ink"));
+    background(undefined);
   }, [params, drawings]);
   useEffect(() => {
     try {
@@ -129,7 +135,8 @@ function Workbench({ drawings }: Props) {
       matchesIcon(i, query),
   );
   function edit(patch: Partial<Settings>) {
-    set({ ...s, ...patch });
+    if (patch.color) setAutoInk(false);
+    set({ ...settings, ...patch });
     tell("");
   }
   function range(
@@ -220,7 +227,8 @@ function Workbench({ drawings }: Props) {
           className="btn-outline"
           onClick={() => {
             set({ ...defaults, id: s.id });
-            background("Sky");
+            setAutoInk(true);
+            background(undefined);
             show("Icon");
             tell("");
           }}
@@ -284,7 +292,7 @@ function Workbench({ drawings }: Props) {
         <section
           tabIndex={-1}
           aria-label="Icon preview"
-          className="design-stage"
+          data-preview-pending={pending || undefined} className="design-stage"
           data-bg={bg}
         >
           <div className="stage-head">
@@ -378,7 +386,7 @@ function Workbench({ drawings }: Props) {
             )}
           </div>
           <div className="palette">
-            {[
+            {(night ? ["#f8fafc", "#b3caff", "#c5a4ff", "#ff91ac", "#ffbb88", "#80dfba", "#16223b"] : [
               "#16223b",
               "#243c89",
               "#7748bd",
@@ -386,7 +394,7 @@ function Workbench({ drawings }: Props) {
               "#c4511c",
               "#157462",
               "#ffffff",
-            ].map((c) => (
+            ]).map((c) => (
               <button
                 key={c}
                 aria-label={"Use " + c}
@@ -565,8 +573,8 @@ function Workbench({ drawings }: Props) {
                       title={"Edit " + i.id}
                       onClick={() => {
                         set(i);
-                        if (i.color === "#ffffff" || i.color === "#f8fafc")
-                          background("Ink");
+                        setAutoInk(false);
+                        background(undefined);
                         document
                           .querySelector<HTMLElement>(".design-stage")
                           ?.focus();
