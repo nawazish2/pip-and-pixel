@@ -200,7 +200,7 @@ export function ChapterBanner({ page }: { page: Section }) {
           onClick={() => bump((p) => p + 1)}
         >
           <svg
-            viewBox="0 0 460 222"
+            viewBox={page === "library" ? "0 -12 460 300" : "0 0 460 222"}
             fill="none"
             stroke="#172944"
             strokeWidth="4"

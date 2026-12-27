@@ -307,6 +307,29 @@ h2,
 .filter-row small {
   color: var(--muted);
 }
+.grid-meta,
+.motion-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.motion-key {
+  gap: 6px;
+}
+.motion-key::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+@media (max-width: 430px) {
+  .grid-meta {
+    flex-direction: column-reverse;
+    gap: 0;
+    align-items: flex-end;
+  }
+}
 .filters {
   gap: 4px;
   flex-wrap: wrap;
@@ -336,6 +359,11 @@ h2,
   padding: 6px;
   background: white;
   border-radius: 16px;
+}
+@media (min-width: 1160px) {
+  .library-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
 }
 .icon-card,
 .icon-card:hover {
@@ -390,11 +418,23 @@ h2,
   right: 0;
   top: 0;
   z-index: 1;
-  opacity: 0.25;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+@media (hover: hover) {
+  .icon-card-wrap:hover .pin {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.icon-card-wrap:focus-within .pin,
+.pin[aria-pressed="true"] {
+  opacity: 1;
+  pointer-events: auto;
 }
 .pin[aria-pressed="true"],
-.pin:focus-visible,
-.icon-card-wrap:hover .pin {
+.pin:is(:hover, :focus-visible) {
   color: var(--blue);
   opacity: 1;
 }

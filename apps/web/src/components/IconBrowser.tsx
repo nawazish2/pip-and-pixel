@@ -191,9 +191,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
             <option key={cat}>{cat}</option>
           ))}
         </select>
-        <small role="status">
-          {filtered.length} / {icons.length} · {preset.size}px · {preset.stroke}{" "}
-          stroke
+        <small className="grid-meta" role="status">
+          <span className="motion-key">Animated</span>
+          <span>
+            {filtered.length} / {icons.length} · {preset.size}px ·{" "}
+            {preset.stroke} stroke
+          </span>
         </small>
       </div>
       {/* Icon Grid */}
@@ -202,7 +205,11 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         strokeWidth={preset.stroke}
         color={darkPreview ? "#f8fafc" : "#0f172a"}
       >
-        <div className={"icon-grid" + (darkPreview ? " is-dark-grid" : "")}>
+        <div
+          className={
+            "icon-grid library-grid" + (darkPreview ? " is-dark-grid" : "")
+          }
+        >
           {filtered.map((icon) => {
             const Icon = getIconComponent(icon.name);
             const comp = toPascal(icon.name);
