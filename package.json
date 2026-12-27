@@ -18,7 +18,7 @@
     "build": "npm run generate:library && npm run build:react && npm test && npm run build:web",
     "build:all": "npm run build",
     "search": "node scripts/search.mjs",
-    "test": "node scripts/registry.mjs --check && node --test scripts/registry.test.mjs scripts/library.test.mjs mcp/server.test.mjs",
+    "test": "node scripts/registry.mjs --check && node --experimental-strip-types --test scripts/registry.test.mjs scripts/library.test.mjs scripts/studio.test.mjs mcp/server.test.mjs",
     "mcp": "node mcp/server.mjs",
     "mcp:config": "node mcp/config.mjs",
     "test:mcp": "node --test mcp/server.test.mjs"

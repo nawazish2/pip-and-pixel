@@ -284,6 +284,7 @@ export function StatefulShowcase() {
                 height: 44,
                 borderRadius: 10,
                 backgroundColor: item.tint,
+                color: "#17263e",
                 display: "grid",
                 placeItems: "center",
                 flex: "none",

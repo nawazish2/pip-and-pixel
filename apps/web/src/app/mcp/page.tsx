@@ -1,6 +1,12 @@
 import { ChapterBanner } from "@/components/ChapterBanner";
 import { McpContent } from "@/components/McpContent";
 
+export const metadata = {
+  title: "MCP and agents · Pip & Pixel",
+  description: "Connect the local Pip & Pixel MCP server to search and customize icons from your coding assistant.",
+  alternates: { canonical: "/mcp" },
+};
+
 export default function McpPage() {
   return (
     <main>

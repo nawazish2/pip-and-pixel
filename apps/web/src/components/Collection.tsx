@@ -15,7 +15,11 @@ export function useCollection() {
     }
     read();
     window.addEventListener("storage", read);
-    return () => window.removeEventListener("storage", read);
+    window.addEventListener("pip-collection", read);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener("pip-collection", read);
+    };
   }, []);
   function record(id: string, kind: keyof Shelf) {
     const rest = shelf[kind].filter((i) => i !== id);
@@ -29,6 +33,7 @@ export function useCollection() {
     set(next);
     try {
       localStorage.setItem(key, JSON.stringify(next));
+      window.dispatchEvent(new Event("pip-collection"));
     } catch {}
   }
   return { shelf, record };

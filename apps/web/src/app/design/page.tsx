@@ -25,6 +25,12 @@ const notes = [
   },
 ];
 
+export const metadata = {
+  title: "Design notes · Pip & Pixel",
+  description: "Explore the grid, geometry and motion behind Pip & Pixel icons.",
+  alternates: { canonical: "/design" },
+};
+
 export default function DesignPage() {
   return (
     <main>

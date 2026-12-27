@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { getIconComponent, type RegistryIcon } from "@/lib/catalog";
 import { IconInspector } from "./IconInspector";
 
@@ -21,7 +21,7 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
   const [selected, setSelected] = useState(icons[0]);
 
   return (
-    <div>
+    <div className="sampler">
       <div className="quick-samples" role="group" aria-label="Choose an icon">
         {icons.map((icon) => {
           const Icon = getIconComponent(icon.name);
@@ -34,19 +34,16 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
               aria-label={icon.name}
               aria-pressed={active}
               className="sample-tile"
-              style={
-                active
-                  ? { backgroundColor: TINTS[icon.id] ?? "#e9efff" }
-                  : undefined
-              }
+              style={{ "--tint": TINTS[icon.id] } as CSSProperties}
               onClick={() => setSelected(icon)}
             >
-              <Icon size={28} animated={!!icon.motion} trigger="hover" />
+              <Icon size={26} animated={!!icon.motion} trigger="hover" />
+              <span>{icon.name}</span>
             </button>
           );
         })}
       </div>
-      <IconInspector key={selected.id} icon={selected} />
+      <IconInspector icon={selected} />
     </div>
   );
 }
