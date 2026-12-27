@@ -2,7 +2,7 @@
 
 All notable changes to Pip & Pixel are documented in this file.
 
-## [0.16.0] - Unreleased
+## [0.16.0] - 2026-12-27
 
 - Added 50 original drawings across AI (15), Developer (15), Design (12) and Playful (8). The collection now includes 150 SVGs, 30 animations, 16 stateful components and 176 shadcn registry items.
 - Added a filter for the newest icons, multi-word searches and agent and design suggestions in MCP.
