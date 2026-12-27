@@ -17,6 +17,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { useCollection } from "@/components/Collection";
 import {
   defaults,
+  css,
   fillable,
   fromParams,
   serialize,
@@ -110,12 +111,17 @@ function Workbench({ drawings }: Props) {
   const icon = registry.icons.find((i) => i.id === s.id)!;
   const moving = !!icon.motion && s.animated;
   const svg = render(drawings[s.id], s);
+  const [previewKey, previewOnce] = useState("");
+  const preview =
+    previewKey === svg && s.trigger === "Hover"
+      ? render(drawings[s.id], { ...s, trigger: "Once" })
+      : svg;
   const tokens = `:root {\n  --pip-ink: ${s.color};\n  --pip-accent: ${s.accent};\n  --pip-size: ${s.size}px;\n  --pip-stroke: ${s.stroke};\n}`;
   const files = {
     SVG: svg,
     Tokens: tokens,
     React: jsx(svg, toPascal(icon.name)),
-    CSS: `.pip-${s.id} {\n  display: inline-block;\n  width: ${s.size}px; height: ${s.size}px;\n  background: center / contain no-repeat url("${uri(svg)}");\n}`,
+    CSS: css(drawings[s.id], s),
     shadcn: `npx shadcn@latest add https://pip-and-pixel.vercel.app/r/${s.id}.json`,
   };
   const list = registry.icons.filter(
@@ -199,7 +205,8 @@ function Workbench({ drawings }: Props) {
     <span
       className="artwork"
       key={svg + cycle}
-      dangerouslySetInnerHTML={{ __html: svg }}
+      dangerouslySetInnerHTML={{ __html: preview }}
+      onAnimationEnd={() => previewOnce("")}
     />
   );
   return (
@@ -273,7 +280,12 @@ function Workbench({ drawings }: Props) {
             </p>
           )}
         </aside>
-        <section className="design-stage" data-bg={bg}>
+        <section
+          tabIndex={-1}
+          aria-label="Icon preview"
+          className="design-stage"
+          data-bg={bg}
+        >
           <div className="stage-head">
             <h2>{icon.name}</h2>
             <button
@@ -312,9 +324,15 @@ function Workbench({ drawings }: Props) {
             </div>
             <small>{view === "Icon" ? "3× preview" : "Actual size"}</small>
             {moving && (
-              <button className="plain" onClick={() => replay(cycle + 1)}>
+              <button
+                className="plain"
+                onClick={() => {
+                  previewOnce(svg);
+                  replay(cycle + 1);
+                }}
+              >
                 <Refresh size={15} />
-                {s.trigger === "Hover" ? "Hover icon" : "Replay"}
+                Replay
               </button>
             )}
           </div>
@@ -488,11 +506,6 @@ function Workbench({ drawings }: Props) {
               Installs the original drawing. Use React for custom settings.
             </small>
           )}
-          {tab === "CSS" && s.trigger === "Hover" && (
-            <small>
-              Hover requires inline SVG. Use React or SVG for this trigger.
-            </small>
-          )}
         </section>
         <section className="collections">
           <h3>Collections</h3>
@@ -552,7 +565,14 @@ function Workbench({ drawings }: Props) {
                   <span key={i.id}>
                     <button
                       title={"Edit " + i.id}
-                      onClick={() => set(i)}
+                      onClick={() => {
+                        set(i);
+                        if (i.color === "#ffffff" || i.color === "#f8fafc")
+                          background("Ink");
+                        document
+                          .querySelector<HTMLElement>(".design-stage")
+                          ?.focus();
+                      }}
                       dangerouslySetInnerHTML={{
                         __html: render(drawings[i.id], {
                           ...i,

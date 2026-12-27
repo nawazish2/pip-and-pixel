@@ -418,3 +418,6 @@
 .studio .adjust .palette {
   gap: 6px;
 }
+.design-stage {
+  scroll-margin-top: 84px;
+}

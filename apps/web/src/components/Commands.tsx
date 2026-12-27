@@ -57,7 +57,10 @@ export function Commands() {
     ["Copy install command", "copy"],
     [night ? "Switch to light mode" : "Switch to dark mode", "theme"],
   ]
-    .filter(([title]) => title.toLowerCase().includes(term))
+    .filter(
+      ([title, target]) =>
+        title.toLowerCase().includes(term) || target === "/" + term || target === term,
+    )
     .map(([title, target]) => ({
       title,
       target,
@@ -88,6 +91,19 @@ export function Commands() {
       Icon: getIconComponent(i.name),
     }));
   const rows = [...icons, ...actions];
+  if (term) {
+    const rank = (r: (typeof rows)[number]) =>
+      r.title.toLowerCase() === term
+        ? 0
+        : r.target === "/" + term
+          ? 1
+          : r.title.toLowerCase().startsWith(term)
+            ? 2
+            : r.group === "Action"
+              ? 3
+              : 4;
+    rows.sort((a, b) => rank(a) - rank(b));
+  }
   async function run(target: string) {
     if (target === "copy") {
       try {

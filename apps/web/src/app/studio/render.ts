@@ -90,6 +90,22 @@ export function serialize(s: Settings) {
     easing: s.easing,
   }).toString();
 }
+// Keep interior marks visible against a solid fill, even for light custom colors.
+function withDetails(raw: string, s: Settings) {
+  if (s.style !== "Filled") return raw;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(s.color.slice(i, i + 2), 16));
+  const ink = 299 * r + 587 * g + 114 * b > 150000 ? "#10192b" : "#ffffff";
+  if (s.id === "camera" || s.id === "moon") {
+    return raw.replace("/><path ", `/><path stroke="${ink}" fill="none" `);
+  }
+  if (["bookmark", "message", "leaf", "droplet"].includes(s.id)) {
+    return raw.replace(
+      /Z(M[^"]+)"\/>/,
+      (_, lines) => `Z"/><path fill="none" stroke="${ink}" d="${lines}"/>`,
+    );
+  }
+  return raw;
+}
 export function render(d: Drawing, s: Settings) {
   const raw = s.animated && d.motion ? d.motion : d.still;
   const ease = {
@@ -111,7 +127,7 @@ export function render(d: Drawing, s: Settings) {
     "_" +
     [s.speed, s.delay, s.trigger, s.easing].join("_").replaceAll(".", "_") +
     "_";
-  return raw
+  return withDetails(raw, s)
     .replace('width="24" height="24"', `width="${s.size}" height="${s.size}"`)
     .replace('stroke-width="1.75"', `stroke-width="${s.stroke}"`)
     .replaceAll("currentColor", s.color)
@@ -144,4 +160,17 @@ export function jsx(svg: string, name: string) {
       (_, k) => "stroke" + k[0].toUpperCase() + k.slice(1) + "=",
     );
   return `export function ${name}Icon() {\n  return (\n    ${markup}\n  );\n}`;
+}
+
+export function css(d: Drawing, s: Settings) {
+  const hover = d.motion && s.animated && s.trigger === "Hover";
+  const image = (svg: string) =>
+    `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+  const base = render(d, hover ? { ...s, animated: false } : s);
+  const selector = ".pip-" + s.id;
+  const rule = `${selector} {\n  display: inline-block;\n  width: ${s.size}px; height: ${s.size}px;\n  background: center / contain no-repeat ${image(base)};\n}`;
+  return hover
+    ? rule +
+        `\n${selector}:hover {\n  background-image: ${image(render(d, { ...s, trigger: "Once" }))};\n}`
+    : rule;
 }
