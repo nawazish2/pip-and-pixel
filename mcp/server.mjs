@@ -150,8 +150,18 @@ const flows = {
     stateful: ["PlayStateIcon", "VolumeStateIcon", "ExpandStateIcon", "DownloadStateIcon"],
     note: "Audio, video, and studio media players.",
   },
+  agent: {
+    icons: ["agent", "prompt", "workflow", "tool-call", "memory", "tokens", "voice", "guardrails", "send"],
+    stateful: ["CopyStateIcon", "SyncStateIcon", "ChevronStateIcon"],
+    note: "Agent conversations, tool calls, memory and token usage.",
+  },
+  design: {
+    icons: ["palette", "bezier", "frame", "eyedropper", "align-left", "component", "brush", "layers"],
+    stateful: ["EyeStateIcon", "ExpandStateIcon"],
+    note: "Design editors, artboards and vector toolbars.",
+  },
   developer: {
-    icons: ["terminal", "code", "file-code", "git-branch", "database", "server", "cpu", "copy", "link", "check-circle"],
+    icons: ["terminal", "code", "file-code", "git-branch", "pull-request", "git-merge", "bug", "deploy", "database", "server", "cpu", "copy", "link", "check-circle"],
     stateful: ["CopyStateIcon", "ChevronStateIcon", "SyncStateIcon"],
     note: "Docs, code blocks, CLI panels, and developer dashboards.",
   },
@@ -159,13 +169,17 @@ const flows = {
 
 register(
   "suggest_flow",
-  "Recommend a curated, visually balanced set of Pip & Pixel icons and stateful React components for a UI flow (e.g. auth, checkout, toolbar, social, media, developer).",
+  "Recommend a curated, visually balanced set of Pip & Pixel icons and stateful React components for a UI flow (e.g. auth, checkout, toolbar, social, media, developer, agent, design).",
   {
     flow: z.string().min(1).max(120).describe("UI flow or screen description"),
   },
   ({ flow }) => {
     const q = flow.toLowerCase();
-    const matchedKey = Object.keys(flows).find((k) => q.includes(k));
+    const matchedKey = /\b(agents?|ai|chatbot|copilot)\b/.test(q)
+      ? "agent"
+      : /\bdesign(er)?\b/.test(q)
+        ? "design"
+        : Object.keys(flows).find((k) => q.includes(k));
     const spec = matchedKey ? flows[matchedKey] : null;
     const picked = spec
       ? spec.icons.map((iconId) => byId.get(iconId)).filter(Boolean)

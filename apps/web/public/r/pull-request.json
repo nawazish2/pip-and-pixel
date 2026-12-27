@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-request",
+  "type": "registry:ui",
+  "title": "Pull request",
+  "description": "Pull request icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/pull-request.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/pull-request.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PullRequestIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PullRequestIcon = forwardRef<SVGSVGElement, PullRequestIconProps>(\n  function PullRequestIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 7v10M18 17V9Q18 6 15 6H12M15 3l-3 3 3 3\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PullRequestIcon;\n"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ test("Generated React package and shadcn registry stay synced with source icons"
     stdio: "pipe",
   });
 
-  // 2. Verify compiled React package exports all 50 icons + PipProvider
+  // 2. Verify compiled React package exports all icons + PipProvider
   const lib = await import("../packages/react/dist/index.js");
   assert.equal(typeof lib.PipProvider, "function");
   assert.ok(lib.IconBase && typeof lib.IconBase === "object");
@@ -27,12 +27,15 @@ test("Generated React package and shadcn registry stay synced with source icons"
     assert.ok(lib[pascal + "Icon"], `Missing React export: ${pascal}Icon`);
   }
 
-  // 3. Verify shadcn registry index and every item JSON (100 icons + 10 interactions + 16 stateful)
+  // 3. Verify shadcn registry index and every item JSON (catalog icons + 10 interactions + 16 stateful)
   const shadcnIndex = JSON.parse(readFileSync("public/r/registry.json", "utf8"));
   assert.equal(shadcnIndex.items.length, registry.icons.length + 26);
   for (const icon of registry.icons) {
     const item = JSON.parse(readFileSync(`public/r/${icon.id}.json`, "utf8"));
     assert.equal(item.name, icon.id);
+    for (const path of [icon.svg, icon.motion?.svg].filter(Boolean)) {
+      assert.deepEqual(readFileSync("apps/web/public/" + path), readFileSync(path));
+    }
     assert.equal(item.files[0].target, `components/icons/${icon.id}.tsx`);
     assert.ok(item.files[0].content.includes('viewBox="0 0 24 24"'));
     if (icon.motion) {

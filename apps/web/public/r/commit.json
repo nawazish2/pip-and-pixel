@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "commit",
+  "type": "registry:ui",
+  "title": "Commit",
+  "description": "Commit icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/commit.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/commit.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CommitIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const CommitIcon = forwardRef<SVGSVGElement, CommitIconProps>(\n  function CommitIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M2 12h5M17 12h5\"/>\n      </svg>\n    );\n  },\n);\n\nexport default CommitIcon;\n"
+    }
+  ]
+}

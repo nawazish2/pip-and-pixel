@@ -150,6 +150,18 @@ const FLOWS = {
     stateful: ["PlayStateIcon", "VolumeStateIcon", "ExpandStateIcon"],
     note: "Audio, video, and studio playback controls.",
   },
+  agent: {
+    label: "AI agent",
+    icons: ["agent", "prompt", "workflow", "tool-call", "memory", "tokens", "voice", "guardrails", "send"],
+    stateful: ["CopyStateIcon", "SyncStateIcon", "ChevronStateIcon"],
+    note: "Agent conversations, tool calls, memory and token usage.",
+  },
+  design: {
+    label: "Design editor",
+    icons: ["palette", "bezier", "frame", "eyedropper", "align-left", "component", "brush", "layers"],
+    stateful: ["EyeStateIcon", "ExpandStateIcon"],
+    note: "Design editors, artboards and vector toolbars.",
+  },
   developer: {
     label: "Developer UI",
     icons: [
@@ -157,6 +169,10 @@ const FLOWS = {
       "code",
       "file-code",
       "git-branch",
+      "pull-request",
+      "git-merge",
+      "bug",
+      "deploy",
       "database",
       "server",
       "cpu",
@@ -171,7 +187,7 @@ const TOOLS = [
   {
     name: "search_icons",
     sig: "{ query?, category?, motion? }",
-    desc: "Filter all 100 icons by keyword, category, or pure-CSS animation support.",
+    desc: "Filter all 150 icons by keyword, category, or pure-CSS animation support.",
   },
   {
     name: "inspect_icon",
@@ -198,6 +214,8 @@ export function McpContent() {
   const [request, write] = useState("");
   const [missing, warn] = useState(false);
   const matchers: [keyof typeof FLOWS, RegExp][] = [
+    ["agent", /\b(agents?|ai|chatbot|copilot)\b/i],
+    ["design", /\bdesign(er)?\b/i],
     ["auth", /auth|login|sign[ -]?(in|up)|password|register/i],
     ["checkout", /checkout|payment|cart|shop|order/i],
     ["social", /social|post|like|feed|comment/i],
@@ -346,7 +364,7 @@ export function McpContent() {
             <small role="status">
               {missing
                 ? "No matching example. Choose a flow below."
-                : "Local keyword preview of six flows. No agent connection needed."}
+                : "Local keyword preview of eight flows. No agent connection needed."}
             </small>
           </form>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -467,7 +485,7 @@ export function McpContent() {
                 /registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                Full catalog of 100 icons, 30 animations, and keywords.
+                Full catalog of 150 icons, 30 animations, and keywords.
               </p>
             </a>
             <a
@@ -481,7 +499,7 @@ export function McpContent() {
                 /r/registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                110 shadcn-compatible component registry items.
+                176 shadcn-compatible component registry items.
               </p>
             </a>
           </div>

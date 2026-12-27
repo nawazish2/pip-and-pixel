@@ -1,6 +1,6 @@
 {
   "name": "pip-and-pixel-mcp",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Local stdio MCP server for the Pip & Pixel SVG and animated icon library.",
   "license": "MIT",
   "homepage": "https://pip-and-pixel.vercel.app/mcp",

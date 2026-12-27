@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.15.0",
+  "version": "0.16.0",
   "reuseTerms": "MIT",
   "viewBox": [
     0,
@@ -22,6 +22,21 @@
       "motion": null
     },
     {
+      "id": "agent",
+      "name": "Agent",
+      "category": "AI",
+      "keywords": [
+        "copilot",
+        "ai",
+        "assistant",
+        "autonomous",
+        "helper",
+        "face"
+      ],
+      "svg": "Icons/AI/agent.svg",
+      "motion": null
+    },
+    {
       "id": "alert",
       "name": "Alert",
       "category": "Objects",
@@ -38,11 +53,37 @@
       }
     },
     {
+      "id": "align-left",
+      "name": "Align left",
+      "category": "Design",
+      "keywords": [
+        "alignment",
+        "left",
+        "layout"
+      ],
+      "svg": "Icons/Design/align-left.svg",
+      "motion": null
+    },
+    {
       "id": "aperture",
       "name": "Aperture",
       "category": "Studio",
       "keywords": [],
       "svg": "Icons/Studio/aperture.svg",
+      "motion": null
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "category": "Developer",
+      "keywords": [
+        "endpoint",
+        "integration",
+        "request",
+        "response",
+        "rest"
+      ],
+      "svg": "Icons/Developer/api.svg",
       "motion": null
     },
     {
@@ -118,6 +159,34 @@
       "motion": null
     },
     {
+      "id": "bezier",
+      "name": "Bezier",
+      "category": "Design",
+      "keywords": [
+        "curve",
+        "handles",
+        "vector",
+        "anchor",
+        "path"
+      ],
+      "svg": "Icons/Design/bezier.svg",
+      "motion": null
+    },
+    {
+      "id": "binary",
+      "name": "Binary",
+      "category": "Developer",
+      "keywords": [
+        "bit",
+        "data",
+        "boolean",
+        "zero",
+        "one"
+      ],
+      "svg": "Icons/Developer/binary.svg",
+      "motion": null
+    },
+    {
       "id": "bookmark",
       "name": "Bookmark",
       "category": "Social",
@@ -129,6 +198,88 @@
         "svg": "Motion/bookmark.svg",
         "description": "The ribbon slips down and catches. The short line near the top follows the angle of the fold."
       }
+    },
+    {
+      "id": "bot",
+      "name": "Bot",
+      "category": "AI",
+      "keywords": [
+        "robot",
+        "assistant",
+        "chatbot",
+        "ai",
+        "agent",
+        "automaton"
+      ],
+      "svg": "Icons/AI/bot.svg",
+      "motion": null
+    },
+    {
+      "id": "braces",
+      "name": "Braces",
+      "category": "Developer",
+      "keywords": [
+        "json",
+        "object",
+        "curly",
+        "code",
+        "syntax"
+      ],
+      "svg": "Icons/Developer/braces.svg",
+      "motion": null
+    },
+    {
+      "id": "brain",
+      "name": "Brain",
+      "category": "AI",
+      "keywords": [
+        "intelligence",
+        "neural",
+        "thinking",
+        "cognition",
+        "mind"
+      ],
+      "svg": "Icons/AI/brain.svg",
+      "motion": null
+    },
+    {
+      "id": "breakpoint",
+      "name": "Breakpoint",
+      "category": "Developer",
+      "keywords": [
+        "debug",
+        "pause",
+        "stop",
+        "execution"
+      ],
+      "svg": "Icons/Developer/breakpoint.svg",
+      "motion": null
+    },
+    {
+      "id": "brush",
+      "name": "Brush",
+      "category": "Design",
+      "keywords": [
+        "painting",
+        "artwork",
+        "draw",
+        "bristle"
+      ],
+      "svg": "Icons/Design/brush.svg",
+      "motion": null
+    },
+    {
+      "id": "bug",
+      "name": "Bug",
+      "category": "Developer",
+      "keywords": [
+        "debug",
+        "insect",
+        "issue",
+        "error"
+      ],
+      "svg": "Icons/Developer/bug.svg",
+      "motion": null
     },
     {
       "id": "calendar",
@@ -300,6 +451,19 @@
       }
     },
     {
+      "id": "commit",
+      "name": "Commit",
+      "category": "Developer",
+      "keywords": [
+        "git",
+        "revision",
+        "history",
+        "version"
+      ],
+      "svg": "Icons/Developer/commit.svg",
+      "motion": null
+    },
+    {
       "id": "compass",
       "name": "Compass",
       "category": "Navigation",
@@ -309,6 +473,48 @@
         "svg": "Motion/compass.svg",
         "description": "The compass needle swings across the dial before finding true north."
       }
+    },
+    {
+      "id": "component",
+      "name": "Component",
+      "category": "Design",
+      "keywords": [
+        "instance",
+        "symbol",
+        "reusable",
+        "ui",
+        "block"
+      ],
+      "svg": "Icons/Design/component.svg",
+      "motion": null
+    },
+    {
+      "id": "context",
+      "name": "Context",
+      "category": "AI",
+      "keywords": [
+        "window",
+        "text",
+        "document",
+        "selection",
+        "input"
+      ],
+      "svg": "Icons/AI/context.svg",
+      "motion": null
+    },
+    {
+      "id": "contrast",
+      "name": "Contrast",
+      "category": "Design",
+      "keywords": [
+        "brightness",
+        "half",
+        "circle",
+        "light",
+        "shade"
+      ],
+      "svg": "Icons/Design/contrast.svg",
+      "motion": null
     },
     {
       "id": "copy",
@@ -338,6 +544,19 @@
       "motion": null
     },
     {
+      "id": "crop",
+      "name": "Crop",
+      "category": "Design",
+      "keywords": [
+        "resize",
+        "trim",
+        "image",
+        "cut"
+      ],
+      "svg": "Icons/Design/crop.svg",
+      "motion": null
+    },
+    {
       "id": "database",
       "name": "Database",
       "category": "Workspace",
@@ -348,6 +567,34 @@
         "table"
       ],
       "svg": "Icons/Workspace/database.svg",
+      "motion": null
+    },
+    {
+      "id": "dependency",
+      "name": "Dependency",
+      "category": "Developer",
+      "keywords": [
+        "dependencies",
+        "graph",
+        "packages",
+        "tree",
+        "hierarchy"
+      ],
+      "svg": "Icons/Developer/dependency.svg",
+      "motion": null
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy",
+      "category": "Developer",
+      "keywords": [
+        "launch",
+        "release",
+        "cloud",
+        "upload",
+        "hosting"
+      ],
+      "svg": "Icons/Developer/deploy.svg",
       "motion": null
     },
     {
@@ -400,6 +647,21 @@
       "motion": null
     },
     {
+      "id": "embeddings",
+      "name": "Embeddings",
+      "category": "AI",
+      "keywords": [
+        "vectors",
+        "semantic",
+        "similarity",
+        "search",
+        "scatter",
+        "plot"
+      ],
+      "svg": "Icons/AI/embeddings.svg",
+      "motion": null
+    },
+    {
       "id": "external-link",
       "name": "External link",
       "category": "Navigation",
@@ -442,6 +704,20 @@
       "motion": null
     },
     {
+      "id": "eyedropper",
+      "name": "Eyedropper",
+      "category": "Design",
+      "keywords": [
+        "picker",
+        "colour",
+        "color",
+        "sample",
+        "pipette"
+      ],
+      "svg": "Icons/Design/eyedropper.svg",
+      "motion": null
+    },
+    {
       "id": "file-code",
       "name": "File code",
       "category": "Workspace",
@@ -481,6 +757,46 @@
       }
     },
     {
+      "id": "frame",
+      "name": "Frame",
+      "category": "Design",
+      "keywords": [
+        "artboard",
+        "hash",
+        "layout",
+        "canvas"
+      ],
+      "svg": "Icons/Design/frame.svg",
+      "motion": null
+    },
+    {
+      "id": "friendly-ghost",
+      "name": "Friendly ghost",
+      "category": "Playful",
+      "keywords": [
+        "boo",
+        "halloween",
+        "spooky",
+        "cute"
+      ],
+      "svg": "Icons/Playful/friendly-ghost.svg",
+      "motion": null
+    },
+    {
+      "id": "generate",
+      "name": "Generate",
+      "category": "AI",
+      "keywords": [
+        "magic",
+        "wand",
+        "sparkles",
+        "create",
+        "synthesis"
+      ],
+      "svg": "Icons/AI/generate.svg",
+      "motion": null
+    },
+    {
       "id": "gift",
       "name": "Gift",
       "category": "Commerce",
@@ -499,6 +815,20 @@
         "merge"
       ],
       "svg": "Icons/Workspace/git-branch.svg",
+      "motion": null
+    },
+    {
+      "id": "git-merge",
+      "name": "Git merge",
+      "category": "Developer",
+      "keywords": [
+        "source",
+        "control",
+        "branches",
+        "join",
+        "git"
+      ],
+      "svg": "Icons/Developer/git-merge.svg",
       "motion": null
     },
     {
@@ -524,6 +854,34 @@
         "tiles"
       ],
       "svg": "Icons/Workspace/grid.svg",
+      "motion": null
+    },
+    {
+      "id": "guardrails",
+      "name": "Guardrails",
+      "category": "AI",
+      "keywords": [
+        "shield",
+        "safety",
+        "privacy",
+        "moderation",
+        "verified",
+        "secure"
+      ],
+      "svg": "Icons/AI/guardrails.svg",
+      "motion": null
+    },
+    {
+      "id": "happy-folder",
+      "name": "Happy folder",
+      "category": "Playful",
+      "keywords": [
+        "smile",
+        "files",
+        "directory",
+        "organized"
+      ],
+      "svg": "Icons/Playful/happy-folder.svg",
       "motion": null
     },
     {
@@ -674,6 +1032,33 @@
       }
     },
     {
+      "id": "logs",
+      "name": "Logs",
+      "category": "Developer",
+      "keywords": [
+        "console",
+        "output",
+        "list",
+        "trace",
+        "debug"
+      ],
+      "svg": "Icons/Developer/logs.svg",
+      "motion": null
+    },
+    {
+      "id": "lucky-clover",
+      "name": "Lucky clover",
+      "category": "Playful",
+      "keywords": [
+        "luck",
+        "leaf",
+        "nature",
+        "four"
+      ],
+      "svg": "Icons/Playful/lucky-clover.svg",
+      "motion": null
+    },
+    {
       "id": "mail",
       "name": "Mail",
       "category": "Social",
@@ -705,6 +1090,21 @@
         "zoom"
       ],
       "svg": "Icons/Studio/maximize.svg",
+      "motion": null
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "category": "AI",
+      "keywords": [
+        "recall",
+        "context",
+        "history",
+        "knowledge",
+        "long",
+        "term"
+      ],
+      "svg": "Icons/AI/memory.svg",
       "motion": null
     },
     {
@@ -754,6 +1154,21 @@
         "dash"
       ],
       "svg": "Icons/Actions/minus.svg",
+      "motion": null
+    },
+    {
+      "id": "model",
+      "name": "Model",
+      "category": "AI",
+      "keywords": [
+        "llm",
+        "dataset",
+        "cube",
+        "machine",
+        "learning",
+        "weights"
+      ],
+      "svg": "Icons/AI/model.svg",
       "motion": null
     },
     {
@@ -825,6 +1240,33 @@
       "motion": null
     },
     {
+      "id": "palette",
+      "name": "Palette",
+      "category": "Design",
+      "keywords": [
+        "paint",
+        "color",
+        "colour",
+        "art",
+        "swatches"
+      ],
+      "svg": "Icons/Design/palette.svg",
+      "motion": null
+    },
+    {
+      "id": "paper-boat",
+      "name": "Paper boat",
+      "category": "Playful",
+      "keywords": [
+        "origami",
+        "ship",
+        "sail",
+        "journey"
+      ],
+      "svg": "Icons/Playful/paper-boat.svg",
+      "motion": null
+    },
+    {
       "id": "paperclip",
       "name": "Paperclip",
       "category": "Workspace",
@@ -834,6 +1276,19 @@
         "upload"
       ],
       "svg": "Icons/Workspace/paperclip.svg",
+      "motion": null
+    },
+    {
+      "id": "party-hat",
+      "name": "Party hat",
+      "category": "Playful",
+      "keywords": [
+        "celebrate",
+        "birthday",
+        "celebration",
+        "confetti"
+      ],
+      "svg": "Icons/Playful/party-hat.svg",
       "motion": null
     },
     {
@@ -925,6 +1380,50 @@
       "motion": null
     },
     {
+      "id": "prompt",
+      "name": "Prompt",
+      "category": "AI",
+      "keywords": [
+        "command",
+        "chat",
+        "input",
+        "instruction",
+        "conversation"
+      ],
+      "svg": "Icons/AI/prompt.svg",
+      "motion": null
+    },
+    {
+      "id": "pull-request",
+      "name": "Pull request",
+      "category": "Developer",
+      "keywords": [
+        "git",
+        "pr",
+        "review",
+        "merge",
+        "branch"
+      ],
+      "svg": "Icons/Developer/pull-request.svg",
+      "motion": null
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning",
+      "category": "AI",
+      "keywords": [
+        "thought",
+        "logic",
+        "inference",
+        "reasoning",
+        "chain",
+        "idea",
+        "bulb"
+      ],
+      "svg": "Icons/AI/reasoning.svg",
+      "motion": null
+    },
+    {
       "id": "receipt",
       "name": "Receipt",
       "category": "Commerce",
@@ -957,6 +1456,47 @@
         "svg": "Motion/refresh.svg",
         "description": "The arrows complete a crisp full turn with a soft spring settle."
       }
+    },
+    {
+      "id": "regex",
+      "name": "Regex",
+      "category": "Developer",
+      "keywords": [
+        "regexp",
+        "regular",
+        "expression",
+        "pattern",
+        "match"
+      ],
+      "svg": "Icons/Developer/regex.svg",
+      "motion": null
+    },
+    {
+      "id": "rollback",
+      "name": "Rollback",
+      "category": "Developer",
+      "keywords": [
+        "revert",
+        "restore",
+        "version",
+        "undo",
+        "history"
+      ],
+      "svg": "Icons/Developer/rollback.svg",
+      "motion": null
+    },
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "category": "Design",
+      "keywords": [
+        "measure",
+        "dimensions",
+        "length",
+        "size"
+      ],
+      "svg": "Icons/Design/ruler.svg",
+      "motion": null
     },
     {
       "id": "search",
@@ -1040,6 +1580,20 @@
       "motion": null
     },
     {
+      "id": "sleepy-cloud",
+      "name": "Sleepy cloud",
+      "category": "Playful",
+      "keywords": [
+        "dream",
+        "nap",
+        "rest",
+        "weather",
+        "offline"
+      ],
+      "svg": "Icons/Playful/sleepy-cloud.svg",
+      "motion": null
+    },
+    {
       "id": "sliders",
       "name": "Sliders",
       "category": "Actions",
@@ -1102,6 +1656,20 @@
       }
     },
     {
+      "id": "sunny-side",
+      "name": "Sunny side",
+      "category": "Playful",
+      "keywords": [
+        "fried",
+        "egg",
+        "breakfast",
+        "food",
+        "brunch"
+      ],
+      "svg": "Icons/Playful/sunny-side.svg",
+      "motion": null
+    },
+    {
       "id": "tag",
       "name": "Tag",
       "category": "Commerce",
@@ -1124,6 +1692,20 @@
       "motion": null
     },
     {
+      "id": "test-tube",
+      "name": "Test tube",
+      "category": "Developer",
+      "keywords": [
+        "experiment",
+        "testing",
+        "lab",
+        "flask",
+        "chemistry"
+      ],
+      "svg": "Icons/Developer/test-tube.svg",
+      "motion": null
+    },
+    {
       "id": "thumbs-up",
       "name": "Thumbs up",
       "category": "Social",
@@ -1134,6 +1716,49 @@
         "good"
       ],
       "svg": "Icons/Social/thumbs-up.svg",
+      "motion": null
+    },
+    {
+      "id": "tiny-rocket",
+      "name": "Tiny rocket",
+      "category": "Playful",
+      "keywords": [
+        "space",
+        "launch",
+        "flight",
+        "ship"
+      ],
+      "svg": "Icons/Playful/tiny-rocket.svg",
+      "motion": null
+    },
+    {
+      "id": "tokens",
+      "name": "Tokens",
+      "category": "AI",
+      "keywords": [
+        "token",
+        "credits",
+        "usage",
+        "cost",
+        "quota",
+        "coins"
+      ],
+      "svg": "Icons/AI/tokens.svg",
+      "motion": null
+    },
+    {
+      "id": "tool-call",
+      "name": "Tool call",
+      "category": "AI",
+      "keywords": [
+        "tools",
+        "function",
+        "calling",
+        "mcp",
+        "wrench",
+        "plugin"
+      ],
+      "svg": "Icons/AI/tool-call.svg",
       "motion": null
     },
     {
@@ -1150,6 +1775,19 @@
         "svg": "Motion/trash.svg",
         "description": "The lid pivots around its left edge and bounces once when it lands."
       }
+    },
+    {
+      "id": "typography",
+      "name": "Typography",
+      "category": "Design",
+      "keywords": [
+        "font",
+        "text",
+        "type",
+        "lettering"
+      ],
+      "svg": "Icons/Design/typography.svg",
+      "motion": null
     },
     {
       "id": "undo",
@@ -1203,6 +1841,33 @@
       "motion": null
     },
     {
+      "id": "vector",
+      "name": "Vector",
+      "category": "Design",
+      "keywords": [
+        "points",
+        "polygon",
+        "nodes",
+        "shape"
+      ],
+      "svg": "Icons/Design/vector.svg",
+      "motion": null
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "category": "AI",
+      "keywords": [
+        "audio",
+        "waveform",
+        "speech",
+        "sound",
+        "transcription"
+      ],
+      "svg": "Icons/AI/voice.svg",
+      "motion": null
+    },
+    {
       "id": "volume",
       "name": "Volume",
       "category": "Studio",
@@ -1226,6 +1891,35 @@
         "speaker"
       ],
       "svg": "Icons/Studio/volume-off.svg",
+      "motion": null
+    },
+    {
+      "id": "webhook",
+      "name": "Webhook",
+      "category": "Developer",
+      "keywords": [
+        "events",
+        "callback",
+        "trigger",
+        "listener",
+        "hooks"
+      ],
+      "svg": "Icons/Developer/webhook.svg",
+      "motion": null
+    },
+    {
+      "id": "workflow",
+      "name": "Workflow",
+      "category": "AI",
+      "keywords": [
+        "pipeline",
+        "automation",
+        "graph",
+        "nodes",
+        "flow",
+        "builder"
+      ],
+      "svg": "Icons/AI/workflow.svg",
       "motion": null
     }
   ]

@@ -4,7 +4,7 @@ A local, read-only Model Context Protocol server over stdio. It reads the Pip & 
 
 ## Connect a client
 
-### Via npx (recommended once published)
+### Via npx
 
 ```json
 {

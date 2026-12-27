@@ -12,6 +12,8 @@ import {
   Bag,
   Message,
   Music,
+  Agent,
+  Palette,
   Terminal,
 } from "pip-and-pixel";
 import { CopyButton } from "./CopyButton";
@@ -72,6 +74,8 @@ const samples = {
     "Play",
     "Pause",
   ],
+  agent: [Agent, "Agent", "ChevronStateIcon", "Tool call", "Searching icons", "collapsed", "expanded", "Show tool call", "Hide tool call"],
+  design: [Palette, "Palette", "EyeStateIcon", "Guides hidden", "Guides visible", "show", "hide", "Show guides", "Hide guides"],
   developer: [
     Terminal,
     "Terminal",
@@ -114,7 +118,7 @@ export function Preview() {
           title={on ? end : start}
           onClick={() => toggle(!on)}
         >
-          {flow === "auth" ? (
+          {flow === "auth" || flow === "design" ? (
             <EyeStateIcon state={on ? "hide" : "show"} />
           ) : flow === "toolbar" ? (
             <SortStateIcon state={on ? "desc" : "asc"} />

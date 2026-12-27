@@ -6,6 +6,8 @@ import { Save, useCollection } from "./Collection";
 import { Check, Copy, Moon, PipProvider, Sun } from "pip-and-pixel";
 import {
   categories,
+  matchesIcon,
+  releaseCategories,
   getIconComponent,
   toPascal,
   type RegistryIcon,
@@ -21,6 +23,8 @@ const PRESETS = [
   { id: "bold", label: "Bold", size: 24, stroke: 2.25 },
 ] as const;
 
+const filters = [...categories, "Saved", "Recent"];
+
 export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -35,14 +39,20 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
     try {
       const data = JSON.parse(sessionStorage.getItem("pip-browser") || "{}");
       if (typeof data.query === "string") setQuery(data.query);
-      if ([...categories, "Saved", "Recent"].includes(data.category))
+      if (filters.includes(data.category))
         setCategory(data.category);
       setPreset(PRESETS.find((p) => p.id === data.preset) || PRESETS[0]);
       setDarkPreview(
         data.dark ?? document.documentElement.hasAttribute("data-dark"),
       );
     } catch {}
-    const paramIcon = new URLSearchParams(window.location.search).get("icon");
+    const params = new URLSearchParams(window.location.search);
+    const filter = params.get("category");
+    if (filter && filters.includes(filter)) {
+      setCategory(filter);
+      setQuery("");
+    }
+    const paramIcon = params.get("icon");
     if (paramIcon) {
       const match = icons.find((i) => i.id === paramIcon);
       if (match) select(match);
@@ -71,10 +81,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
     if (selected) dialog.current?.showModal();
     if (!ready) return;
     const url = new URL(window.location.href);
+    if (category === "All") url.searchParams.delete("category");
+    else url.searchParams.set("category", category);
     if (selected) url.searchParams.set("icon", selected.id);
     else url.searchParams.delete("icon");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-  }, [selected, ready]);
+  }, [selected, ready, category]);
   const [hover, setHover] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -114,15 +126,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           .filter((i): i is RegistryIcon => !!i)
       : icons;
     return pool.filter((icon) => {
-      if (!collection && category !== "All" && icon.category !== category)
+      if (category === "New") {
+        if (!releaseCategories.includes(icon.category)) return false;
+      } else if (!collection && category !== "All" && icon.category !== category) {
         return false;
-      if (!q) return true;
-      return (
-        icon.name.toLowerCase().includes(q) ||
-        icon.id.includes(q) ||
-        icon.category.toLowerCase().includes(q) ||
-        icon.keywords.some((k) => k.includes(q))
-      );
+      }
+      return matchesIcon(icon, q);
     });
   }, [icons, query, category, shelf]);
 
@@ -186,9 +195,9 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         </div>
       </div>
 
-      <div className="filter-row">
-        <div className="filters">
-          {[...categories, "Saved", "Recent"].map((cat) => (
+      <div className="filter-row library-filters">
+        <div className="filters" role="group" aria-label="Filter icons">
+          {filters.map((cat) => (
             <button
               key={cat}
               aria-pressed={category === cat}
@@ -203,12 +212,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           aria-label="Filter icons"
           onChange={(e) => setCategory(e.target.value)}
         >
-          {[...categories, "Saved", "Recent"].map((cat) => (
+          {filters.map((cat) => (
             <option key={cat}>{cat}</option>
           ))}
         </select>
         <small className="grid-meta" role="status">
-          <span className="motion-key">Animated</span>
+          {filtered.some((icon) => icon.motion) && <span className="motion-key">Animated</span>}
           <span>
             {filtered.length} / {icons.length} · {preset.size}px ·{" "}
             {preset.stroke} stroke

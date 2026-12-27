@@ -4,7 +4,7 @@ import { ChapterBanner } from "@/components/ChapterBanner";
 
 export const metadata = {
   title: "SVG icon library · Pip & Pixel",
-  description: "Search 100 handcrafted icons, preview animations and copy SVG or React code.",
+  description: "Search 150 handcrafted icons, preview animations and copy SVG or React code.",
   alternates: { canonical: "/icons" },
 };
 

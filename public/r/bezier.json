@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bezier",
+  "type": "registry:ui",
+  "title": "Bezier",
+  "description": "Bezier icon from Pip & Pixel (Design).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bezier.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bezier.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BezierIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const BezierIcon = forwardRef<SVGSVGElement, BezierIconProps>(\n  function BezierIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M10.6 4h2.8q0.6 0 0.6 0.6v2.8q0 0.6 -0.6 0.6h-2.8q-0.6 0 -0.6 -0.6v-2.8q0 -0.6 0.6 -0.6ZM2.6 16h2.8q0.6 0 0.6 0.6v2.8q0 0.6 -0.6 0.6h-2.8q-0.6 0 -0.6 -0.6v-2.8q0 -0.6 0.6 -0.6ZM18.6 16h2.8q0.6 0 0.6 0.6v2.8q0 0.6 -0.6 0.6h-2.8q-0.6 0 -0.6 -0.6v-2.8q0 -0.6 0.6 -0.6ZM4 16Q4 8 10 6M14 6Q20 8 20 16M3 6h7M14 6h7\"/>\n      </svg>\n    );\n  },\n);\n\nexport default BezierIcon;\n"
+    }
+  ]
+}

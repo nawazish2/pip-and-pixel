@@ -6,7 +6,7 @@ const pages = {
   library: [
     "Icon",
     "library",
-    "100 icons. Pick one to customize, copy or download.",
+    "150 icons. Pick one to customize, copy or download.",
     "#d4eaff",
     "#2553d4",
   ],

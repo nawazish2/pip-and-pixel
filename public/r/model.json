@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model",
+  "type": "registry:ui",
+  "title": "Model",
+  "description": "Model icon from Pip & Pixel (AI).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/model.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/model.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ModelIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ModelIcon = forwardRef<SVGSVGElement, ModelIconProps>(\n  function ModelIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 2L21 7V17L12 22L3 17V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ModelIcon;\n"
+    }
+  ]
+}

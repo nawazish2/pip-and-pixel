@@ -97,7 +97,7 @@ export function DocsContent() {
               <h2>Install the package</h2>
               <p>
                 Tree-shakeable ESM + TypeScript types with zero runtime
-                dependencies. Importing 3 icons never bundles all 100.
+                dependencies. Importing 3 icons never bundles all 150.
               </p>
             </div>
           </div>
@@ -240,7 +240,7 @@ export function DocsContent() {
             <div>
               <h2>Add individual components via shadcn CLI</h2>
               <p>
-                Prefer owning the TSX files in your repo? Pick any of the 100
+                Prefer owning the TSX files in your repo? Pick any of the 150
                 icons to copy its standalone zero-dependency registry command.
               </p>
             </div>
@@ -344,7 +344,7 @@ export function DocsContent() {
             <div className="card-panel">
               <h3>Agent &amp; MCP ready</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
-                Query all 100 icons from Cursor, Claude, or Antigravity via{" "}
+                Query all 150 icons from Cursor, Claude, or Antigravity via{" "}
                 <Link href="/mcp" style={{ color: "var(--blue)", fontWeight: 500 }}>
                   pip-and-pixel-mcp →
                 </Link>

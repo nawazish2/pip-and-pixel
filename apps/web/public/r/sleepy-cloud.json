@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleepy-cloud",
+  "type": "registry:ui",
+  "title": "Sleepy cloud",
+  "description": "Sleepy cloud icon from Pip & Pixel (Playful).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sleepy-cloud.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sleepy-cloud.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SleepyCloudIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SleepyCloudIcon = forwardRef<SVGSVGElement, SleepyCloudIconProps>(\n  function SleepyCloudIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M6 19C0 18 1 10 6 10C6 3 17 3 17 10C23 9 24 19 18 19ZM8 13q1 2 2 0M14 13q1 2 2 0M18 3h3l-3 3h3\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SleepyCloudIcon;\n"
+    }
+  ]
+}

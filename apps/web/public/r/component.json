@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "component",
+  "type": "registry:ui",
+  "title": "Component",
+  "description": "Component icon from Pip & Pixel (Design).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/component.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/component.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ComponentIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ComponentIcon = forwardRef<SVGSVGElement, ComponentIconProps>(\n  function ComponentIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 2l4 4-4 4-4-4ZM6 8l4 4-4 4-4-4ZM18 8l4 4-4 4-4-4ZM12 14l4 4-4 4-4-4Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ComponentIcon;\n"
+    }
+  ]
+}

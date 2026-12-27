@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brain",
+  "type": "registry:ui",
+  "title": "Brain",
+  "description": "Brain icon from Pip & Pixel (AI).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/brain.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/brain.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BrainIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const BrainIcon = forwardRef<SVGSVGElement, BrainIconProps>(\n  function BrainIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 5C11 1 5.5 2 6 6Q2 7 4 12Q1 16 6 18C6 22 11 22 12 19C13 22 18 22 18 18Q23 16 20 12Q22 7 18 6C18.5 2 13 1 12 5V19M6 6l2 2M18 6l-2 2M6 18q0-3 2-3M18 18q0-3-2-3\"/>\n      </svg>\n    );\n  },\n);\n\nexport default BrainIcon;\n"
+    }
+  ]
+}

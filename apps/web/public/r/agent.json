@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent",
+  "type": "registry:ui",
+  "title": "Agent",
+  "description": "Agent icon from Pip & Pixel (AI).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/agent.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/agent.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface AgentIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const AgentIcon = forwardRef<SVGSVGElement, AgentIconProps>(\n  function AgentIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 3Q18 3 19 9Q20 15 13 16L7 21L8 16Q3 15 3 10Q3 4 12 3ZM8 9v2M13 9v2M19 15v6M16 18h6\"/>\n      </svg>\n    );\n  },\n);\n\nexport default AgentIcon;\n"
+    }
+  ]
+}

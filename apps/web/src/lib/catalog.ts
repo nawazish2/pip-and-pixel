@@ -35,7 +35,14 @@ export function getIconComponent(
   ];
 }
 
+export function matchesIcon(icon: RegistryIcon, query: string) {
+  const text = [icon.name, icon.id, icon.category, ...icon.keywords].join(" ").toLowerCase();
+  return query.trim().toLowerCase().split(/\s+/).every(term => text.includes(term));
+}
+
+export const releaseCategories = ["AI", "Developer", "Design", "Playful"];
 export const categories = [
   "All",
-  ...Array.from(new Set(registry.icons.map((i) => i.category))),
+  "New",
+  ...Array.from(new Set(registry.icons.map((i) => i.category))).sort(),
 ];

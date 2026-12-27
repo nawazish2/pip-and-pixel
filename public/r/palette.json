@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette",
+  "type": "registry:ui",
+  "title": "Palette",
+  "description": "Palette icon from Pip & Pixel (Design).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/palette.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/palette.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PaletteIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PaletteIcon = forwardRef<SVGSVGElement, PaletteIconProps>(\n  function PaletteIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M14 3C7 1 2 7 2.5 13C3 20 11 24 13 20C14 18 10 16 13 15C15 14 21 18 21 12C21 7 18 4 14 3ZM7 11v.4M11 7v.4M16 9v.4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PaletteIcon;\n"
+    }
+  ]
+}

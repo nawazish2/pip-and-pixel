@@ -93,6 +93,10 @@ test(
     ])
       assert((await call("get_icon", args)).isError);
     assert.equal((await ok("get_icon", { id: "heart" })).variant, "static");
+    for (const [flow, id] of [["AI assistant", "tool-call"], ["design toolbar", "bezier"], ["developer", "deploy"]]) {
+      const result = await ok("suggest_flow", { flow });
+      assert(result.icons.some(icon => icon.id === id));
+    }
     const authFlow = await ok("suggest_flow", { flow: "auth form" });
     assert.equal(authFlow.flow, "auth");
     assert.ok(authFlow.statefulComponents.includes("LockStateIcon"));

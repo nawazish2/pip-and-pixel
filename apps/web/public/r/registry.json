@@ -16,6 +16,18 @@
       ]
     },
     {
+      "name": "agent",
+      "type": "registry:ui",
+      "title": "Agent",
+      "description": "Agent icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/agent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -28,6 +40,18 @@
       ]
     },
     {
+      "name": "align-left",
+      "type": "registry:ui",
+      "title": "Align left",
+      "description": "Align left icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/align-left.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aperture",
       "type": "registry:ui",
       "title": "Aperture",
@@ -35,6 +59,18 @@
       "files": [
         {
           "path": "components/icons/aperture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "type": "registry:ui",
+      "title": "API",
+      "description": "API icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/api.tsx",
           "type": "registry:ui"
         }
       ]
@@ -112,6 +148,30 @@
       ]
     },
     {
+      "name": "bezier",
+      "type": "registry:ui",
+      "title": "Bezier",
+      "description": "Bezier icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/bezier.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "binary",
+      "type": "registry:ui",
+      "title": "Binary",
+      "description": "Binary icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/binary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bookmark",
       "type": "registry:ui",
       "title": "Bookmark",
@@ -119,6 +179,78 @@
       "files": [
         {
           "path": "components/icons/bookmark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bot",
+      "type": "registry:ui",
+      "title": "Bot",
+      "description": "Bot icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/bot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "braces",
+      "type": "registry:ui",
+      "title": "Braces",
+      "description": "Braces icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/braces.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "brain",
+      "type": "registry:ui",
+      "title": "Brain",
+      "description": "Brain icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/brain.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breakpoint",
+      "type": "registry:ui",
+      "title": "Breakpoint",
+      "description": "Breakpoint icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/breakpoint.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "brush",
+      "type": "registry:ui",
+      "title": "Brush",
+      "description": "Brush icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/brush.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bug",
+      "type": "registry:ui",
+      "title": "Bug",
+      "description": "Bug icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/bug.tsx",
           "type": "registry:ui"
         }
       ]
@@ -292,6 +424,18 @@
       ]
     },
     {
+      "name": "commit",
+      "type": "registry:ui",
+      "title": "Commit",
+      "description": "Commit icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/commit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "compass",
       "type": "registry:ui",
       "title": "Compass",
@@ -299,6 +443,42 @@
       "files": [
         {
           "path": "components/icons/compass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "component",
+      "type": "registry:ui",
+      "title": "Component",
+      "description": "Component icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/component.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context",
+      "type": "registry:ui",
+      "title": "Context",
+      "description": "Context icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/context.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contrast",
+      "type": "registry:ui",
+      "title": "Contrast",
+      "description": "Contrast icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/contrast.tsx",
           "type": "registry:ui"
         }
       ]
@@ -328,6 +508,18 @@
       ]
     },
     {
+      "name": "crop",
+      "type": "registry:ui",
+      "title": "Crop",
+      "description": "Crop icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/crop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "database",
       "type": "registry:ui",
       "title": "Database",
@@ -335,6 +527,30 @@
       "files": [
         {
           "path": "components/icons/database.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dependency",
+      "type": "registry:ui",
+      "title": "Dependency",
+      "description": "Dependency icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/dependency.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "type": "registry:ui",
+      "title": "Deploy",
+      "description": "Deploy icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/deploy.tsx",
           "type": "registry:ui"
         }
       ]
@@ -400,6 +616,18 @@
       ]
     },
     {
+      "name": "embeddings",
+      "type": "registry:ui",
+      "title": "Embeddings",
+      "description": "Embeddings icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/embeddings.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "external-link",
       "type": "registry:ui",
       "title": "External link",
@@ -431,6 +659,18 @@
       "files": [
         {
           "path": "components/icons/eye-off.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eyedropper",
+      "type": "registry:ui",
+      "title": "Eyedropper",
+      "description": "Eyedropper icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/eyedropper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -472,6 +712,42 @@
       ]
     },
     {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "Frame icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "friendly-ghost",
+      "type": "registry:ui",
+      "title": "Friendly ghost",
+      "description": "Friendly ghost icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/friendly-ghost.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generate",
+      "type": "registry:ui",
+      "title": "Generate",
+      "description": "Generate icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/generate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gift",
       "type": "registry:ui",
       "title": "Gift",
@@ -496,6 +772,18 @@
       ]
     },
     {
+      "name": "git-merge",
+      "type": "registry:ui",
+      "title": "Git merge",
+      "description": "Git merge icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/git-merge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "globe",
       "type": "registry:ui",
       "title": "Globe",
@@ -515,6 +803,30 @@
       "files": [
         {
           "path": "components/icons/grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "guardrails",
+      "type": "registry:ui",
+      "title": "Guardrails",
+      "description": "Guardrails icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/guardrails.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "happy-folder",
+      "type": "registry:ui",
+      "title": "Happy folder",
+      "description": "Happy folder icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/happy-folder.tsx",
           "type": "registry:ui"
         }
       ]
@@ -664,6 +976,30 @@
       ]
     },
     {
+      "name": "logs",
+      "type": "registry:ui",
+      "title": "Logs",
+      "description": "Logs icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/logs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lucky-clover",
+      "type": "registry:ui",
+      "title": "Lucky clover",
+      "description": "Lucky clover icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/lucky-clover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mail",
       "type": "registry:ui",
       "title": "Mail",
@@ -695,6 +1031,18 @@
       "files": [
         {
           "path": "components/icons/maximize.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "memory",
+      "type": "registry:ui",
+      "title": "Memory",
+      "description": "Memory icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/memory.tsx",
           "type": "registry:ui"
         }
       ]
@@ -743,6 +1091,18 @@
       "files": [
         {
           "path": "components/icons/minus.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "type": "registry:ui",
+      "title": "Model",
+      "description": "Model icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/model.tsx",
           "type": "registry:ui"
         }
       ]
@@ -820,6 +1180,30 @@
       ]
     },
     {
+      "name": "palette",
+      "type": "registry:ui",
+      "title": "Palette",
+      "description": "Palette icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-boat",
+      "type": "registry:ui",
+      "title": "Paper boat",
+      "description": "Paper boat icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/paper-boat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "paperclip",
       "type": "registry:ui",
       "title": "Paperclip",
@@ -827,6 +1211,18 @@
       "files": [
         {
           "path": "components/icons/paperclip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "party-hat",
+      "type": "registry:ui",
+      "title": "Party hat",
+      "description": "Party hat icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/party-hat.tsx",
           "type": "registry:ui"
         }
       ]
@@ -916,6 +1312,42 @@
       ]
     },
     {
+      "name": "prompt",
+      "type": "registry:ui",
+      "title": "Prompt",
+      "description": "Prompt icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-request",
+      "type": "registry:ui",
+      "title": "Pull request",
+      "description": "Pull request icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/pull-request.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "Reasoning icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "receipt",
       "type": "registry:ui",
       "title": "Receipt",
@@ -947,6 +1379,42 @@
       "files": [
         {
           "path": "components/icons/refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "regex",
+      "type": "registry:ui",
+      "title": "Regex",
+      "description": "Regex icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/regex.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rollback",
+      "type": "registry:ui",
+      "title": "Rollback",
+      "description": "Rollback icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/rollback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ruler",
+      "type": "registry:ui",
+      "title": "Ruler",
+      "description": "Ruler icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/ruler.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1024,6 +1492,18 @@
       ]
     },
     {
+      "name": "sleepy-cloud",
+      "type": "registry:ui",
+      "title": "Sleepy cloud",
+      "description": "Sleepy cloud icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/sleepy-cloud.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sliders",
       "type": "registry:ui",
       "title": "Sliders",
@@ -1084,6 +1564,18 @@
       ]
     },
     {
+      "name": "sunny-side",
+      "type": "registry:ui",
+      "title": "Sunny side",
+      "description": "Sunny side icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/sunny-side.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
@@ -1108,6 +1600,18 @@
       ]
     },
     {
+      "name": "test-tube",
+      "type": "registry:ui",
+      "title": "Test tube",
+      "description": "Test tube icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/test-tube.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "thumbs-up",
       "type": "registry:ui",
       "title": "Thumbs up",
@@ -1120,6 +1624,42 @@
       ]
     },
     {
+      "name": "tiny-rocket",
+      "type": "registry:ui",
+      "title": "Tiny rocket",
+      "description": "Tiny rocket icon from Pip & Pixel (Playful).",
+      "files": [
+        {
+          "path": "components/icons/tiny-rocket.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "type": "registry:ui",
+      "title": "Tokens",
+      "description": "Tokens icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/tokens.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "Tool call icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trash",
       "type": "registry:ui",
       "title": "Trash",
@@ -1127,6 +1667,18 @@
       "files": [
         {
           "path": "components/icons/trash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Typography icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/typography.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1180,6 +1732,30 @@
       ]
     },
     {
+      "name": "vector",
+      "type": "registry:ui",
+      "title": "Vector",
+      "description": "Vector icon from Pip & Pixel (Design).",
+      "files": [
+        {
+          "path": "components/icons/vector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice",
+      "type": "registry:ui",
+      "title": "Voice",
+      "description": "Voice icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/voice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "volume",
       "type": "registry:ui",
       "title": "Volume",
@@ -1199,6 +1775,30 @@
       "files": [
         {
           "path": "components/icons/volume-off.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "webhook",
+      "type": "registry:ui",
+      "title": "Webhook",
+      "description": "Webhook icon from Pip & Pixel (Developer).",
+      "files": [
+        {
+          "path": "components/icons/webhook.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "type": "registry:ui",
+      "title": "Workflow",
+      "description": "Workflow icon from Pip & Pixel (AI).",
+      "files": [
+        {
+          "path": "components/icons/workflow.tsx",
           "type": "registry:ui"
         }
       ]

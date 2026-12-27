@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning",
+  "type": "registry:ui",
+  "title": "Reasoning",
+  "description": "Reasoning icon from Pip & Pixel (AI).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/reasoning.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/reasoning.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ReasoningIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ReasoningIcon = forwardRef<SVGSVGElement, ReasoningIconProps>(\n  function ReasoningIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M9 16C9 13 5 13 5 9a7 7 0 0 1 14 0c0 4-4 4-4 7H9ZM10 20.5h4M12 16v-5L9.5 9M12 11l2.5-2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ReasoningIcon;\n"
+    }
+  ]
+}

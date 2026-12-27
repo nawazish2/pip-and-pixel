@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tiny-rocket",
+  "type": "registry:ui",
+  "title": "Tiny rocket",
+  "description": "Tiny rocket icon from Pip & Pixel (Playful).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/tiny-rocket.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/tiny-rocket.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TinyRocketIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const TinyRocketIcon = forwardRef<SVGSVGElement, TinyRocketIconProps>(\n  function TinyRocketIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M6 13Q10 3 21 3Q21 14 11 18ZM8 10Q4 9 2 15L7 14M14 16Q15 20 9 22L10 17M6 18l-3 3M13.4 9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0\"/>\n      </svg>\n    );\n  },\n);\n\nexport default TinyRocketIcon;\n"
+    }
+  ]
+}

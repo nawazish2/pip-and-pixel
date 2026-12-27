@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "git-merge",
+  "type": "registry:ui",
+  "title": "Git merge",
+  "description": "Git merge icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/git-merge.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/git-merge.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface GitMergeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const GitMergeIcon = forwardRef<SVGSVGElement, GitMergeIconProps>(\n  function GitMergeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 4.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 19.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 6.5v11M6 7Q7 14 16 14\"/>\n      </svg>\n    );\n  },\n);\n\nexport default GitMergeIcon;\n"
+    }
+  ]
+}

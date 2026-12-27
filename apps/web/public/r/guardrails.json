@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "guardrails",
+  "type": "registry:ui",
+  "title": "Guardrails",
+  "description": "Guardrails icon from Pip & Pixel (AI).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/guardrails.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/guardrails.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface GuardrailsIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const GuardrailsIcon = forwardRef<SVGSVGElement, GuardrailsIconProps>(\n  function GuardrailsIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 2Q16 5 20 5V11Q20 18 12 22Q4 18 4 11V5Q8 5 12 2ZM8.5 11.5l2.5 2.5 5-5\"/>\n      </svg>\n    );\n  },\n);\n\nexport default GuardrailsIcon;\n"
+    }
+  ]
+}

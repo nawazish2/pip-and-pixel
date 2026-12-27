@@ -913,3 +913,31 @@ dialog .desk-controls {
     color: var(--blue);
   }
 }
+
+.new-icons-link {
+  display: inline-block;
+  margin-top: 6px;
+  font: 560 0.875rem var(--sans);
+  color: var(--blue);
+}
+@media (min-width: 1200px) {
+  .library-filters .filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .library-filters .filters button {
+    padding-inline: 7px;
+  }
+  .library-filters .grid-meta {
+    margin: 6px 4px 0 auto;
+  }
+}
+@media (max-width: 1199px) {
+  .library-filters .filters {display: none}
+  .library-filters select {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+}

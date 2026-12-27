@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sunny-side",
+  "type": "registry:ui",
+  "title": "Sunny side",
+  "description": "Sunny side icon from Pip & Pixel (Playful).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sunny-side.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sunny-side.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SunnySideIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SunnySideIcon = forwardRef<SVGSVGElement, SunnySideIconProps>(\n  function SunnySideIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 8C5 1 16 1 17 6C18 9 23 9 21 15C20 21 15 18 12 20C6 24 0 17 3 13Q5 11 5 8ZM8.100000000000001 12a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SunnySideIcon;\n"
+    }
+  ]
+}

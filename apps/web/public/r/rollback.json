@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rollback",
+  "type": "registry:ui",
+  "title": "Rollback",
+  "description": "Rollback icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/rollback.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/rollback.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface RollbackIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const RollbackIcon = forwardRef<SVGSVGElement, RollbackIconProps>(\n  function RollbackIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7M12 8v5l3 2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default RollbackIcon;\n"
+    }
+  ]
+}

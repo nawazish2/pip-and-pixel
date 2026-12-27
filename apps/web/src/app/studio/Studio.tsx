@@ -12,7 +12,7 @@ import {
   Sliders,
   ArrowRight,
 } from "pip-and-pixel";
-import { registry, getIconComponent, toPascal } from "@/lib/catalog";
+import { registry, matchesIcon, getIconComponent, toPascal } from "@/lib/catalog";
 import { CopyButton } from "@/components/CopyButton";
 import { useCollection } from "@/components/Collection";
 import {
@@ -126,10 +126,7 @@ function Workbench({ drawings }: Props) {
           : filter === "Color"
             ? fillable.includes(i.id)
             : !!i.motion)) &&
-      [i.name, i.id, ...i.keywords, i.category]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.toLowerCase().trim()),
+      matchesIcon(i, query),
   );
   function edit(patch: Partial<Settings>) {
     set({ ...s, ...patch });

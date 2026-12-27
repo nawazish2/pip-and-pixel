@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "test-tube",
+  "type": "registry:ui",
+  "title": "Test tube",
+  "description": "Test tube icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/test-tube.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/test-tube.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TestTubeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const TestTubeIcon = forwardRef<SVGSVGElement, TestTubeIconProps>(\n  function TestTubeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M11 3l10 5M13 4L4 16a3.5 3.5 0 0 0 6 4L19 7M8.5 10l6 3M14 8l-2-1\"/>\n      </svg>\n    );\n  },\n);\n\nexport default TestTubeIcon;\n"
+    }
+  ]
+}

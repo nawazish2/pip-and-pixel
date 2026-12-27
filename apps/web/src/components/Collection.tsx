@@ -28,7 +28,7 @@ export function useCollection() {
       [kind]:
         kind === "saved" && shelf.saved.includes(id)
           ? rest
-          : [id, ...rest].slice(0, kind === "recent" ? 20 : 100),
+          : [id, ...rest].slice(0, kind === "recent" ? 20 : undefined),
     };
     set(next);
     try {

@@ -22,6 +22,7 @@ Add to your MCP client configuration:
 - `search_icons` — filter icons by keyword, category, or animated capability.
 - `inspect_icon` — read exact ID, viewBox, source paths, and motion metadata.
 - `get_icon` — retrieve static or animated SVG tuned to custom `size`, `stroke`, and `color`.
+- `suggest_flow` — suggest icons and stateful React components for a UI flow.
 
 ## License
 

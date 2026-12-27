@@ -50,7 +50,7 @@ export default function HomePage() {
             Big <em>personality.</em>
           </h1>
           <p>
-            100 hand-drawn SVG icons with playful motion and ready-to-use React components.
+            {registry.icons.length} hand-drawn SVG icons with playful motion and ready-to-use React components.
           </p>
           <div className="hero-cta">
             <Link href="/icons" className="btn-primary">
@@ -68,6 +68,7 @@ export default function HomePage() {
           <div className="section-row">
             <div>
               <h2>Icon playground</h2>
+              <Link className="new-icons-link" href="/icons?category=New">Explore 50 new icons →</Link>
             </div>
             <Link href="/icons" className="btn-outline">
               Browse all {registry.icons.length} →

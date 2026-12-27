@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Sun, Moon, ArrowRight, Sliders, Copy } from "pip-and-pixel";
-import { registry, getIconComponent } from "@/lib/catalog";
+import { registry, matchesIcon, getIconComponent } from "@/lib/catalog";
 import { useCollection } from "./Collection";
 
 export function Commands() {
@@ -71,10 +71,7 @@ export function Commands() {
   const icons = registry.icons
     .filter((i) =>
       term
-        ? [i.name, i.id, i.category, ...i.keywords]
-            .join(" ")
-            .toLowerCase()
-            .includes(term)
+        ? matchesIcon(i, term)
         : shelf.recent.includes(i.id),
     )
     .sort((a, b) =>
@@ -83,7 +80,7 @@ export function Commands() {
           Number(a.name.toLowerCase().startsWith(term))
         : shelf.recent.indexOf(a.id) - shelf.recent.indexOf(b.id),
     )
-    .slice(0, term ? 100 : 4)
+    .slice(0, term ? undefined : 4)
     .map((i) => ({
       title: i.name,
       group: term ? "Icon" : "Recent",

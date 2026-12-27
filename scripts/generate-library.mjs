@@ -54,7 +54,7 @@ const reactPkg = {
   name: "pip-and-pixel",
   version: pkg.version,
   description:
-    "Pip & Pixel icon library for React. 100 handcrafted 24x24 SVGs, 30 pure-CSS animations, and 16 stateful icons with PipProvider defaults.",
+    `Pip & Pixel icon library for React. ${registry.icons.length} handcrafted 24x24 SVGs, 30 pure-CSS animations, and 16 stateful icons with PipProvider defaults.`,
   license: "MIT",
   homepage: "https://pip-and-pixel.vercel.app",
   repository: {
@@ -1075,7 +1075,15 @@ if (existsSync("apps/web")) {
   rmSync(join(webPublic, "r"), { recursive: true, force: true });
   cpSync(shadcnDir, join(webPublic, "r"), { recursive: true });
   cpSync("registry.json", join(webPublic, "registry.json"));
+  // Expose the exact SVG paths advertised by registry.json and llms.txt.
+  for (const dir of ["Icons", "Motion"]) {
+    cpSync(dir, join(webPublic, dir), { recursive: true });
+  }
   cpSync("llms.txt", join(webPublic, "llms.txt"));
+}
+
+for (const folder of [reactDir, "packages/mcp"]) {
+  if (existsSync(folder)) cpSync("LICENSE", join(folder, "LICENSE"));
 }
 
 // 7. Sync self-contained assets into packages/mcp so `npx -y pip-and-pixel-mcp` works standalone

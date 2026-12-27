@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "api",
+  "type": "registry:ui",
+  "title": "API",
+  "description": "API icon from Pip & Pixel (Developer).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/api.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/api.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface APIIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const APIIcon = forwardRef<SVGSVGElement, APIIconProps>(\n  function APIIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default APIIcon;\n"
+    }
+  ]
+}
