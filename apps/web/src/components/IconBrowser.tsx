@@ -38,9 +38,15 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
       if ([...categories, "Saved", "Recent"].includes(data.category))
         setCategory(data.category);
       setPreset(PRESETS.find((p) => p.id === data.preset) || PRESETS[0]);
-      setDarkPreview(data.dark === true);
+      setDarkPreview(
+        data.dark ?? document.documentElement.hasAttribute("data-dark"),
+      );
     } catch {}
     setReady(true);
+    const sync = () =>
+      setDarkPreview(document.documentElement.hasAttribute("data-dark"));
+    window.addEventListener("pip-mode-change", sync);
+    return () => window.removeEventListener("pip-mode-change", sync);
   }, []);
   useEffect(() => {
     if (ready)

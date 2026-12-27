@@ -4,8 +4,10 @@ import { Download } from "pip-and-pixel";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/SiteNav";
 import { CampfireFooter } from "@/components/CampfireFooter";
+import { Commands } from "@/components/Commands";
 import "./globals.css";
 import "./workshop.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
@@ -21,8 +23,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("pip-mode")==="dark")document.documentElement.setAttribute("data-dark","")}catch{}`,
+          }}
+        />
         <link
           rel="preload"
           href="/fonts/dm-sans-latin-wght-normal.woff2"
@@ -40,6 +47,7 @@ export default function RootLayout({
             </Link>
             <SiteNav />
             <div className="header-actions">
+              <Commands />
               <Link href="/docs" className="btn-primary">
                 <Download size={15} />
                 Install

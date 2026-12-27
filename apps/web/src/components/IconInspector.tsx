@@ -295,6 +295,12 @@ export function IconInspector({
         </div>
 
         <div className="export-row">
+          <Link
+            href={`/studio?icon=${icon.id}&size=${size}&stroke=${stroke}&ink=${color.slice(1)}&animated=${Number(animated)}`}
+            className="btn-primary"
+          >
+            Open Studio
+          </Link>
           <CopyButton value={svg} label="Copy SVG" />
           <a
             href={file}
