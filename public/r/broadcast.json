@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "broadcast",
+  "type": "registry:ui",
+  "title": "Broadcast",
+  "description": "Broadcast icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/broadcast.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/broadcast.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BroadcastIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const BroadcastIcon = forwardRef<SVGSVGElement, BroadcastIconProps>(\n  function BroadcastIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Broadcast0{0%{opacity:1}15%{opacity:.12}38%{opacity:1}}.pipPixel_Broadcast0{transform-origin:12px 12px;animation:pipPixel_Broadcast0 1.25s ease-in-out}@keyframes pipPixel_Broadcast1{12%{opacity:1}27%{opacity:.12}50%{opacity:1}}.pipPixel_Broadcast1{transform-origin:12px 12px;animation:pipPixel_Broadcast1 1.25s ease-in-out}@keyframes pipPixel_Broadcast2{24%{opacity:1}39%{opacity:.12}62%{opacity:1}}.pipPixel_Broadcast2{transform-origin:12px 12px;animation:pipPixel_Broadcast2 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Broadcast0\" d=\"M10.5 12a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0\"/><path className=\"pipPixel_Broadcast1\" d=\"M8 8q-4 4 0 8\"/><path className=\"pipPixel_Broadcast1\" d=\"M16 8q4 4 0 8\"/><path className=\"pipPixel_Broadcast2\" d=\"M5 5q-6 7 0 14\"/><path className=\"pipPixel_Broadcast2\" d=\"M19 5q6 7 0 14\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M10.5 12a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0M8 8q-4 4 0 8M16 8q4 4 0 8M5 5q-6 7 0 14M19 5q6 7 0 14\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default BroadcastIcon;\n"
+    }
+  ]
+}

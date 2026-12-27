@@ -29,7 +29,7 @@ const icons = catalog
       svg: svg(path),
       motion: animation
         ? {
-            svg: svg("Motion/" + name.toLowerCase() + ".svg"),
+            svg: svg("Motion/" + id + ".svg"),
             description: animation[1],
           }
         : null,

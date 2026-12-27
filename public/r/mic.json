@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mic",
+  "type": "registry:ui",
+  "title": "Mic",
+  "description": "Mic icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/mic.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/mic.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MicIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const MicIcon = forwardRef<SVGSVGElement, MicIconProps>(\n  function MicIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Mic0{24%{transform:scaleY(.7)}46%{transform:scaleY(1.04)}67%{transform:scaleY(.91)}}.pipPixel_Mic0{transform-origin:12px 15px;animation:pipPixel_Mic0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Mic0\" d=\"M12 2h0q3 0 3 3v7q0 3 -3 3h0q-3 0 -3 -3v-7q0 -3 3 -3Z\"/><path d=\"M5 11a7 7 0 0 0 14 0\"/><path d=\"M12 18v4\"/><path d=\"M9 22h6\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M12 2h0q3 0 3 3v7q0 3 -3 3h0q-3 0 -3 -3v-7q0 -3 3 -3ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default MicIcon;\n"
+    }
+  ]
+}

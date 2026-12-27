@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bicycle",
+  "type": "registry:ui",
+  "title": "Bicycle",
+  "description": "Bicycle icon from Pip & Pixel (Travel).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bicycle.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bicycle.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BicycleIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const BicycleIcon = forwardRef<SVGSVGElement, BicycleIconProps>(\n  function BicycleIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M1.5 16a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0M15.5 16a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0M5 16l3-8 4 8H5M12 16l5-8H8M19 16L16 4h-3M6 5h3\"/>\n      </svg>\n    );\n  },\n);\n\nexport default BicycleIcon;\n"
+    }
+  ]
+}

@@ -118,5 +118,185 @@
   "Key": [
     "#ffedb8",
     "The key twists gently around its bow as if turning a tumbler."
+  ],
+  "Bot": [
+    "#ffe7aa",
+    "The antenna twitches. A quick blink, then a glance to the right."
+  ],
+  "Happy folder": [
+    "#d3f3df",
+    "The tab pops up, the eyes blink and the smile stretches."
+  ],
+  "Tiny rocket": [
+    "#ffded9",
+    "A short recoil, a flicker of exhaust and a diagonal lift."
+  ],
+  "Sleepy cloud": [
+    "#dce8ff",
+    "One slow breath sends a little Z drifting upward."
+  ],
+  "Timer": [
+    "#ebe1ff",
+    "The hand sweeps one lap and stops on the tick."
+  ],
+  "Hourglass": [
+    "#ffe7aa",
+    "The glass tips over and the sand settles."
+  ],
+  "Clipboard": [
+    "#d3f3df",
+    "The clip lifts and two lines appear."
+  ],
+  "Checklist": [
+    "#ffded9",
+    "Two tasks tick off in sequence."
+  ],
+  "Target": [
+    "#dce8ff",
+    "The arrow pulls back and lands in the centre."
+  ],
+  "Notebook": [
+    "#ebe1ff",
+    "The three binding rings lift in sequence."
+  ],
+  "Sticky note": [
+    "#ffe7aa",
+    "The folded corner rolls inward and springs back."
+  ],
+  "Archive": [
+    "#d3f3df",
+    "The lid lifts and drops back onto the box."
+  ],
+  "Kanban": [
+    "#ffded9",
+    "The columns rise from left to right."
+  ],
+  "Bar chart": [
+    "#dce8ff",
+    "The bars grow from the baseline in three beats."
+  ],
+  "Flag": [
+    "#ebe1ff",
+    "The fabric ripples away from the pole."
+  ],
+  "Briefcase": [
+    "#ffe7aa",
+    "The case swings gently from its handle."
+  ],
+  "Calendar check": [
+    "#d3f3df",
+    "The check draws itself under the date line."
+  ],
+  "Pie chart": [
+    "#ffded9",
+    "A slice slides out and clicks back into place."
+  ],
+  "Typing": [
+    "#dce8ff",
+    "Three dots bounce in a travelling wave."
+  ],
+  "Phone": [
+    "#ebe1ff",
+    "Two quick rings rock the receiver."
+  ],
+  "Video": [
+    "#ffe7aa",
+    "The lens folds in and opens again."
+  ],
+  "Megaphone": [
+    "#d3f3df",
+    "The sound wave pulses twice."
+  ],
+  "Mail open": [
+    "#ffded9",
+    "The envelope rises with a small bounce."
+  ],
+  "Mic": [
+    "#dce8ff",
+    "The capsule dips into its stand."
+  ],
+  "Broadcast": [
+    "#ebe1ff",
+    "Signal travels out from the centre."
+  ],
+  "At sign": [
+    "#ffe7aa",
+    "The outer loop traces around the centre."
+  ],
+  "Reply": [
+    "#d3f3df",
+    "The arrow leans back and darts left."
+  ],
+  "Wifi": [
+    "#ffded9",
+    "The connection rebuilds one arc at a time."
+  ],
+  "Airplane": [
+    "#dce8ff",
+    "The wings bank as the nose lifts."
+  ],
+  "Train": [
+    "#ebe1ff",
+    "The carriage sways on the rails."
+  ],
+  "Suitcase": [
+    "#ffe7aa",
+    "The telescoping handle slides into the case."
+  ],
+  "Ticket": [
+    "#d3f3df",
+    "The perforation blinks from top to bottom."
+  ],
+  "Route": [
+    "#ffded9",
+    "The path winds from departure to arrival."
+  ],
+  "Sailboat": [
+    "#dce8ff",
+    "The hull rocks on a gentle swell."
+  ],
+  "Tent": [
+    "#ebe1ff",
+    "The entrance opens wider."
+  ],
+  "Car": [
+    "#ffe7aa",
+    "The headlights flash twice."
+  ],
+  "Signpost": [
+    "#d3f3df",
+    "The two boards swing in opposite directions."
+  ],
+  "Umbrella": [
+    "#ffded9",
+    "The canopy folds partway and springs open."
+  ],
+  "Cake": [
+    "#dce8ff",
+    "A candle flame flickers in a draft."
+  ],
+  "Tea": [
+    "#ebe1ff",
+    "The tea bag swings beneath the rim."
+  ],
+  "Book": [
+    "#ffe7aa",
+    "The pages draw together around the spine."
+  ],
+  "Lightbulb": [
+    "#d3f3df",
+    "The filament flickers on."
+  ],
+  "Watch": [
+    "#ffded9",
+    "The hands turn around the centre pin."
+  ],
+  "Flower": [
+    "#dce8ff",
+    "The petals turn towards the light."
+  ],
+  "Rainbow": [
+    "#ebe1ff",
+    "Three arches sweep across the sky."
   ]
 }

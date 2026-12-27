@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watch",
+  "type": "registry:ui",
+  "title": "Watch",
+  "description": "Watch icon from Pip & Pixel (Everyday, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/watch.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/watch.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface WatchIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const WatchIcon = forwardRef<SVGSVGElement, WatchIconProps>(\n  function WatchIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Watch0{82%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}.pipPixel_Watch0{transform-origin:12px 12px;animation:pipPixel_Watch0 1.25s ease-in-out}}\"}</style><path d=\"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/><path d=\"M7 7l1-5h8l1 5\"/><path d=\"M7 17l1 5h8l1-5\"/><path className=\"pipPixel_Watch0\" d=\"M12 9v3l2 1\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M7 7l1-5h8l1 5M7 17l1 5h8l1-5M12 9v3l2 1\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default WatchIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tent",
+  "type": "registry:ui",
+  "title": "Tent",
+  "description": "Tent icon from Pip & Pixel (Travel, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/tent.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/tent.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TentIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const TentIcon = forwardRef<SVGSVGElement, TentIconProps>(\n  function TentIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Tent0{45%{transform:scaleX(1.44)}72%{transform:scaleX(.95)}}.pipPixel_Tent0{transform-origin:12px 20px;animation:pipPixel_Tent0 1.25s ease-in-out}}\"}</style><path d=\"M3 20L14 3\"/><path d=\"M21 20L10 3\"/><path d=\"M2 20H22\"/><path className=\"pipPixel_Tent0\" d=\"M8 20L12 13L16 20\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 20L14 3M21 20L10 3M2 20H22M8 20L12 13L16 20\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default TentIcon;\n"
+    }
+  ]
+}

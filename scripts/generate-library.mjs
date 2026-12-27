@@ -54,7 +54,7 @@ const reactPkg = {
   name: "pip-and-pixel",
   version: pkg.version,
   description:
-    `Pip & Pixel icon library for React. ${registry.icons.length} handcrafted 24x24 SVGs, 30 pure-CSS animations, and 16 stateful icons with PipProvider defaults.`,
+    `Pip & Pixel icon library for React. ${registry.icons.length} handcrafted 24x24 SVGs, ${registry.icons.filter((icon) => icon.motion).length} pure-CSS animations, and 16 stateful icons with PipProvider defaults.`,
   license: "MIT",
   homepage: "https://pip-and-pixel.vercel.app",
   repository: {

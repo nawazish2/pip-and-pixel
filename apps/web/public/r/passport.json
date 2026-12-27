@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "passport",
+  "type": "registry:ui",
+  "title": "Passport",
+  "description": "Passport icon from Pip & Pixel (Travel).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/passport.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/passport.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PassportIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PassportIcon = forwardRef<SVGSVGElement, PassportIconProps>(\n  function PassportIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M7 2h10q3 0 3 3v14q0 3 -3 3h-10q-3 0 -3 -3v-14q0 -3 3 -3ZM8 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M8 10h8M12 6v8M9 18h6\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PassportIcon;\n"
+    }
+  ]
+}

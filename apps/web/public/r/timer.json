@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timer",
+  "type": "registry:ui",
+  "title": "Timer",
+  "description": "Timer icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/timer.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/timer.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TimerIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const TimerIcon = forwardRef<SVGSVGElement, TimerIconProps>(\n  function TimerIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Timer0{76%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}.pipPixel_Timer0{transform-origin:12px 13.5px;animation:pipPixel_Timer0 1.25s ease-in-out}}\"}</style><path d=\"M4 13.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0\"/><path d=\"M10 2h4\"/><path d=\"M12 2v3\"/><path className=\"pipPixel_Timer0\" d=\"M18 7l2-2\"/><path d=\"M12 13.5l3-3\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M4 13.5a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M10 2h4M12 2v3M18 7l2-2M12 13.5l3-3\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default TimerIcon;\n"
+    }
+  ]
+}

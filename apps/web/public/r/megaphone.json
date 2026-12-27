@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "megaphone",
+  "type": "registry:ui",
+  "title": "Megaphone",
+  "description": "Megaphone icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/megaphone.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/megaphone.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MegaphoneIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const MegaphoneIcon = forwardRef<SVGSVGElement, MegaphoneIconProps>(\n  function MegaphoneIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Megaphone0{18%{opacity:0}35%{transform:scale(1,1.45)}57%{opacity:0}76%{transform:scale(1,1.25)}}.pipPixel_Megaphone0{transform-origin:20px 11px;animation:pipPixel_Megaphone0 1.25s ease-in-out}}\"}</style><path d=\"M5 15Q2 15 2 11T5 7Q12 7 17 3V19Q12 15 5 15Z\"/><path d=\"M6 15l2 6h3l-1-5\"/><path className=\"pipPixel_Megaphone0\" d=\"M20 8q3 3 0 6\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 15Q2 15 2 11T5 7Q12 7 17 3V19Q12 15 5 15ZM6 15l2 6h3l-1-5M20 8q3 3 0 6\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default MegaphoneIcon;\n"
+    }
+  ]
+}

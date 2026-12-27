@@ -6,14 +6,14 @@ const pages = {
   library: [
     "Icon",
     "library",
-    "150 icons. Pick one to customize, copy or download.",
+    "200 icons. Pick one to customize, copy or download.",
     "#d4eaff",
     "#2553d4",
   ],
   motion: [
     "Motion",
     "gallery",
-    "30 animated icons. Replay a drawing or try the whole set.",
+    "75 animated icons. Replay a drawing or try the whole set.",
     "#e5dfff",
     "#6245b1",
   ],

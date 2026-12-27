@@ -3,18 +3,28 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Moon, Sun } from "pip-and-pixel";
-import { registry, getIconComponent, toPascal } from "@/lib/catalog";
+import { registry, getIconComponent, matchesIcon, toPascal, releaseCategories } from "@/lib/catalog";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
 const TINTS = ["#dcecff", "#ffe3e1", "#ffedb8", "#e7e1ff", "#ddf2dd", "#ffe6cf"];
 
+const featured = ["bot", "tiny-rocket", "happy-folder", "sleepy-cloud"];
+const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
+const motions = registry.icons.filter((i) => i.motion).sort((a, b) => rank(a.id) - rank(b.id));
+const latest = motions.filter((i) => featured.includes(i.id) || releaseCategories.includes(i.category));
+
 export default function MotionPage() {
-  const animated = registry.icons.filter((i) => i.motion);
+  const [query, setQuery] = useState("");
+  const [newOnly, setNewOnly] = useState(false);
+  const animated = (newOnly ? latest : motions).filter((icon) => matchesIcon(icon, query));
   const [playAll, setPlayAll] = useState(0);
   const [runs, setRuns] = useState<Record<string, number>>({});
   const [hoverMode, setHoverMode] = useState(false);
   const [darkPreview, setDarkPreview] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const replay = (id: string) =>
+    setRuns((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
 
   const copyJsx = async (id: string, name: string) => {
     const comp = toPascal(name);
@@ -36,15 +46,28 @@ export default function MotionPage() {
               <button
                 type="button"
                 className="btn-primary"
+                disabled={!animated.length}
                 onClick={() => setPlayAll((n) => n + 1)}
               >
-                ↻ Play all {animated.length}
+                ↻ Play {animated.length}
+              </button>
+              <button
+                type="button"
+                className="btn-outline"
+                aria-pressed={newOnly}
+                onClick={() => setNewOnly((v) => !v)}
+              >
+                {newOnly ? "Show all" : `New (${latest.length})`}
               </button>
               <button
                 type="button"
                 className="btn-outline"
                 aria-pressed={hoverMode}
-                onClick={() => setHoverMode((v) => !v)}
+                onClick={() => {
+                  setPlayAll(0);
+                  setRuns({});
+                  setHoverMode((v) => !v);
+                }}
               >
                 Trigger: {hoverMode ? "hover" : "mount"}
               </button>
@@ -58,48 +81,47 @@ export default function MotionPage() {
                 {darkPreview ? "Light" : "Dark"}
               </button>
             </div>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "0.75rem", color: "var(--muted)" }}>
-              {'<Heart animated trigger="hover" />'}
-            </span>
+            <input
+              type="search"
+              className="motion-search"
+              aria-label="Search animations"
+              placeholder="Search animations…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
           </div>
-
+          {!animated.length && <p role="status">No matching animations. Try another keyword or filter.</p>}
           <div className="motion-grid">
-            {animated.map((icon, idx) => {
+            {animated.map((icon) => {
               const Icon = getIconComponent(icon.name);
               const runKey = `${playAll}-${runs[icon.id] ?? 0}-${hoverMode}`;
               return (
                 <div key={icon.id} className="motion-tile-card">
-                  <div
+                  <button
+                    type="button"
                     className="motion-tile-stage"
+                    aria-label={`Replay ${icon.name}`}
+                    title={icon.motion?.description}
+                    onPointerEnter={(event) => {
+                      if (hoverMode && event.pointerType === "mouse") replay(icon.id);
+                    }}
+                    onClick={() => replay(icon.id)}
                     style={{
                       backgroundColor: darkPreview
                         ? "#0f172a"
-                        : TINTS[idx % TINTS.length],
+                        : TINTS[motions.indexOf(icon) % TINTS.length],
                       color: darkPreview ? "#f8fafc" : "var(--ink)",
                     }}
                   >
                     <Icon
                       key={runKey}
-                      size={40}
+                      size={featured.includes(icon.id) ? 52 : 40}
                       color={darkPreview ? "#f8fafc" : "#0f172a"}
-                      animated
-                      trigger={hoverMode ? "hover" : "mount"}
+                      animated={!hoverMode || playAll > 0 || !!runs[icon.id]}
+                      trigger="mount"
                     />
-                    <button
-                      type="button"
-                      className="replay-btn"
-                      style={{ position: "absolute", right: 8, bottom: 8 }}
-                      aria-label={`Replay ${icon.name}`}
-                      onClick={() =>
-                        setRuns((prev) => ({
-                          ...prev,
-                          [icon.id]: (prev[icon.id] ?? 0) + 1,
-                        }))
-                      }
-                    >
-                      ↻
-                    </button>
-                  </div>
+                    <span className="replay-btn" aria-hidden="true" style={{ position: "absolute", right: 8, bottom: 8 }}>↻</span>
+                  </button>
                   <div
                     style={{
                       display: "flex",

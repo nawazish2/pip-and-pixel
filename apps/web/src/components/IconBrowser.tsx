@@ -23,7 +23,9 @@ const PRESETS = [
   { id: "bold", label: "Bold", size: 24, stroke: 2.25 },
 ] as const;
 
-const filters = [...categories, "Saved", "Recent"];
+const shortcuts = ["All", "New", "Animated", "Saved", "Recent"];
+const collections = categories.filter((category) => !shortcuts.includes(category));
+const filters = [...shortcuts, ...collections];
 
 export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
   const [query, setQuery] = useState("");
@@ -126,7 +128,9 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           .filter((i): i is RegistryIcon => !!i)
       : icons;
     return pool.filter((icon) => {
-      if (category === "New") {
+      if (category === "Animated") {
+        if (!icon.motion) return false;
+      } else if (category === "New") {
         if (!releaseCategories.includes(icon.category)) return false;
       } else if (!collection && category !== "All" && icon.category !== category) {
         return false;
@@ -197,7 +201,7 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
 
       <div className="filter-row library-filters">
         <div className="filters" role="group" aria-label="Filter icons">
-          {filters.map((cat) => (
+          {shortcuts.map((cat) => (
             <button
               key={cat}
               aria-pressed={category === cat}
@@ -206,6 +210,14 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
               {cat}
             </button>
           ))}
+          <select
+            aria-label="Browse by category"
+            value={collections.includes(category) ? category : ""}
+            onChange={(e) => setCategory(e.target.value || "All")}
+          >
+            <option value="">Categories</option>
+            {collections.map((cat) => <option key={cat}>{cat}</option>)}
+          </select>
         </div>
         <select
           value={category}

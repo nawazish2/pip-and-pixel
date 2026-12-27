@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
   title: "Pip & Pixel — Little icons. Big personality.",
   description:
-    "150 handcrafted 24x24 SVG icons, 30 pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.",
+    "200 handcrafted 24x24 SVG icons, 75 pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.",
   icons: { icon: "/art/mark.svg" },
 };
 

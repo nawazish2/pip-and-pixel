@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "route",
+  "type": "registry:ui",
+  "title": "Route",
+  "description": "Route icon from Pip & Pixel (Travel, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/route.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/route.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface RouteIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const RouteIcon = forwardRef<SVGSVGElement, RouteIconProps>(\n  function RouteIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Route0{0%{stroke-dasharray:64;stroke-dashoffset:0}14%{stroke-dasharray:64;stroke-dashoffset:64;opacity:0}15%{stroke-dasharray:64;stroke-dashoffset:64;opacity:1}59%{stroke-dasharray:64;stroke-dashoffset:0}}.pipPixel_Route0{transform-origin:12px 12px;animation:pipPixel_Route0 1.25s ease-in-out}@keyframes pipPixel_Route1{36%{transform:none}48%{transform:scale(1.04,.94)}66%{transform:translateY(-1px)}82%{transform:scale(1.03,.96)}96%{transform:none}}.pipPixel_Route1{transform-origin:19px 6px;animation:pipPixel_Route1 1.25s ease-in-out}}\"}</style><path d=\"M2.5 18a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0\"/><path className=\"pipPixel_Route1\" d=\"M16.5 6a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0\"/><path className=\"pipPixel_Route0\" d=\"M8 18H17A3 3 0 0 0 17 12H7A3 3 0 0 1 7 6H16\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M2.5 18a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M16.5 6a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M8 18H17A3 3 0 0 0 17 12H7A3 3 0 0 1 7 6H16\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default RouteIcon;\n"
+    }
+  ]
+}

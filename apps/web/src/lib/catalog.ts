@@ -40,7 +40,7 @@ export function matchesIcon(icon: RegistryIcon, query: string) {
   return query.trim().toLowerCase().split(/\s+/).every(term => text.includes(term));
 }
 
-export const releaseCategories = ["AI", "Developer", "Design", "Playful"];
+export const releaseCategories = ["Productivity", "Communication", "Travel", "Everyday"];
 export const categories = [
   "All",
   "New",

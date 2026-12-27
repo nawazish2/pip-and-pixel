@@ -2,6 +2,12 @@
 
 All notable changes to Pip & Pixel are documented in this file.
 
+## [0.17.0] - Unreleased
+
+- Added 50 icons across Productivity, Communication, Travel and Everyday for a total of 200.
+- Added 45 CSS animations, including Bot, Tiny Rocket, Happy Folder and Sleepy Cloud. All 75 animations respect reduced motion.
+- Resolved multi-word motion filenames using the registry ID.
+
 ## [0.16.0] - 2026-12-27
 
 - Added 50 original drawings across AI (15), Developer (15), Design (12) and Playful (8). The collection now includes 150 SVGs, 30 animations, 16 stateful components and 176 shadcn registry items.

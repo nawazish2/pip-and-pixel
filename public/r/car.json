@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "car",
+  "type": "registry:ui",
+  "title": "Car",
+  "description": "Car icon from Pip & Pixel (Travel, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/car.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/car.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CarIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const CarIcon = forwardRef<SVGSVGElement, CarIconProps>(\n  function CarIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Car0{15%{opacity:.05}32%{opacity:1}52%{opacity:.05}70%{opacity:1}}.pipPixel_Car0{transform-origin:12px 14px;animation:pipPixel_Car0 1.25s ease-in-out}}\"}</style><path d=\"M3 18V12L6 5H18L21 12V18Z\"/><path d=\"M3 11h18\"/><path d=\"M6 18v2\"/><path d=\"M18 18v2\"/><path className=\"pipPixel_Car0\" d=\"M7 14.5h1\"/><path className=\"pipPixel_Car0\" d=\"M16 14.5h1\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 18V12L6 5H18L21 12V18ZM3 11h18M6 18v2M18 18v2M7 14.5h1M16 14.5h1\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default CarIcon;\n"
+    }
+  ]
+}

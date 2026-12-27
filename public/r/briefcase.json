@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "briefcase",
+  "type": "registry:ui",
+  "title": "Briefcase",
+  "description": "Briefcase icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/briefcase.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/briefcase.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BriefcaseIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const BriefcaseIcon = forwardRef<SVGSVGElement, BriefcaseIconProps>(\n  function BriefcaseIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Briefcase0{16%{transform:rotate(-1.5deg)}45%{transform:rotate(6deg)}68%{transform:rotate(-0.8400000000000001deg)}86%{transform:none}}.pipPixel_Briefcase0{transform-origin:12px 5px;animation:pipPixel_Briefcase0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Briefcase0\" d=\"M5 7h14q3 0 3 3v7q0 3 -3 3h-14q-3 0 -3 -3v-7q0 -3 3 -3Z\"/><path className=\"pipPixel_Briefcase0\" d=\"M9 7V5Q9 3 11 3H13Q15 3 15 5V7\"/><path className=\"pipPixel_Briefcase0\" d=\"M2 11Q12 16 22 11\"/><path className=\"pipPixel_Briefcase0\" d=\"M12 12v3\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 7h14q3 0 3 3v7q0 3 -3 3h-14q-3 0 -3 -3v-7q0 -3 3 -3ZM9 7V5Q9 3 11 3H13Q15 3 15 5V7M2 11Q12 16 22 11M12 12v3\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default BriefcaseIcon;\n"
+    }
+  ]
+}

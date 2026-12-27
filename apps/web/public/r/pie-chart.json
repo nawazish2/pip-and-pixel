@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pie-chart",
+  "type": "registry:ui",
+  "title": "Pie chart",
+  "description": "Pie chart icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/pie-chart.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/pie-chart.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PieChartIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const PieChartIcon = forwardRef<SVGSVGElement, PieChartIconProps>(\n  function PieChartIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_PieChart0{36%{transform:translate(1px,-1px) scale(.91)}59%{transform:translate(.6px,-.6px)}}.pipPixel_PieChart0{transform-origin:14px 10px;animation:pipPixel_PieChart0 1.25s ease-in-out}}\"}</style><path d=\"M10 4A9 9 0 1 0 20 14H10Z\"/><path className=\"pipPixel_PieChart0\" d=\"M14 2A8 8 0 0 1 22 10H14Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M10 4A9 9 0 1 0 20 14H10ZM14 2A8 8 0 0 1 22 10H14Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default PieChartIcon;\n"
+    }
+  ]
+}

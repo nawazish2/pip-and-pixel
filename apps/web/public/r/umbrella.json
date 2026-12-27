@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "umbrella",
+  "type": "registry:ui",
+  "title": "Umbrella",
+  "description": "Umbrella icon from Pip & Pixel (Everyday, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/umbrella.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/umbrella.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface UmbrellaIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const UmbrellaIcon = forwardRef<SVGSVGElement, UmbrellaIconProps>(\n  function UmbrellaIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Umbrella0{30%{transform:scale(.53,1.19)}52%{transform:scale(1.05,.94)}72%{transform:scale(.96,1.04)}}.pipPixel_Umbrella0{transform-origin:12px 4px;animation:pipPixel_Umbrella0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Umbrella0\" d=\"M2 13C3 0 21 0 22 13Q19 10 15 13Q12 10 9 13Q5 10 2 13Z\"/><path d=\"M12 4V2\"/><path d=\"M12 12v7q0 5 4 2\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M2 13C3 0 21 0 22 13Q19 10 15 13Q12 10 9 13Q5 10 2 13ZM12 4V2M12 12v7q0 5 4 2\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default UmbrellaIcon;\n"
+    }
+  ]
+}

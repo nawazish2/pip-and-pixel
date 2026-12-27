@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-chart",
+  "type": "registry:ui",
+  "title": "Bar chart",
+  "description": "Bar chart icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bar-chart.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bar-chart.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BarChartIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const BarChartIcon = forwardRef<SVGSVGElement, BarChartIconProps>(\n  function BarChartIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_BarChart0{7%{transform:none}20%{transform:scaleY(.2)}44%{transform:scaleY(1.07)}57%{transform:none}}.pipPixel_BarChart0{transform-origin:6px 17px;animation:pipPixel_BarChart0 1.25s ease-in-out}@keyframes pipPixel_BarChart1{14%{transform:none}27%{transform:scaleY(.2)}51%{transform:scaleY(1.07)}64%{transform:none}}.pipPixel_BarChart1{transform-origin:12px 17px;animation:pipPixel_BarChart1 1.25s ease-in-out}@keyframes pipPixel_BarChart2{21%{transform:none}34%{transform:scaleY(.2)}58%{transform:scaleY(1.07)}71%{transform:none}}.pipPixel_BarChart2{transform-origin:18px 17px;animation:pipPixel_BarChart2 1.25s ease-in-out}}\"}</style><path d=\"M3 21H21\"/><path className=\"pipPixel_BarChart0\" d=\"M6 17V11\"/><path className=\"pipPixel_BarChart1\" d=\"M12 17V4\"/><path className=\"pipPixel_BarChart2\" d=\"M18 17V8\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 21H21M6 17V11M12 17V4M18 17V8\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default BarChartIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video",
+  "type": "registry:ui",
+  "title": "Video",
+  "description": "Video icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/video.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/video.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface VideoIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const VideoIcon = forwardRef<SVGSVGElement, VideoIconProps>(\n  function VideoIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Video0{34%{transform:scaleX(.35)}55%{transform:scaleX(1.08)}}.pipPixel_Video0{transform-origin:15px 12px;animation:pipPixel_Video0 1.25s ease-in-out}}\"}</style><path d=\"M5 5h7q3 0 3 3v8q0 3 -3 3h-7q-3 0 -3 -3v-8q0 -3 3 -3Z\"/><path className=\"pipPixel_Video0\" d=\"M15 10L22 6V18L15 14\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 5h7q3 0 3 3v8q0 3 -3 3h-7q-3 0 -3 -3v-8q0 -3 3 -3ZM15 10L22 6V18L15 14\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default VideoIcon;\n"
+    }
+  ]
+}

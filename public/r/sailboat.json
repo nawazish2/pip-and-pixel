@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sailboat",
+  "type": "registry:ui",
+  "title": "Sailboat",
+  "description": "Sailboat icon from Pip & Pixel (Travel, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sailboat.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sailboat.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SailboatIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const SailboatIcon = forwardRef<SVGSVGElement, SailboatIconProps>(\n  function SailboatIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Sailboat0{16%{transform:rotate(-1.75deg)}45%{transform:rotate(7deg)}68%{transform:rotate(-0.9800000000000001deg)}86%{transform:none}}.pipPixel_Sailboat0{transform-origin:12px 14px;animation:pipPixel_Sailboat0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Sailboat0\" d=\"M2 16H22L18 21H6Z\"/><path className=\"pipPixel_Sailboat0\" d=\"M11 3V13H3Z\"/><path className=\"pipPixel_Sailboat0\" d=\"M15 6L21 13H15Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M2 16H22L18 21H6ZM11 3V13H3ZM15 6L21 13H15Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default SailboatIcon;\n"
+    }
+  ]
+}

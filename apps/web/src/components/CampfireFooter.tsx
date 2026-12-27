@@ -36,7 +36,7 @@ export function CampfireFooter() {
             <img src="/art/mark.svg" alt="" width={28} height={28} />
             Pip &amp; Pixel
           </Link>
-          <p>150 SVG icons, 30 animations and 16 stateful React components.</p>
+          <p>200 SVG icons, 75 animations and 16 stateful React components.</p>
           <div className="pip-footer-install">
             <code>npm install pip-and-pixel</code>
             <CopyButton value="npm install pip-and-pixel" label="Copy" />

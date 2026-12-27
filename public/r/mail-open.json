@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mail-open",
+  "type": "registry:ui",
+  "title": "Mail open",
+  "description": "Mail open icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/mail-open.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/mail-open.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MailOpenIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const MailOpenIcon = forwardRef<SVGSVGElement, MailOpenIconProps>(\n  function MailOpenIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_MailOpen0{0%{transform:none}12%{transform:scale(1.04,.94)}30%{transform:translateY(-1.5px)}46%{transform:scale(1.03,.96)}60%{transform:none}}.pipPixel_MailOpen0{transform-origin:12px 21px;animation:pipPixel_MailOpen0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_MailOpen0\" d=\"M3 9L12 3L21 9V19Q21 21 19 21H5Q3 21 3 19Z\"/><path className=\"pipPixel_MailOpen0\" d=\"M3 10l9 5 9-5\"/><path className=\"pipPixel_MailOpen0\" d=\"M4 20l5-6\"/><path className=\"pipPixel_MailOpen0\" d=\"M20 20l-5-6\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 9L12 3L21 9V19Q21 21 19 21H5Q3 21 3 19ZM3 10l9 5 9-5M4 20l5-6M20 20l-5-6\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default MailOpenIcon;\n"
+    }
+  ]
+}

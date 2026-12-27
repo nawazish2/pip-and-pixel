@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "airplane",
+  "type": "registry:ui",
+  "title": "Airplane",
+  "description": "Airplane icon from Pip & Pixel (Travel, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/airplane.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/airplane.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface AirplaneIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const AirplaneIcon = forwardRef<SVGSVGElement, AirplaneIconProps>(\n  function AirplaneIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Airplane0{20%{transform:scale(.9) translateY(1px)}49%{transform:translateY(-1.2px) rotate(10deg) scale(.94)}71%{transform:rotate(-3deg)}}.pipPixel_Airplane0{transform-origin:12px 12px;animation:pipPixel_Airplane0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Airplane0\" d=\"M10 10L3 14V17L10 15L11 18L8 21H16L13 18L14 15L21 17V14L14 10Q14 2 12 2T10 10Z\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M10 10L3 14V17L10 15L11 18L8 21H16L13 18L14 15L21 17V14L14 10Q14 2 12 2T10 10Z\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default AirplaneIcon;\n"
+    }
+  ]
+}

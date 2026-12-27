@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyhole",
+  "type": "registry:ui",
+  "title": "Keyhole",
+  "description": "Keyhole icon from Pip & Pixel (Everyday).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/keyhole.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/keyhole.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface KeyholeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const KeyholeIcon = forwardRef<SVGSVGElement, KeyholeIconProps>(\n  function KeyholeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M9 13A6 6 0 1 1 15 13L17 21H7Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default KeyholeIcon;\n"
+    }
+  ]
+}

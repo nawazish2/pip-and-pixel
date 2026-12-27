@@ -187,7 +187,7 @@ const TOOLS = [
   {
     name: "search_icons",
     sig: "{ query?, category?, motion? }",
-    desc: "Filter all 150 icons by keyword, category, or pure-CSS animation support.",
+    desc: "Filter all 200 icons by keyword, category, or pure-CSS animation support.",
   },
   {
     name: "inspect_icon",
@@ -485,7 +485,7 @@ export function McpContent() {
                 /registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                Full catalog of 150 icons, 30 animations, and keywords.
+                Full catalog of 200 icons, 75 animations, and keywords.
               </p>
             </a>
             <a
@@ -499,7 +499,7 @@ export function McpContent() {
                 /r/registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                176 shadcn-compatible component registry items.
+                226 shadcn-compatible component registry items.
               </p>
             </a>
           </div>

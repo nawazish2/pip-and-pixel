@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.16.0",
+  "version": "0.17.0",
   "reuseTerms": "MIT",
   "viewBox": [
     0,
@@ -35,6 +35,21 @@
       ],
       "svg": "Icons/AI/agent.svg",
       "motion": null
+    },
+    {
+      "id": "airplane",
+      "name": "Airplane",
+      "category": "Travel",
+      "keywords": [
+        "plane",
+        "flight",
+        "departure"
+      ],
+      "svg": "Icons/Travel/airplane.svg",
+      "motion": {
+        "svg": "Motion/airplane.svg",
+        "description": "The wings bank as the nose lifts."
+      }
     },
     {
       "id": "alert",
@@ -87,6 +102,21 @@
       "motion": null
     },
     {
+      "id": "archive",
+      "name": "Archive",
+      "category": "Productivity",
+      "keywords": [
+        "storage",
+        "box",
+        "files"
+      ],
+      "svg": "Icons/Productivity/archive.svg",
+      "motion": {
+        "svg": "Motion/archive.svg",
+        "description": "The lid lifts and drops back onto the box."
+      }
+    },
+    {
       "id": "arrow-down",
       "name": "Arrow down",
       "category": "Navigation",
@@ -135,6 +165,21 @@
       "motion": null
     },
     {
+      "id": "at-sign",
+      "name": "At sign",
+      "category": "Communication",
+      "keywords": [
+        "mention",
+        "email",
+        "handle"
+      ],
+      "svg": "Icons/Communication/at-sign.svg",
+      "motion": {
+        "svg": "Motion/at-sign.svg",
+        "description": "The outer loop traces around the centre."
+      }
+    },
+    {
       "id": "bag",
       "name": "Bag",
       "category": "Commerce",
@@ -144,6 +189,21 @@
       ],
       "svg": "Icons/Commerce/bag.svg",
       "motion": null
+    },
+    {
+      "id": "bar-chart",
+      "name": "Bar chart",
+      "category": "Productivity",
+      "keywords": [
+        "analytics",
+        "stats",
+        "graph"
+      ],
+      "svg": "Icons/Productivity/bar-chart.svg",
+      "motion": {
+        "svg": "Motion/bar-chart.svg",
+        "description": "The bars grow from the baseline in three beats."
+      }
     },
     {
       "id": "bell-off",
@@ -173,6 +233,18 @@
       "motion": null
     },
     {
+      "id": "bicycle",
+      "name": "Bicycle",
+      "category": "Travel",
+      "keywords": [
+        "bike",
+        "cycle",
+        "ride"
+      ],
+      "svg": "Icons/Travel/bicycle.svg",
+      "motion": null
+    },
+    {
       "id": "binary",
       "name": "Binary",
       "category": "Developer",
@@ -185,6 +257,21 @@
       ],
       "svg": "Icons/Developer/binary.svg",
       "motion": null
+    },
+    {
+      "id": "book",
+      "name": "Book",
+      "category": "Everyday",
+      "keywords": [
+        "reading",
+        "library",
+        "open"
+      ],
+      "svg": "Icons/Everyday/book.svg",
+      "motion": {
+        "svg": "Motion/book.svg",
+        "description": "The pages draw together around the spine."
+      }
     },
     {
       "id": "bookmark",
@@ -212,7 +299,10 @@
         "automaton"
       ],
       "svg": "Icons/AI/bot.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/bot.svg",
+        "description": "The antenna twitches. A quick blink, then a glance to the right."
+      }
     },
     {
       "id": "braces",
@@ -256,6 +346,36 @@
       "motion": null
     },
     {
+      "id": "briefcase",
+      "name": "Briefcase",
+      "category": "Productivity",
+      "keywords": [
+        "work",
+        "portfolio",
+        "business"
+      ],
+      "svg": "Icons/Productivity/briefcase.svg",
+      "motion": {
+        "svg": "Motion/briefcase.svg",
+        "description": "The case swings gently from its handle."
+      }
+    },
+    {
+      "id": "broadcast",
+      "name": "Broadcast",
+      "category": "Communication",
+      "keywords": [
+        "live",
+        "signal",
+        "stream"
+      ],
+      "svg": "Icons/Communication/broadcast.svg",
+      "motion": {
+        "svg": "Motion/broadcast.svg",
+        "description": "Signal travels out from the centre."
+      }
+    },
+    {
       "id": "brush",
       "name": "Brush",
       "category": "Design",
@@ -282,12 +402,42 @@
       "motion": null
     },
     {
+      "id": "cake",
+      "name": "Cake",
+      "category": "Everyday",
+      "keywords": [
+        "birthday",
+        "celebration",
+        "dessert"
+      ],
+      "svg": "Icons/Everyday/cake.svg",
+      "motion": {
+        "svg": "Motion/cake.svg",
+        "description": "A candle flame flickers in a draft."
+      }
+    },
+    {
       "id": "calendar",
       "name": "Calendar",
       "category": "Workspace",
       "keywords": [],
       "svg": "Icons/Workspace/calendar.svg",
       "motion": null
+    },
+    {
+      "id": "calendar-check",
+      "name": "Calendar check",
+      "category": "Productivity",
+      "keywords": [
+        "appointment",
+        "scheduled",
+        "event"
+      ],
+      "svg": "Icons/Productivity/calendar-check.svg",
+      "motion": {
+        "svg": "Motion/calendar-check.svg",
+        "description": "The check draws itself under the date line."
+      }
     },
     {
       "id": "camera",
@@ -298,6 +448,21 @@
       "motion": {
         "svg": "Motion/camera.svg",
         "description": "The shutter closes inside a still camera body. Watch the lens reopen just past its resting size."
+      }
+    },
+    {
+      "id": "car",
+      "name": "Car",
+      "category": "Travel",
+      "keywords": [
+        "drive",
+        "taxi",
+        "vehicle"
+      ],
+      "svg": "Icons/Travel/car.svg",
+      "motion": {
+        "svg": "Motion/car.svg",
+        "description": "The headlights flash twice."
       }
     },
     {
@@ -339,6 +504,21 @@
       ],
       "svg": "Icons/Actions/check-circle.svg",
       "motion": null
+    },
+    {
+      "id": "checklist",
+      "name": "Checklist",
+      "category": "Productivity",
+      "keywords": [
+        "tasks",
+        "done",
+        "todo"
+      ],
+      "svg": "Icons/Productivity/checklist.svg",
+      "motion": {
+        "svg": "Motion/checklist.svg",
+        "description": "Two tasks tick off in sequence."
+      }
     },
     {
       "id": "chevron-down",
@@ -390,6 +570,21 @@
       ],
       "svg": "Icons/Navigation/chevron-up.svg",
       "motion": null
+    },
+    {
+      "id": "clipboard",
+      "name": "Clipboard",
+      "category": "Productivity",
+      "keywords": [
+        "paste",
+        "board",
+        "task"
+      ],
+      "svg": "Icons/Productivity/clipboard.svg",
+      "motion": {
+        "svg": "Motion/clipboard.svg",
+        "description": "The clip lifts and two lines appear."
+      }
     },
     {
       "id": "clock",
@@ -489,6 +684,18 @@
       "motion": null
     },
     {
+      "id": "contacts",
+      "name": "Contacts",
+      "category": "Communication",
+      "keywords": [
+        "address",
+        "book",
+        "directory"
+      ],
+      "svg": "Icons/Communication/contacts.svg",
+      "motion": null
+    },
+    {
       "id": "context",
       "name": "Context",
       "category": "AI",
@@ -514,6 +721,18 @@
         "shade"
       ],
       "svg": "Icons/Design/contrast.svg",
+      "motion": null
+    },
+    {
+      "id": "conversation",
+      "name": "Conversation",
+      "category": "Communication",
+      "keywords": [
+        "chat",
+        "discussion",
+        "thread"
+      ],
+      "svg": "Icons/Communication/conversation.svg",
       "motion": null
     },
     {
@@ -743,6 +962,36 @@
       "motion": null
     },
     {
+      "id": "flag",
+      "name": "Flag",
+      "category": "Productivity",
+      "keywords": [
+        "milestone",
+        "mark",
+        "report"
+      ],
+      "svg": "Icons/Productivity/flag.svg",
+      "motion": {
+        "svg": "Motion/flag.svg",
+        "description": "The fabric ripples away from the pole."
+      }
+    },
+    {
+      "id": "flower",
+      "name": "Flower",
+      "category": "Everyday",
+      "keywords": [
+        "bloom",
+        "blossom",
+        "garden"
+      ],
+      "svg": "Icons/Everyday/flower.svg",
+      "motion": {
+        "svg": "Motion/flower.svg",
+        "description": "The petals turn towards the light."
+      }
+    },
+    {
       "id": "folder",
       "name": "Folder",
       "category": "Workspace",
@@ -780,6 +1029,18 @@
         "cute"
       ],
       "svg": "Icons/Playful/friendly-ghost.svg",
+      "motion": null
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "category": "Travel",
+      "keywords": [
+        "petrol",
+        "gas",
+        "station"
+      ],
+      "svg": "Icons/Travel/fuel.svg",
       "motion": null
     },
     {
@@ -829,6 +1090,18 @@
         "git"
       ],
       "svg": "Icons/Developer/git-merge.svg",
+      "motion": null
+    },
+    {
+      "id": "glasses",
+      "name": "Glasses",
+      "category": "Everyday",
+      "keywords": [
+        "eyewear",
+        "vision",
+        "spectacles"
+      ],
+      "svg": "Icons/Everyday/glasses.svg",
       "motion": null
     },
     {
@@ -882,7 +1155,10 @@
         "organized"
       ],
       "svg": "Icons/Playful/happy-folder.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/happy-folder.svg",
+        "description": "The tab pops up, the eyes blink and the smile stretches."
+      }
     },
     {
       "id": "headphones",
@@ -918,6 +1194,34 @@
       }
     },
     {
+      "id": "hourglass",
+      "name": "Hourglass",
+      "category": "Productivity",
+      "keywords": [
+        "wait",
+        "loading",
+        "time",
+        "sand"
+      ],
+      "svg": "Icons/Productivity/hourglass.svg",
+      "motion": {
+        "svg": "Motion/hourglass.svg",
+        "description": "The glass tips over and the sand settles."
+      }
+    },
+    {
+      "id": "ice-cream",
+      "name": "Ice cream",
+      "category": "Everyday",
+      "keywords": [
+        "dessert",
+        "cone",
+        "summer"
+      ],
+      "svg": "Icons/Everyday/ice-cream.svg",
+      "motion": null
+    },
+    {
       "id": "inbox",
       "name": "Inbox",
       "category": "Social",
@@ -944,6 +1248,22 @@
       "motion": null
     },
     {
+      "id": "kanban",
+      "name": "Kanban",
+      "category": "Productivity",
+      "keywords": [
+        "board",
+        "columns",
+        "planning",
+        "tasks"
+      ],
+      "svg": "Icons/Productivity/kanban.svg",
+      "motion": {
+        "svg": "Motion/kanban.svg",
+        "description": "The columns rise from left to right."
+      }
+    },
+    {
       "id": "key",
       "name": "Key",
       "category": "Objects",
@@ -958,6 +1278,18 @@
         "svg": "Motion/key.svg",
         "description": "The key twists gently around its bow as if turning a tumbler."
       }
+    },
+    {
+      "id": "keyhole",
+      "name": "Keyhole",
+      "category": "Everyday",
+      "keywords": [
+        "privacy",
+        "door",
+        "security"
+      ],
+      "svg": "Icons/Everyday/keyhole.svg",
+      "motion": null
     },
     {
       "id": "layers",
@@ -976,6 +1308,21 @@
       "keywords": [],
       "svg": "Icons/Nature/leaf.svg",
       "motion": null
+    },
+    {
+      "id": "lightbulb",
+      "name": "Lightbulb",
+      "category": "Everyday",
+      "keywords": [
+        "idea",
+        "light",
+        "lamp"
+      ],
+      "svg": "Icons/Everyday/lightbulb.svg",
+      "motion": {
+        "svg": "Motion/lightbulb.svg",
+        "description": "The filament flickers on."
+      }
     },
     {
       "id": "link",
@@ -1073,6 +1420,21 @@
       }
     },
     {
+      "id": "mail-open",
+      "name": "Mail open",
+      "category": "Communication",
+      "keywords": [
+        "letter",
+        "read",
+        "envelope"
+      ],
+      "svg": "Icons/Communication/mail-open.svg",
+      "motion": {
+        "svg": "Motion/mail-open.svg",
+        "description": "The envelope rises with a small bounce."
+      }
+    },
+    {
       "id": "map",
       "name": "Map",
       "category": "Navigation",
@@ -1091,6 +1453,21 @@
       ],
       "svg": "Icons/Studio/maximize.svg",
       "motion": null
+    },
+    {
+      "id": "megaphone",
+      "name": "Megaphone",
+      "category": "Communication",
+      "keywords": [
+        "announce",
+        "broadcast",
+        "loudspeaker"
+      ],
+      "svg": "Icons/Communication/megaphone.svg",
+      "motion": {
+        "svg": "Motion/megaphone.svg",
+        "description": "The sound wave pulses twice."
+      }
     },
     {
       "id": "memory",
@@ -1130,6 +1507,21 @@
       ],
       "svg": "Icons/Social/message.svg",
       "motion": null
+    },
+    {
+      "id": "mic",
+      "name": "Mic",
+      "category": "Communication",
+      "keywords": [
+        "microphone",
+        "audio",
+        "record"
+      ],
+      "svg": "Icons/Communication/mic.svg",
+      "motion": {
+        "svg": "Motion/mic.svg",
+        "description": "The capsule dips into its stand."
+      }
     },
     {
       "id": "minimize",
@@ -1215,6 +1607,21 @@
       "motion": null
     },
     {
+      "id": "notebook",
+      "name": "Notebook",
+      "category": "Productivity",
+      "keywords": [
+        "journal",
+        "notes",
+        "diary"
+      ],
+      "svg": "Icons/Productivity/notebook.svg",
+      "motion": {
+        "svg": "Motion/notebook.svg",
+        "description": "The three binding rings lift in sequence."
+      }
+    },
+    {
       "id": "notification",
       "name": "Notification",
       "category": "Social",
@@ -1292,6 +1699,18 @@
       "motion": null
     },
     {
+      "id": "passport",
+      "name": "Passport",
+      "category": "Travel",
+      "keywords": [
+        "identity",
+        "visa",
+        "document"
+      ],
+      "svg": "Icons/Travel/passport.svg",
+      "motion": null
+    },
+    {
       "id": "pause",
       "name": "Pause",
       "category": "Studio",
@@ -1311,6 +1730,36 @@
       "keywords": [],
       "svg": "Icons/Studio/pen-tool.svg",
       "motion": null
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "category": "Communication",
+      "keywords": [
+        "call",
+        "dial",
+        "handset"
+      ],
+      "svg": "Icons/Communication/phone.svg",
+      "motion": {
+        "svg": "Motion/phone.svg",
+        "description": "Two quick rings rock the receiver."
+      }
+    },
+    {
+      "id": "pie-chart",
+      "name": "Pie chart",
+      "category": "Productivity",
+      "keywords": [
+        "analytics",
+        "graph",
+        "report"
+      ],
+      "svg": "Icons/Productivity/pie-chart.svg",
+      "motion": {
+        "svg": "Motion/pie-chart.svg",
+        "description": "A slice slides out and clicks back into place."
+      }
     },
     {
       "id": "pin",
@@ -1408,6 +1857,21 @@
       "motion": null
     },
     {
+      "id": "rainbow",
+      "name": "Rainbow",
+      "category": "Everyday",
+      "keywords": [
+        "weather",
+        "sky",
+        "pride"
+      ],
+      "svg": "Icons/Everyday/rainbow.svg",
+      "motion": {
+        "svg": "Motion/rainbow.svg",
+        "description": "Three arches sweep across the sky."
+      }
+    },
+    {
       "id": "reasoning",
       "name": "Reasoning",
       "category": "AI",
@@ -1472,6 +1936,21 @@
       "motion": null
     },
     {
+      "id": "reply",
+      "name": "Reply",
+      "category": "Communication",
+      "keywords": [
+        "respond",
+        "back",
+        "email"
+      ],
+      "svg": "Icons/Communication/reply.svg",
+      "motion": {
+        "svg": "Motion/reply.svg",
+        "description": "The arrow leans back and darts left."
+      }
+    },
+    {
       "id": "rollback",
       "name": "Rollback",
       "category": "Developer",
@@ -1486,6 +1965,21 @@
       "motion": null
     },
     {
+      "id": "route",
+      "name": "Route",
+      "category": "Travel",
+      "keywords": [
+        "directions",
+        "path",
+        "journey"
+      ],
+      "svg": "Icons/Travel/route.svg",
+      "motion": {
+        "svg": "Motion/route.svg",
+        "description": "The path winds from departure to arrival."
+      }
+    },
+    {
       "id": "ruler",
       "name": "Ruler",
       "category": "Design",
@@ -1496,6 +1990,33 @@
         "size"
       ],
       "svg": "Icons/Design/ruler.svg",
+      "motion": null
+    },
+    {
+      "id": "sailboat",
+      "name": "Sailboat",
+      "category": "Travel",
+      "keywords": [
+        "boat",
+        "sea",
+        "sailing"
+      ],
+      "svg": "Icons/Travel/sailboat.svg",
+      "motion": {
+        "svg": "Motion/sailboat.svg",
+        "description": "The hull rocks on a gentle swell."
+      }
+    },
+    {
+      "id": "scissors",
+      "name": "Scissors",
+      "category": "Everyday",
+      "keywords": [
+        "cut",
+        "snip",
+        "craft"
+      ],
+      "svg": "Icons/Everyday/scissors.svg",
       "motion": null
     },
     {
@@ -1580,6 +2101,21 @@
       "motion": null
     },
     {
+      "id": "signpost",
+      "name": "Signpost",
+      "category": "Travel",
+      "keywords": [
+        "directions",
+        "wayfinding",
+        "road"
+      ],
+      "svg": "Icons/Travel/signpost.svg",
+      "motion": {
+        "svg": "Motion/signpost.svg",
+        "description": "The two boards swing in opposite directions."
+      }
+    },
+    {
       "id": "sleepy-cloud",
       "name": "Sleepy cloud",
       "category": "Playful",
@@ -1591,7 +2127,10 @@
         "offline"
       ],
       "svg": "Icons/Playful/sleepy-cloud.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/sleepy-cloud.svg",
+        "description": "One slow breath sends a little Z drifting upward."
+      }
     },
     {
       "id": "sliders",
@@ -1645,6 +2184,37 @@
       }
     },
     {
+      "id": "sticky-note",
+      "name": "Sticky note",
+      "category": "Productivity",
+      "keywords": [
+        "memo",
+        "reminder",
+        "post",
+        "it"
+      ],
+      "svg": "Icons/Productivity/sticky-note.svg",
+      "motion": {
+        "svg": "Motion/sticky-note.svg",
+        "description": "The folded corner rolls inward and springs back."
+      }
+    },
+    {
+      "id": "suitcase",
+      "name": "Suitcase",
+      "category": "Travel",
+      "keywords": [
+        "luggage",
+        "baggage",
+        "trip"
+      ],
+      "svg": "Icons/Travel/suitcase.svg",
+      "motion": {
+        "svg": "Motion/suitcase.svg",
+        "description": "The telescoping handle slides into the case."
+      }
+    },
+    {
       "id": "sun",
       "name": "Sun",
       "category": "Nature",
@@ -1676,6 +2246,51 @@
       "keywords": [],
       "svg": "Icons/Commerce/tag.svg",
       "motion": null
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "category": "Productivity",
+      "keywords": [
+        "goal",
+        "focus",
+        "aim"
+      ],
+      "svg": "Icons/Productivity/target.svg",
+      "motion": {
+        "svg": "Motion/target.svg",
+        "description": "The arrow pulls back and lands in the centre."
+      }
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "category": "Everyday",
+      "keywords": [
+        "drink",
+        "cup",
+        "teabag"
+      ],
+      "svg": "Icons/Everyday/tea.svg",
+      "motion": {
+        "svg": "Motion/tea.svg",
+        "description": "The tea bag swings beneath the rim."
+      }
+    },
+    {
+      "id": "tent",
+      "name": "Tent",
+      "category": "Travel",
+      "keywords": [
+        "camp",
+        "outdoors",
+        "camping"
+      ],
+      "svg": "Icons/Travel/tent.svg",
+      "motion": {
+        "svg": "Motion/tent.svg",
+        "description": "The entrance opens wider."
+      }
     },
     {
       "id": "terminal",
@@ -1719,6 +2334,36 @@
       "motion": null
     },
     {
+      "id": "ticket",
+      "name": "Ticket",
+      "category": "Travel",
+      "keywords": [
+        "pass",
+        "admission",
+        "event"
+      ],
+      "svg": "Icons/Travel/ticket.svg",
+      "motion": {
+        "svg": "Motion/ticket.svg",
+        "description": "The perforation blinks from top to bottom."
+      }
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "category": "Productivity",
+      "keywords": [
+        "stopwatch",
+        "countdown",
+        "time"
+      ],
+      "svg": "Icons/Productivity/timer.svg",
+      "motion": {
+        "svg": "Motion/timer.svg",
+        "description": "The hand sweeps one lap and stops on the tick."
+      }
+    },
+    {
       "id": "tiny-rocket",
       "name": "Tiny rocket",
       "category": "Playful",
@@ -1729,7 +2374,10 @@
         "ship"
       ],
       "svg": "Icons/Playful/tiny-rocket.svg",
-      "motion": null
+      "motion": {
+        "svg": "Motion/tiny-rocket.svg",
+        "description": "A short recoil, a flicker of exhaust and a diagonal lift."
+      }
     },
     {
       "id": "tokens",
@@ -1762,6 +2410,21 @@
       "motion": null
     },
     {
+      "id": "train",
+      "name": "Train",
+      "category": "Travel",
+      "keywords": [
+        "rail",
+        "metro",
+        "subway"
+      ],
+      "svg": "Icons/Travel/train.svg",
+      "motion": {
+        "svg": "Motion/train.svg",
+        "description": "The carriage sways on the rails."
+      }
+    },
+    {
       "id": "trash",
       "name": "Trash",
       "category": "Objects",
@@ -1777,6 +2440,22 @@
       }
     },
     {
+      "id": "typing",
+      "name": "Typing",
+      "category": "Communication",
+      "keywords": [
+        "chat",
+        "dots",
+        "waiting",
+        "reply"
+      ],
+      "svg": "Icons/Communication/typing.svg",
+      "motion": {
+        "svg": "Motion/typing.svg",
+        "description": "Three dots bounce in a travelling wave."
+      }
+    },
+    {
       "id": "typography",
       "name": "Typography",
       "category": "Design",
@@ -1788,6 +2467,21 @@
       ],
       "svg": "Icons/Design/typography.svg",
       "motion": null
+    },
+    {
+      "id": "umbrella",
+      "name": "Umbrella",
+      "category": "Everyday",
+      "keywords": [
+        "rain",
+        "weather",
+        "cover"
+      ],
+      "svg": "Icons/Everyday/umbrella.svg",
+      "motion": {
+        "svg": "Motion/umbrella.svg",
+        "description": "The canopy folds partway and springs open."
+      }
     },
     {
       "id": "undo",
@@ -1854,6 +2548,21 @@
       "motion": null
     },
     {
+      "id": "video",
+      "name": "Video",
+      "category": "Communication",
+      "keywords": [
+        "meeting",
+        "camera",
+        "record"
+      ],
+      "svg": "Icons/Communication/video.svg",
+      "motion": {
+        "svg": "Motion/video.svg",
+        "description": "The lens folds in and opens again."
+      }
+    },
+    {
       "id": "voice",
       "name": "Voice",
       "category": "AI",
@@ -1894,6 +2603,21 @@
       "motion": null
     },
     {
+      "id": "watch",
+      "name": "Watch",
+      "category": "Everyday",
+      "keywords": [
+        "wrist",
+        "time",
+        "clock"
+      ],
+      "svg": "Icons/Everyday/watch.svg",
+      "motion": {
+        "svg": "Motion/watch.svg",
+        "description": "The hands turn around the centre pin."
+      }
+    },
+    {
       "id": "webhook",
       "name": "Webhook",
       "category": "Developer",
@@ -1906,6 +2630,21 @@
       ],
       "svg": "Icons/Developer/webhook.svg",
       "motion": null
+    },
+    {
+      "id": "wifi",
+      "name": "Wifi",
+      "category": "Communication",
+      "keywords": [
+        "network",
+        "internet",
+        "wireless"
+      ],
+      "svg": "Icons/Communication/wifi.svg",
+      "motion": {
+        "svg": "Motion/wifi.svg",
+        "description": "The connection rebuilds one arc at a time."
+      }
     },
     {
       "id": "workflow",

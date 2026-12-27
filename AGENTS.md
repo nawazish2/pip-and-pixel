@@ -5,7 +5,7 @@ This monorepo contains the source `24×24` SVGs (`Icons/`, `Motion/`), icon meta
 ## Retrieve an icon
 
 When the Pip & Pixel MCP server is connected, use:
-- `search_icons` to filter all 150 icons by keyword, category, or motion support.
+- `search_icons` to filter all 200 icons by keyword, category, or motion support.
 - `inspect_icon` to read viewBox, keywords, source paths, and motion descriptions.
 - `get_icon` to retrieve static or animated SVG markup with custom size, stroke, and color.
 - `suggest_flow` to get a curated icon set, recommended stateful React components, and an import snippet for a full UI flow (`auth`, `checkout`, `toolbar`, `social`, `media`, `developer`, `agent`, `design`).
@@ -27,5 +27,5 @@ Keep the `24×24` viewBox, `1.75` default stroke, rounded caps and joins, and `c
 - Add static drawings to `Icons/<Category>/<id>.svg` and register them in `data/catalog.json` (with search keywords in `data/aliases.json`).
 - Add pure-CSS animated variants to `Motion/<id>.svg` and register them in `data/motion.json`.
 - Run `npm run registry` after catalog, alias, or motion changes to update `registry.json`.
-- Run `npm run build` to validate all SVGs (`scripts/validate-icons.mjs`), regenerate `packages/react` and all 176 shadcn `/r/*.json` items (`scripts/generate-library.mjs`), compile TypeScript, run all test suites (`npm test`), and build `apps/web`.
+- Run `npm run build` to validate all SVGs (`scripts/validate-icons.mjs`), regenerate `packages/react` and all 226 shadcn `/r/*.json` items (`scripts/generate-library.mjs`), compile TypeScript, run all test suites (`npm test`), and build `apps/web`.
 - Keep `llms.txt`, `README.md`, and `CHANGELOG.md` counts aligned with `registry.json` whenever icons or stateful components change.

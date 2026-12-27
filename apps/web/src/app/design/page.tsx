@@ -21,7 +21,7 @@ const notes = [
   },
   {
     q: "Why keep one source of truth for React, shadcn, and MCP?",
-    a: "All 150 static SVGs and 30 motion SVGs live in Icons/ and Motion/. A single validation and generation pipeline builds packages/react, public/r/*.json, registry.json, and llms.txt so nothing drifts.",
+    a: "All 200 static SVGs and 75 motion SVGs live in Icons/ and Motion/. A single validation and generation pipeline builds packages/react, public/r/*.json, registry.json, and llms.txt so nothing drifts.",
   },
 ];
 

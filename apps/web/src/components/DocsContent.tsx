@@ -337,14 +337,14 @@ export function DocsContent() {
             <div className="card-panel">
               <h3>Reduced motion safe</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
-                All 30 animated icons wrap keyframes in{" "}
+                All 75 animated icons wrap keyframes in{" "}
                 <code>prefers-reduced-motion: no-preference</code> with zero JS.
               </p>
             </div>
             <div className="card-panel">
               <h3>Agent &amp; MCP ready</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
-                Query all 150 icons from Cursor, Claude, or Antigravity via{" "}
+                Query all 200 icons from Cursor, Claude, or Antigravity via{" "}
                 <Link href="/mcp" style={{ color: "var(--blue)", fontWeight: 500 }}>
                   pip-and-pixel-mcp →
                 </Link>

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flag",
+  "type": "registry:ui",
+  "title": "Flag",
+  "description": "Flag icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/flag.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/flag.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface FlagIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const FlagIcon = forwardRef<SVGSVGElement, FlagIconProps>(\n  function FlagIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Flag0{22%{transform:scaleX(.78)}43%{transform:scaleX(1.05)}68%{transform:scaleX(.91)}}.pipPixel_Flag0{transform-origin:5px 12px;animation:pipPixel_Flag0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Flag0\" d=\"M5 21V4Q8 2 12 4T21 4L19 9L21 14Q16 16 12 14T5 14\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 21V4Q8 2 12 4T21 4L19 9L21 14Q16 16 12 14T5 14\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default FlagIcon;\n"
+    }
+  ]
+}

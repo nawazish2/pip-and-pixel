@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "at-sign",
+  "type": "registry:ui",
+  "title": "At sign",
+  "description": "At sign icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/at-sign.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/at-sign.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface AtSignIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const AtSignIcon = forwardRef<SVGSVGElement, AtSignIconProps>(\n  function AtSignIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_AtSign0{0%{stroke-dasharray:64;stroke-dashoffset:0}14%{stroke-dasharray:64;stroke-dashoffset:64;opacity:0}15%{stroke-dasharray:64;stroke-dashoffset:64;opacity:1}59%{stroke-dasharray:64;stroke-dashoffset:0}}.pipPixel_AtSign0{transform-origin:12px 12px;animation:pipPixel_AtSign0 1.25s ease-in-out}}\"}</style><path d=\"M7.5 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path className=\"pipPixel_AtSign0\" d=\"M15.5 8V14Q16 18 20 15C25 8 15-1 7 4S3 25 16 21\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M7.5 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M15.5 8V14Q16 18 20 15C25 8 15-1 7 4S3 25 16 21\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default AtSignIcon;\n"
+    }
+  ]
+}

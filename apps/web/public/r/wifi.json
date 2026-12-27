@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wifi",
+  "type": "registry:ui",
+  "title": "Wifi",
+  "description": "Wifi icon from Pip & Pixel (Communication, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/wifi.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/wifi.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface WifiIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const WifiIcon = forwardRef<SVGSVGElement, WifiIconProps>(\n  function WifiIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Wifi0{26%{opacity:1}41%{opacity:.12}64%{opacity:1}}.pipPixel_Wifi0{transform-origin:12px 12px;animation:pipPixel_Wifi0 1.25s ease-in-out}@keyframes pipPixel_Wifi1{13%{opacity:1}28%{opacity:.12}51%{opacity:1}}.pipPixel_Wifi1{transform-origin:12px 12px;animation:pipPixel_Wifi1 1.25s ease-in-out}@keyframes pipPixel_Wifi2{0%{opacity:1}15%{opacity:.12}38%{opacity:1}}.pipPixel_Wifi2{transform-origin:12px 12px;animation:pipPixel_Wifi2 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Wifi0\" d=\"M2 8Q12-1 22 8\"/><path className=\"pipPixel_Wifi1\" d=\"M5 12Q12 6 19 12\"/><path className=\"pipPixel_Wifi2\" d=\"M8.5 16Q12 13 15.5 16\"/><path d=\"M12 20h.1\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M2 8Q12-1 22 8M5 12Q12 6 19 12M8.5 16Q12 13 15.5 16M12 20h.1\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default WifiIcon;\n"
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 
 Handcrafted React icons with pure-CSS motion and built-in UI states. Zero JS overhead, MIT licensed.
 
-- **150** handcrafted `24×24` SVG icons (`1.75px` stroke, round caps & joins, `currentColor`)
-- **30** pure-CSS animated SVGs with `@media (prefers-reduced-motion: no-preference)`
+- **200** handcrafted `24×24` SVG icons (`1.75px` stroke, round caps & joins, `currentColor`)
+- **75** pure-CSS animated SVGs with `@media (prefers-reduced-motion: no-preference)`
 - **16** stateful React icon components (`CopyStateIcon`, `DownloadStateIcon`, `LockStateIcon`, `EyeStateIcon`, `PlayStateIcon`, `ThemeStateIcon`, `LikeStateIcon`, `BookmarkStateIcon`, `VolumeStateIcon`, `MenuStateIcon`, `ChevronStateIcon`, `BellStateIcon`, `ExpandStateIcon`, `StarStateIcon`, `SortStateIcon`, `SyncStateIcon`)
-- **10** installable shadcn micro-interaction components (`176` total `/r/*.json` registry items)
+- **10** installable shadcn micro-interaction components (`226` total `/r/*.json` registry items)
 - **4** local stdio MCP tools (`search_icons`, `inspect_icon`, `get_icon`, `suggest_flow`) plus `registry.json` and `llms.txt`
 
 ## Install
@@ -51,7 +51,7 @@ npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
 ```text
 pip-and-pixel/
 ├── Icons/                  # 80 source static SVGs
-├── Motion/                 # 30 source pure-CSS animated SVGs
+├── Motion/                 # 75 source pure-CSS animated SVGs
 ├── Interactions/           # Original standalone HTML studies
 ├── data/                   # catalog.json, motion.json, aliases.json
 ├── scripts/                # SVG validator, unified generator, tests

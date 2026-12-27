@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "book",
+  "type": "registry:ui",
+  "title": "Book",
+  "description": "Book icon from Pip & Pixel (Everyday, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/book.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/book.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BookIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const BookIcon = forwardRef<SVGSVGElement, BookIconProps>(\n  function BookIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Book0{40%{transform:scaleX(.55)}64%{transform:scaleX(1.06)}}.pipPixel_Book0{transform-origin:12px 12px;animation:pipPixel_Book0 1.25s ease-in-out}}\"}</style><path className=\"pipPixel_Book0\" d=\"M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default BookIcon;\n"
+    }
+  ]
+}

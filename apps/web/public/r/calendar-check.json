@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-check",
+  "type": "registry:ui",
+  "title": "Calendar check",
+  "description": "Calendar check icon from Pip & Pixel (Productivity, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/calendar-check.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/calendar-check.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CalendarCheckIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const CalendarCheckIcon = forwardRef<SVGSVGElement, CalendarCheckIconProps>(\n  function CalendarCheckIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_CalendarCheck0{0%{stroke-dasharray:64;stroke-dashoffset:0}14%{stroke-dasharray:64;stroke-dashoffset:64;opacity:0}15%{stroke-dasharray:64;stroke-dashoffset:64;opacity:1}59%{stroke-dasharray:64;stroke-dashoffset:0}}.pipPixel_CalendarCheck0{transform-origin:12px 12px;animation:pipPixel_CalendarCheck0 1.25s ease-in-out}}\"}</style><path d=\"M6 5h12q3 0 3 3v10q0 3 -3 3h-12q-3 0 -3 -3v-10q0 -3 3 -3Z\"/><path d=\"M8 3v4\"/><path d=\"M16 3v4\"/><path d=\"M3 10h18\"/><path className=\"pipPixel_CalendarCheck0\" d=\"M9 15l2 2 4-4\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M6 5h12q3 0 3 3v10q0 3 -3 3h-12q-3 0 -3 -3v-10q0 -3 3 -3ZM8 3v4M16 3v4M3 10h18M9 15l2 2 4-4\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default CalendarCheckIcon;\n"
+    }
+  ]
+}

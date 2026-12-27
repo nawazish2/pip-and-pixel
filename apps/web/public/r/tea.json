@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tea",
+  "type": "registry:ui",
+  "title": "Tea",
+  "description": "Tea icon from Pip & Pixel (Everyday, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/tea.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/tea.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TeaIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const TeaIcon = forwardRef<SVGSVGElement, TeaIconProps>(\n  function TeaIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Tea0{16%{transform:rotate(-3.5deg)}45%{transform:rotate(14deg)}68%{transform:rotate(-1.9600000000000002deg)}86%{transform:none}}.pipPixel_Tea0{transform-origin:9px 6px;animation:pipPixel_Tea0 1.25s ease-in-out}}\"}</style><path d=\"M3 6H17V14Q17 21 10 21T3 14Z\"/><path d=\"M17 9Q22 8 22 12Q22 16 17 16\"/><path className=\"pipPixel_Tea0\" d=\"M9 6v5\"/><path className=\"pipPixel_Tea0\" d=\"M7 11h4v4H7Z\"/><path d=\"M6 2h8\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 6H17V14Q17 21 10 21T3 14ZM17 9Q22 8 22 12Q22 16 17 16M9 6v5M7 11h4v4H7ZM6 2h8\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default TeaIcon;\n"
+    }
+  ]
+}

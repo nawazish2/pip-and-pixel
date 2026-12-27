@@ -921,9 +921,12 @@ dialog .desk-controls {
   color: var(--blue);
 }
 @media (min-width: 1200px) {
-  .library-filters .filters {
-    width: 100%;
-    justify-content: space-between;
+  .library-filters .filters select {
+    display: block;
+    cursor: pointer;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--surface);
   }
   .library-filters .filters button {
     padding-inline: 7px;
@@ -940,4 +943,26 @@ dialog .desk-controls {
     border: 1px solid var(--line);
     color: var(--ink);
   }
+}
+
+.motion-search {
+  width: min(100%, 240px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.motion-grid button.motion-tile-stage {
+  width: 100%;
+  cursor: pointer;
+}
+.motion-grid button.motion-tile-stage:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.motion-grid .replay-btn {
+  pointer-events: none;
 }

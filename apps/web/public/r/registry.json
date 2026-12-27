@@ -28,6 +28,18 @@
       ]
     },
     {
+      "name": "airplane",
+      "type": "registry:ui",
+      "title": "Airplane",
+      "description": "Airplane icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/airplane.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -71,6 +83,18 @@
       "files": [
         {
           "path": "components/icons/api.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "archive",
+      "type": "registry:ui",
+      "title": "Archive",
+      "description": "Archive icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/archive.tsx",
           "type": "registry:ui"
         }
       ]
@@ -124,6 +148,18 @@
       ]
     },
     {
+      "name": "at-sign",
+      "type": "registry:ui",
+      "title": "At sign",
+      "description": "At sign icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/at-sign.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bag",
       "type": "registry:ui",
       "title": "Bag",
@@ -131,6 +167,18 @@
       "files": [
         {
           "path": "components/icons/bag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Bar chart icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/bar-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -160,6 +208,18 @@
       ]
     },
     {
+      "name": "bicycle",
+      "type": "registry:ui",
+      "title": "Bicycle",
+      "description": "Bicycle icon from Pip & Pixel (Travel).",
+      "files": [
+        {
+          "path": "components/icons/bicycle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "binary",
       "type": "registry:ui",
       "title": "Binary",
@@ -167,6 +227,18 @@
       "files": [
         {
           "path": "components/icons/binary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "type": "registry:ui",
+      "title": "Book",
+      "description": "Book icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/book.tsx",
           "type": "registry:ui"
         }
       ]
@@ -187,7 +259,7 @@
       "name": "bot",
       "type": "registry:ui",
       "title": "Bot",
-      "description": "Bot icon from Pip & Pixel (AI).",
+      "description": "Bot icon from Pip & Pixel (AI, includes animated variant).",
       "files": [
         {
           "path": "components/icons/bot.tsx",
@@ -232,6 +304,30 @@
       ]
     },
     {
+      "name": "briefcase",
+      "type": "registry:ui",
+      "title": "Briefcase",
+      "description": "Briefcase icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/briefcase.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "broadcast",
+      "type": "registry:ui",
+      "title": "Broadcast",
+      "description": "Broadcast icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/broadcast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "brush",
       "type": "registry:ui",
       "title": "Brush",
@@ -256,6 +352,18 @@
       ]
     },
     {
+      "name": "cake",
+      "type": "registry:ui",
+      "title": "Cake",
+      "description": "Cake icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/cake.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -268,6 +376,18 @@
       ]
     },
     {
+      "name": "calendar-check",
+      "type": "registry:ui",
+      "title": "Calendar check",
+      "description": "Calendar check icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/calendar-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "camera",
       "type": "registry:ui",
       "title": "Camera",
@@ -275,6 +395,18 @@
       "files": [
         {
           "path": "components/icons/camera.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "car",
+      "type": "registry:ui",
+      "title": "Car",
+      "description": "Car icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/car.tsx",
           "type": "registry:ui"
         }
       ]
@@ -311,6 +443,18 @@
       "files": [
         {
           "path": "components/icons/check-circle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checklist",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "Checklist icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/checklist.tsx",
           "type": "registry:ui"
         }
       ]
@@ -359,6 +503,18 @@
       "files": [
         {
           "path": "components/icons/chevron-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clipboard",
+      "type": "registry:ui",
+      "title": "Clipboard",
+      "description": "Clipboard icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/clipboard.tsx",
           "type": "registry:ui"
         }
       ]
@@ -460,6 +616,18 @@
       ]
     },
     {
+      "name": "contacts",
+      "type": "registry:ui",
+      "title": "Contacts",
+      "description": "Contacts icon from Pip & Pixel (Communication).",
+      "files": [
+        {
+          "path": "components/icons/contacts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context",
       "type": "registry:ui",
       "title": "Context",
@@ -479,6 +647,18 @@
       "files": [
         {
           "path": "components/icons/contrast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Conversation icon from Pip & Pixel (Communication).",
+      "files": [
+        {
+          "path": "components/icons/conversation.tsx",
           "type": "registry:ui"
         }
       ]
@@ -700,6 +880,30 @@
       ]
     },
     {
+      "name": "flag",
+      "type": "registry:ui",
+      "title": "Flag",
+      "description": "Flag icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/flag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flower",
+      "type": "registry:ui",
+      "title": "Flower",
+      "description": "Flower icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/flower.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "folder",
       "type": "registry:ui",
       "title": "Folder",
@@ -731,6 +935,18 @@
       "files": [
         {
           "path": "components/icons/friendly-ghost.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fuel",
+      "type": "registry:ui",
+      "title": "Fuel",
+      "description": "Fuel icon from Pip & Pixel (Travel).",
+      "files": [
+        {
+          "path": "components/icons/fuel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -784,6 +1000,18 @@
       ]
     },
     {
+      "name": "glasses",
+      "type": "registry:ui",
+      "title": "Glasses",
+      "description": "Glasses icon from Pip & Pixel (Everyday).",
+      "files": [
+        {
+          "path": "components/icons/glasses.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "globe",
       "type": "registry:ui",
       "title": "Globe",
@@ -823,7 +1051,7 @@
       "name": "happy-folder",
       "type": "registry:ui",
       "title": "Happy folder",
-      "description": "Happy folder icon from Pip & Pixel (Playful).",
+      "description": "Happy folder icon from Pip & Pixel (Playful, includes animated variant).",
       "files": [
         {
           "path": "components/icons/happy-folder.tsx",
@@ -868,6 +1096,30 @@
       ]
     },
     {
+      "name": "hourglass",
+      "type": "registry:ui",
+      "title": "Hourglass",
+      "description": "Hourglass icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/hourglass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ice-cream",
+      "type": "registry:ui",
+      "title": "Ice cream",
+      "description": "Ice cream icon from Pip & Pixel (Everyday).",
+      "files": [
+        {
+          "path": "components/icons/ice-cream.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inbox",
       "type": "registry:ui",
       "title": "Inbox",
@@ -892,6 +1144,18 @@
       ]
     },
     {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "Kanban icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "key",
       "type": "registry:ui",
       "title": "Key",
@@ -899,6 +1163,18 @@
       "files": [
         {
           "path": "components/icons/key.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "keyhole",
+      "type": "registry:ui",
+      "title": "Keyhole",
+      "description": "Keyhole icon from Pip & Pixel (Everyday).",
+      "files": [
+        {
+          "path": "components/icons/keyhole.tsx",
           "type": "registry:ui"
         }
       ]
@@ -923,6 +1199,18 @@
       "files": [
         {
           "path": "components/icons/leaf.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lightbulb",
+      "type": "registry:ui",
+      "title": "Lightbulb",
+      "description": "Lightbulb icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/lightbulb.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1012,6 +1300,18 @@
       ]
     },
     {
+      "name": "mail-open",
+      "type": "registry:ui",
+      "title": "Mail open",
+      "description": "Mail open icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/mail-open.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "map",
       "type": "registry:ui",
       "title": "Map",
@@ -1031,6 +1331,18 @@
       "files": [
         {
           "path": "components/icons/maximize.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "megaphone",
+      "type": "registry:ui",
+      "title": "Megaphone",
+      "description": "Megaphone icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/megaphone.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1067,6 +1379,18 @@
       "files": [
         {
           "path": "components/icons/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mic",
+      "type": "registry:ui",
+      "title": "Mic",
+      "description": "Mic icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/mic.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1156,6 +1480,18 @@
       ]
     },
     {
+      "name": "notebook",
+      "type": "registry:ui",
+      "title": "Notebook",
+      "description": "Notebook icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/notebook.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "notification",
       "type": "registry:ui",
       "title": "Notification",
@@ -1228,6 +1564,18 @@
       ]
     },
     {
+      "name": "passport",
+      "type": "registry:ui",
+      "title": "Passport",
+      "description": "Passport icon from Pip & Pixel (Travel).",
+      "files": [
+        {
+          "path": "components/icons/passport.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pause",
       "type": "registry:ui",
       "title": "Pause",
@@ -1247,6 +1595,30 @@
       "files": [
         {
           "path": "components/icons/pen-tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "type": "registry:ui",
+      "title": "Phone",
+      "description": "Phone icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/phone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Pie chart",
+      "description": "Pie chart icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/pie-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1336,6 +1708,18 @@
       ]
     },
     {
+      "name": "rainbow",
+      "type": "registry:ui",
+      "title": "Rainbow",
+      "description": "Rainbow icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/rainbow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "reasoning",
       "type": "registry:ui",
       "title": "Reasoning",
@@ -1396,6 +1780,18 @@
       ]
     },
     {
+      "name": "reply",
+      "type": "registry:ui",
+      "title": "Reply",
+      "description": "Reply icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/reply.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rollback",
       "type": "registry:ui",
       "title": "Rollback",
@@ -1408,6 +1804,18 @@
       ]
     },
     {
+      "name": "route",
+      "type": "registry:ui",
+      "title": "Route",
+      "description": "Route icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/route.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ruler",
       "type": "registry:ui",
       "title": "Ruler",
@@ -1415,6 +1823,30 @@
       "files": [
         {
           "path": "components/icons/ruler.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sailboat",
+      "type": "registry:ui",
+      "title": "Sailboat",
+      "description": "Sailboat icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sailboat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scissors",
+      "type": "registry:ui",
+      "title": "Scissors",
+      "description": "Scissors icon from Pip & Pixel (Everyday).",
+      "files": [
+        {
+          "path": "components/icons/scissors.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1492,10 +1924,22 @@
       ]
     },
     {
+      "name": "signpost",
+      "type": "registry:ui",
+      "title": "Signpost",
+      "description": "Signpost icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/signpost.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sleepy-cloud",
       "type": "registry:ui",
       "title": "Sleepy cloud",
-      "description": "Sleepy cloud icon from Pip & Pixel (Playful).",
+      "description": "Sleepy cloud icon from Pip & Pixel (Playful, includes animated variant).",
       "files": [
         {
           "path": "components/icons/sleepy-cloud.tsx",
@@ -1552,6 +1996,30 @@
       ]
     },
     {
+      "name": "sticky-note",
+      "type": "registry:ui",
+      "title": "Sticky note",
+      "description": "Sticky note icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sticky-note.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "suitcase",
+      "type": "registry:ui",
+      "title": "Suitcase",
+      "description": "Suitcase icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/suitcase.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sun",
       "type": "registry:ui",
       "title": "Sun",
@@ -1583,6 +2051,42 @@
       "files": [
         {
           "path": "components/icons/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "type": "registry:ui",
+      "title": "Target",
+      "description": "Target icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/target.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tea",
+      "type": "registry:ui",
+      "title": "Tea",
+      "description": "Tea icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/tea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tent",
+      "type": "registry:ui",
+      "title": "Tent",
+      "description": "Tent icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/tent.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1624,10 +2128,34 @@
       ]
     },
     {
+      "name": "ticket",
+      "type": "registry:ui",
+      "title": "Ticket",
+      "description": "Ticket icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/ticket.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "Timer icon from Pip & Pixel (Productivity, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/timer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tiny-rocket",
       "type": "registry:ui",
       "title": "Tiny rocket",
-      "description": "Tiny rocket icon from Pip & Pixel (Playful).",
+      "description": "Tiny rocket icon from Pip & Pixel (Playful, includes animated variant).",
       "files": [
         {
           "path": "components/icons/tiny-rocket.tsx",
@@ -1660,6 +2188,18 @@
       ]
     },
     {
+      "name": "train",
+      "type": "registry:ui",
+      "title": "Train",
+      "description": "Train icon from Pip & Pixel (Travel, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/train.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trash",
       "type": "registry:ui",
       "title": "Trash",
@@ -1672,6 +2212,18 @@
       ]
     },
     {
+      "name": "typing",
+      "type": "registry:ui",
+      "title": "Typing",
+      "description": "Typing icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/typing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "typography",
       "type": "registry:ui",
       "title": "Typography",
@@ -1679,6 +2231,18 @@
       "files": [
         {
           "path": "components/icons/typography.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "umbrella",
+      "type": "registry:ui",
+      "title": "Umbrella",
+      "description": "Umbrella icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/umbrella.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1744,6 +2308,18 @@
       ]
     },
     {
+      "name": "video",
+      "type": "registry:ui",
+      "title": "Video",
+      "description": "Video icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/video.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "voice",
       "type": "registry:ui",
       "title": "Voice",
@@ -1780,6 +2356,18 @@
       ]
     },
     {
+      "name": "watch",
+      "type": "registry:ui",
+      "title": "Watch",
+      "description": "Watch icon from Pip & Pixel (Everyday, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/watch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "webhook",
       "type": "registry:ui",
       "title": "Webhook",
@@ -1787,6 +2375,18 @@
       "files": [
         {
           "path": "components/icons/webhook.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wifi",
+      "type": "registry:ui",
+      "title": "Wifi",
+      "description": "Wifi icon from Pip & Pixel (Communication, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/wifi.tsx",
           "type": "registry:ui"
         }
       ]

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation",
+  "type": "registry:ui",
+  "title": "Conversation",
+  "description": "Conversation icon from Pip & Pixel (Communication).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/conversation.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/conversation.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ConversationIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ConversationIcon = forwardRef<SVGSVGElement, ConversationIconProps>(\n  function ConversationIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 3h8q3 0 3 3v4q0 3 -3 3h-3l-4 3v-3h-1q-3 0 -3 -3v-4q0 -3 3 -3ZM16 8h3q3 0 3 3v4q0 3-3 3v3l-4-3h-4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ConversationIcon;\n"
+    }
+  ]
+}
