@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Download } from "pip-and-pixel";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/SiteNav";
 import { CampfireFooter } from "@/components/CampfireFooter";
 import "./globals.css";
@@ -18,9 +19,10 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pip-and-pixel.vercel.app"),
   title: "Pip & Pixel — Little icons. Big personality.",
   description:
-    "50 handcrafted 24x24 SVG icons, 13 pure-CSS animations, React package with PipProvider, shadcn registry, and local MCP server.",
+    "100 handcrafted 24x24 SVG icons, 30 pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.",
   icons: { icon: "/art/mark.svg" },
 };
 
@@ -60,6 +62,7 @@ export default function RootLayout({
         </header>
         {children}
         <CampfireFooter />
+        <Analytics />
       </body>
     </html>
   );

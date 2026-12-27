@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-import "../../../mcp/server.mjs";
+import "../dist/mcp/server.mjs";

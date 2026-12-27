@@ -1069,6 +1069,20 @@ if (existsSync("apps/web")) {
   cpSync("llms.txt", join(webPublic, "llms.txt"));
 }
 
+// 7. Sync self-contained assets into packages/mcp so `npx -y pip-and-pixel-mcp` works standalone
+const mcpPkgDir = "packages/mcp";
+if (existsSync(mcpPkgDir)) {
+  const mcpDataDir = join(mcpPkgDir, "dist");
+  rmSync(mcpDataDir, { recursive: true, force: true });
+  mkdirSync(join(mcpDataDir, "scripts"), { recursive: true });
+  mkdirSync(join(mcpDataDir, "mcp"), { recursive: true });
+  cpSync("Icons", join(mcpDataDir, "Icons"), { recursive: true });
+  cpSync("Motion", join(mcpDataDir, "Motion"), { recursive: true });
+  cpSync("registry.json", join(mcpDataDir, "registry.json"));
+  cpSync("scripts/catalog.mjs", join(mcpDataDir, "scripts/catalog.mjs"));
+  cpSync("mcp/server.mjs", join(mcpDataDir, "mcp/server.mjs"));
+}
+
 console.log(
-  `Generated packages/react (${registry.icons.length} TSX icons + PipProvider) and public/r (${shadcnRegistryItems.length} shadcn registry items).`,
+  `Generated packages/react (${registry.icons.length} TSX icons + PipProvider), packages/mcp (standalone dist), and public/r (${shadcnRegistryItems.length} shadcn registry items).`,
 );
