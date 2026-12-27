@@ -6,7 +6,7 @@ import { IconInspector } from "./IconInspector";
 
 const TINTS: Record<string, string> = {
   heart: "#ffe3e1",
-  home: "#dcecff",
+  download: "#dcecff",
   coffee: "#ffe6cf",
   camera: "#dcecff",
   bookmark: "#ffedb8",
@@ -34,10 +34,14 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
               aria-label={icon.name}
               aria-pressed={active}
               className="sample-tile"
-              style={active ? { backgroundColor: TINTS[icon.id] ?? "#e9efff" } : undefined}
+              style={
+                active
+                  ? { backgroundColor: TINTS[icon.id] ?? "#e9efff" }
+                  : undefined
+              }
               onClick={() => setSelected(icon)}
             >
-              <Icon size={26} />
+              <Icon size={28} animated={!!icon.motion} trigger="hover" />
             </button>
           );
         })}

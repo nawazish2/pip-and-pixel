@@ -13,7 +13,7 @@ const palette = [
 const notes = [
   {
     q: "Why a 24×24 viewBox with 1.75px default stroke?",
-    a: "At 16px to 24px UI sizes, 2px strokes feel heavy on dense shapes while 1.5px can feel faint next to medium-weight Inter or Plus Jakarta Sans. 1.75px with round caps and joins hits the visual sweet spot.",
+    a: "At 16px to 24px UI sizes, 2px strokes feel heavy on dense shapes while 1.5px can feel faint next to medium-weight DM Sans. 1.75px with round caps and joins hits the visual sweet spot.",
   },
   {
     q: "How does pure-CSS motion stay accessible?",
@@ -31,7 +31,10 @@ export default function DesignPage() {
       <ChapterBanner page="design" />
 
       <section className="page-section">
-        <div className="shell" style={{ display: "grid", gap: 24, maxWidth: 860 }}>
+        <div
+          className="shell"
+          style={{ display: "grid", gap: 24, maxWidth: 860 }}
+        >
           <div className="card-panel">
             <h3>Optical scale comparison</h3>
             <p style={{ marginTop: 6 }}>
@@ -55,7 +58,10 @@ export default function DesignPage() {
                 { label: "24px", el: <Compass size={24} /> },
                 { label: "36px", el: <Compass size={36} /> },
                 { label: "animated", el: <Heart size={24} animated /> },
-                { label: "hover", el: <Search size={24} animated trigger="hover" /> },
+                {
+                  label: "hover",
+                  el: <Search size={24} animated trigger="hover" />,
+                },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -66,7 +72,13 @@ export default function DesignPage() {
                     gap: 10,
                   }}
                 >
-                  <div style={{ height: 36, display: "grid", placeItems: "center" }}>
+                  <div
+                    style={{
+                      height: 36,
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
                     {s.el}
                   </div>
                   <code style={{ fontSize: "0.72rem", color: "var(--muted)" }}>

@@ -46,6 +46,7 @@ export function RealUiPreview() {
   return (
     <PipProvider size={16} strokeWidth={1.75} color={ink}>
       <div
+        className="workspace"
         style={{
           borderRadius: 16,
           border: `1px solid ${border}`,
@@ -110,7 +111,11 @@ export function RealUiPreview() {
                   textAlign: "left",
                 }}
               >
-                <Icon color="currentColor" animated={label === "Home"} trigger="hover" />
+                <Icon
+                  color="currentColor"
+                  animated={label === "Home"}
+                  trigger="hover"
+                />
                 <span>{label}</span>
               </button>
             );
@@ -151,7 +156,9 @@ export function RealUiPreview() {
               <button
                 type="button"
                 aria-label="Toggle notifications"
-                onClick={() => setBell((b) => (b === "active" ? "muted" : "active"))}
+                onClick={() =>
+                  setBell((b) => (b === "active" ? "muted" : "active"))
+                }
                 style={{
                   width: 32,
                   height: 32,
@@ -186,7 +193,15 @@ export function RealUiPreview() {
           </div>
 
           {/* Sample Release Card */}
-          <div style={{ padding: 20, display: "grid", gap: 14, flex: 1, alignContent: "center" }}>
+          <div
+            style={{
+              padding: 20,
+              display: "grid",
+              gap: 14,
+              flex: 1,
+              alignContent: "center",
+            }}
+          >
             <div
               style={{
                 padding: 16,
@@ -197,13 +212,23 @@ export function RealUiPreview() {
                 gap: 12,
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
                 <div>
                   <strong style={{ fontSize: "0.9rem", color: ink }}>
                     Release v1.0 · {nav}
                   </strong>
-                  <p style={{ fontSize: "0.78rem", color: muted, marginTop: 2 }}>
-                    All buttons below use live stateful icons at 16px inside PipProvider.
+                  <p
+                    style={{ fontSize: "0.78rem", color: muted, marginTop: 2 }}
+                  >
+                    All buttons below use live stateful icons at 16px inside
+                    PipProvider.
                   </p>
                 </div>
                 <button
@@ -229,14 +254,20 @@ export function RealUiPreview() {
                   }}
                 >
                   <DownloadStateIcon state={dl} />
-                  {dl === "idle" ? "Export" : dl === "loading" ? "Building..." : "Ready"}
+                  {dl === "idle"
+                    ? "Export"
+                    : dl === "loading"
+                      ? "Building..."
+                      : "Ready"}
                 </button>
               </div>
 
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <button
                   type="button"
-                  onClick={() => setLiked((v) => (v === "idle" ? "liked" : "idle"))}
+                  onClick={() =>
+                    setLiked((v) => (v === "idle" ? "liked" : "idle"))
+                  }
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -256,7 +287,9 @@ export function RealUiPreview() {
 
                 <button
                   type="button"
-                  onClick={() => setSaved((v) => (v === "idle" ? "saved" : "idle"))}
+                  onClick={() =>
+                    setSaved((v) => (v === "idle" ? "saved" : "idle"))
+                  }
                   style={{
                     display: "inline-flex",
                     alignItems: "center",

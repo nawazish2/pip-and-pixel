@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Download } from "pip-and-pixel";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/SiteNav";
 import { CampfireFooter } from "@/components/CampfireFooter";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-});
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
+import "./workshop.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
@@ -32,10 +21,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/dm-sans-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <header className="site-header">
           <div className="shell header-inner">
@@ -45,14 +40,6 @@ export default function RootLayout({
             </Link>
             <SiteNav />
             <div className="header-actions">
-              <a
-                href="/registry.json"
-                className="btn-outline"
-                target="_blank"
-                rel="noopener"
-              >
-                registry.json
-              </a>
               <Link href="/docs" className="btn-primary">
                 <Download size={15} />
                 Install

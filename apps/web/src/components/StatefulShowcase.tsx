@@ -74,7 +74,9 @@ export function StatefulShowcase() {
       tint: "#ddf2dd",
       snippet: `<DownloadStateIcon state="${dl}" />`,
       onClick: () =>
-        setDl((s) => (s === "idle" ? "loading" : s === "loading" ? "done" : "idle")),
+        setDl((s) =>
+          s === "idle" ? "loading" : s === "loading" ? "done" : "idle",
+        ),
       icon: <DownloadStateIcon size={26} state={dl} />,
     },
     {
@@ -176,7 +178,8 @@ export function StatefulShowcase() {
       state: chev,
       tint: "#f2f1ec",
       snippet: `<ChevronStateIcon state="${chev}" />`,
-      onClick: () => setChev((s) => (s === "collapsed" ? "expanded" : "collapsed")),
+      onClick: () =>
+        setChev((s) => (s === "collapsed" ? "expanded" : "collapsed")),
       icon: <ChevronStateIcon size={26} state={chev} />,
     },
     {
@@ -228,11 +231,14 @@ export function StatefulShowcase() {
       tint: "#ddf2dd",
       snippet: `<SyncStateIcon state="${sync}" />`,
       onClick: () =>
-        setSync((s) => (s === "idle" ? "syncing" : s === "syncing" ? "done" : "idle")),
+        setSync((s) =>
+          s === "idle" ? "syncing" : s === "syncing" ? "done" : "idle",
+        ),
       icon: <SyncStateIcon size={26} state={sync} />,
     },
   ];
 
+  const [expanded, expand] = useState(false);
   const current = items.find((i) => i.key === active) ?? items[0];
   const fullCode = `import { ${current.name} } from "pip-and-pixel";\n\n${current.snippet}`;
 
@@ -245,7 +251,7 @@ export function StatefulShowcase() {
           gap: 10,
         }}
       >
-        {items.map((item) => (
+        {items.slice(0, expanded ? items.length : 4).map((item) => (
           <button
             key={item.key}
             type="button"
@@ -285,7 +291,14 @@ export function StatefulShowcase() {
             >
               {item.icon}
             </span>
-            <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+            <span
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+                minWidth: 0,
+              }}
+            >
               <strong style={{ fontSize: "0.82rem", color: "var(--ink)" }}>
                 {item.name}
               </strong>
@@ -306,9 +319,19 @@ export function StatefulShowcase() {
         ))}
       </div>
 
+      <button
+        className="show-states"
+        aria-expanded={expanded}
+        onClick={() => {
+          if (expanded) setActive("download");
+          expand(!expanded);
+        }}
+      >
+        {expanded ? "Show fewer" : "Explore all 16 components ↓"}
+      </button>
       <div className="code-box">
         <div className="code-head">
-          <span>Click any of the 16 stateful icons above to cycle its UI state</span>
+          <span>Choose an icon to change its state</span>
           <CopyButton value={fullCode} label="Copy JSX" />
         </div>
         <pre>

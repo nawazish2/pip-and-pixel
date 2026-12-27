@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { PipProvider } from "pip-and-pixel";
+import {
+  DownloadStateIcon,
+  Search,
+  Share,
+  Copy,
+  Download,
+} from "pip-and-pixel";
 import { getIconComponent, toPascal, type RegistryIcon } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
@@ -23,28 +29,69 @@ const TINTS: Record<string, string> = {
 export function IconInspector({
   icon,
   hideDetailLink = false,
+  initialSize = 24,
+  initialStroke = 1.75,
+  dark = false,
 }: {
   icon: RegistryIcon;
   hideDetailLink?: boolean;
+  initialSize?: number;
+  initialStroke?: number;
+  dark?: boolean;
 }) {
-  const [size, setSize] = useState(24);
-  const [stroke, setStroke] = useState(1.75);
-  const [color, setColor] = useState("#0f172a");
+  const [size, setSize] = useState(initialSize);
+  const [stroke, setStroke] = useState(initialStroke);
+  const [color, setColor] = useState(dark ? "#f8fafc" : "#0f172a");
   const [animated, setAnimated] = useState(Boolean(icon.motion));
   const [run, setRun] = useState(0);
   const [codeTab, setCodeTab] = useState<"react" | "shadcn">("react");
 
+  const [view, setView] = useState(icon.id === "download" ? "Button" : "Icon");
+  const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
+  const source = useRef<HTMLSpanElement>(null);
+  const [night, setNight] = useState(dark);
+  useEffect(() => {
+    if (!hideDetailLink) return;
+    const params = new URLSearchParams(location.search);
+    const width = Number(params.get("size")),
+      weight = Number(params.get("stroke")),
+      ink = params.get("ink");
+    if (width >= 16 && width <= 48 && width % 2 === 0) setSize(width);
+    if (weight >= 1 && weight <= 2.5 && Number.isInteger(weight * 4))
+      setStroke(weight);
+    if (ink && /^[a-f0-9]{6}$/i.test(ink)) setColor("#" + ink);
+    if (params.has("animated"))
+      setAnimated(Boolean(icon.motion) && params.get("animated") === "1");
+    setNight(params.get("night") === "1");
+  }, [hideDetailLink, icon]);
+  const [svg, setSvg] = useState("");
+  useEffect(() => {
+    setSvg(source.current?.querySelector("svg")?.outerHTML ?? "");
+  }, [size, stroke, color, animated, icon]);
+  useEffect(() => {
+    if (phase === "idle") return;
+    const timer = window.setTimeout(
+      () => setPhase(phase === "loading" ? "done" : "idle"),
+      phase === "loading" ? 850 : 1400,
+    );
+    return () => clearTimeout(timer);
+  }, [phase]);
+  const file = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   const Icon = getIconComponent(icon.name);
   const comp = toPascal(icon.name);
-  const tint = TINTS[icon.id] ?? "#f3f6ff";
+  const tint = night ? "#1b293e" : (TINTS[icon.id] ?? "#f3f6ff");
   const reactSnippet = `import { ${comp} } from "pip-and-pixel";\n\n<${comp} size={${size}} strokeWidth={${stroke}}${color !== "#0f172a" ? ` color="${color}"` : ""}${animated && icon.motion ? " animated" : ""} />`;
   const shadcnCmd = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
 
   return (
     <div className="desk-panel">
-      <div className="desk-stage" style={{ backgroundColor: tint }}>
+      <div
+        className="desk-stage"
+        data-night={night}
+        style={{ backgroundColor: tint }}
+      >
         <div className="desk-stage-top">
-          <h3>{icon.name}</h3>
+          {hideDetailLink ? <span /> : <h3>{icon.name}</h3>}
           {icon.motion && (
             <div className="segmented" role="group" aria-label="Icon style">
               <button
@@ -69,20 +116,87 @@ export function IconInspector({
         </div>
 
         <div className="desk-canvas">
-          <PipProvider
-            size={size * 3}
-            strokeWidth={stroke}
-            color={color}
-            animated={animated}
-          >
-            <Icon key={`${icon.id}-${animated}-${run}`} />
-          </PipProvider>
+          <span ref={source} hidden>
+            <Icon
+              size={size}
+              strokeWidth={stroke}
+              color={color}
+              animated={animated}
+            />
+          </span>
+          <div className="scene" key={view + "-" + run + "-" + animated}>
+            {view === "Icon" ? (
+              <Icon
+                size={size * 3}
+                color={color}
+                strokeWidth={stroke}
+                animated={animated}
+              />
+            ) : (
+              <div className="context-preview" data-night={night}>
+                {view === "Toolbar" && (
+                  <>
+                    <Search size={20} />
+                    <Copy size={20} />
+                  </>
+                )}
+                <a
+                  href={file}
+                  download={icon.id + ".svg"}
+                  title="Download SVG"
+                  aria-label={"Download " + icon.name + " SVG"}
+                  onClick={(e) => {
+                    if (phase !== "idle") e.preventDefault();
+                    else setPhase("loading");
+                  }}
+                >
+                  {icon.id === "download" && animated ? (
+                    <DownloadStateIcon
+                      size={size}
+                      strokeWidth={stroke}
+                      color={color}
+                      state={phase}
+                    />
+                  ) : (
+                    <Icon
+                      size={size}
+                      color={color}
+                      strokeWidth={stroke}
+                      animated={animated}
+                    />
+                  )}
+                  {view === "Button" && (
+                    <span aria-live="polite">
+                      {phase === "done"
+                        ? "Download started"
+                        : phase === "loading"
+                          ? "Saving…"
+                          : "Download SVG"}
+                    </span>
+                  )}
+                </a>
+                {view === "Toolbar" && <Share size={20} />}
+              </div>
+            )}
+          </div>
+          <div className="segmented" aria-label="Preview context" role="group">
+            {["Icon", "Button", "Toolbar"].map((v) => (
+              <button
+                key={v}
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
         </div>
-
         <div className="desk-stage-bottom">
           <span className="scale-pill">
-            <Icon size={Math.min(size, 24)} strokeWidth={stroke} color={color} />
-            <span>{size}px · 3× stage</span>
+            <Icon size={size} strokeWidth={stroke} color={color} />
+            <span>
+              {size}px {view === "Icon" ? "· 3× preview" : ""}
+            </span>
           </span>
           {icon.motion && animated && (
             <button
@@ -127,17 +241,19 @@ export function IconInspector({
           <div className="control-row">
             <span>Color</span>
             <div className="swatch-row">
-              {["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"].map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-label={`Color ${c}`}
-                  aria-pressed={color === c}
-                  className="swatch-dot"
-                  onClick={() => setColor(c)}
-                  style={{ background: c }}
-                />
-              ))}
+              {["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"].map(
+                (c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-label={`Color ${c}`}
+                    aria-pressed={color === c}
+                    className="swatch-dot"
+                    onClick={() => setColor(c)}
+                    style={{ background: c }}
+                  />
+                ),
+              )}
               <input
                 type="color"
                 aria-label="Custom color"
@@ -178,10 +294,23 @@ export function IconInspector({
           </pre>
         </div>
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className="export-row">
+          <CopyButton value={svg} label="Copy SVG" />
+          <a
+            href={file}
+            download={icon.id + ".svg"}
+            className="btn-outline"
+            onClick={() => setPhase("loading")}
+          >
+            <Download size={16} />
+            Save SVG
+          </a>
           {!hideDetailLink && (
-            <Link href={`/icons/${icon.id}`} className="btn-outline">
-              Open /icons/{icon.id}
+            <Link
+              href={`/icons/${icon.id}?size=${size}&stroke=${stroke}&ink=${color.slice(1)}&animated=${Number(animated)}&night=${Number(night)}`}
+              className="btn-outline"
+            >
+              Details →
             </Link>
           )}
           <a
@@ -190,7 +319,7 @@ export function IconInspector({
             target="_blank"
             rel="noopener"
           >
-            /r/{icon.id}.json
+            Registry ↗
           </a>
         </div>
       </div>
