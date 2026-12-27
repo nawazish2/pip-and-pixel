@@ -40,8 +40,13 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
       setPreset(PRESETS.find((p) => p.id === data.preset) || PRESETS[0]);
       setDarkPreview(data.dark === true);
     } catch {}
+    const paramIcon = new URLSearchParams(window.location.search).get("icon");
+    if (paramIcon) {
+      const match = icons.find((i) => i.id === paramIcon);
+      if (match) select(match);
+    }
     setReady(true);
-  }, []);
+  }, [icons]);
   useEffect(() => {
     if (ready)
       try {
@@ -58,7 +63,12 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
   }, [ready, query, category, preset, darkPreview]);
   useEffect(() => {
     if (selected) dialog.current?.showModal();
-  }, [selected]);
+    if (!ready) return;
+    const url = new URL(window.location.href);
+    if (selected) url.searchParams.set("icon", selected.id);
+    else url.searchParams.delete("icon");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, [selected, ready]);
   const [hover, setHover] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 

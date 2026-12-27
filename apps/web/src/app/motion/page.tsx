@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Moon, Sun } from "pip-and-pixel";
-import { registry, getIconComponent } from "@/lib/catalog";
+import { Check, Copy, Moon, Sun } from "pip-and-pixel";
+import { registry, getIconComponent, toPascal } from "@/lib/catalog";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
 const TINTS = ["#dcecff", "#ffe3e1", "#ffedb8", "#e7e1ff", "#ddf2dd", "#ffe6cf"];
@@ -14,6 +14,17 @@ export default function MotionPage() {
   const [runs, setRuns] = useState<Record<string, number>>({});
   const [hoverMode, setHoverMode] = useState(false);
   const [darkPreview, setDarkPreview] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const copyJsx = async (id: string, name: string) => {
+    const comp = toPascal(name);
+    const snippet = hoverMode
+      ? `<${comp} animated trigger="hover" />`
+      : `<${comp} animated />`;
+    await navigator.clipboard.writeText(snippet);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1300);
+  };
 
   return (
     <main>
@@ -95,15 +106,38 @@ export default function MotionPage() {
                       justifyContent: "space-between",
                       alignItems: "center",
                       padding: "10px 6px 2px",
+                      gap: 8,
                     }}
                   >
                     <strong style={{ fontSize: "0.875rem" }}>{icon.name}</strong>
-                    <Link
-                      href={`/icons/${icon.id}`}
-                      style={{ fontSize: "0.75rem", color: "var(--blue)", fontWeight: 500 }}
-                    >
-                      Inspect →
-                    </Link>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <button
+                        type="button"
+                        aria-label={`Copy ${icon.name} JSX`}
+                        onClick={() => copyJsx(icon.id, icon.name)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          fontSize: "0.75rem",
+                          color: copiedId === icon.id ? "var(--blue)" : "var(--muted)",
+                          fontWeight: 500,
+                          background: "none",
+                          border: "none",
+                          padding: 0,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {copiedId === icon.id ? <Check size={12} /> : <Copy size={12} />}
+                        {copiedId === icon.id ? "Copied" : "JSX"}
+                      </button>
+                      <Link
+                        href={`/icons/${icon.id}`}
+                        style={{ fontSize: "0.75rem", color: "var(--blue)", fontWeight: 500 }}
+                      >
+                        Inspect →
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );

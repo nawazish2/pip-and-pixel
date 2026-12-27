@@ -54,8 +54,17 @@ const reactPkg = {
   name: "pip-and-pixel",
   version: pkg.version,
   description:
-    "Pip & Pixel icon library for React. 50 handcrafted 24x24 SVGs with optional pure-CSS motion and PipProvider defaults.",
+    "Pip & Pixel icon library for React. 100 handcrafted 24x24 SVGs, 30 pure-CSS animations, and 16 stateful icons with PipProvider defaults.",
   license: "MIT",
+  homepage: "https://pip-and-pixel.vercel.app",
+  repository: {
+    type: "git",
+    url: "https://github.com/nawazish2/pip-and-pixel.git",
+    directory: "packages/react",
+  },
+  bugs: {
+    url: "https://github.com/nawazish2/pip-and-pixel/issues",
+  },
   type: "module",
   sideEffects: false,
   main: "./dist/index.js",
