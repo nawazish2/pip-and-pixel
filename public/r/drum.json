@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drum",
+  "type": "registry:ui",
+  "title": "Drum",
+  "description": "Drum icon from Pip & Pixel (Audio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/drum.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/drum.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface DrumIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const DrumIcon = forwardRef<SVGSVGElement, DrumIconProps>(\n  function DrumIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 11C3 7 21 7 21 11C21 15 3 15 3 11ZM3 11V18C3 22 21 22 21 18V11M5 3L11 9M19 3L15 7M6 19L9 14L12 20L15 14L18 19\"/>\n      </svg>\n    );\n  },\n);\n\nexport default DrumIcon;\n"
+    }
+  ]
+}

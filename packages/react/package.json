@@ -1,7 +1,7 @@
 {
   "name": "pip-and-pixel",
   "version": "0.17.0",
-  "description": "Pip & Pixel icon library for React. 200 handcrafted 24x24 SVGs, 75 pure-CSS animations, and 16 stateful icons with PipProvider defaults.",
+  "description": "Pip & Pixel icon library for React. 250 handcrafted 24x24 SVGs, 95 pure-CSS animations, and 16 stateful icons with PipProvider defaults.",
   "license": "MIT",
   "homepage": "https://pip-and-pixel.vercel.app",
   "repository": {

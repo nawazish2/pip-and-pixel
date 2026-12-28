@@ -1,3 +1,4 @@
+import { iconCount, motionCount } from "@/lib/catalog";
 import { Compass, Heart, Search } from "pip-and-pixel";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
@@ -21,7 +22,7 @@ const notes = [
   },
   {
     q: "Why keep one source of truth for React, shadcn, and MCP?",
-    a: "All 200 static SVGs and 75 motion SVGs live in Icons/ and Motion/. A single validation and generation pipeline builds packages/react, public/r/*.json, registry.json, and llms.txt so nothing drifts.",
+    a: `All ${iconCount} static SVGs and ${motionCount} motion SVGs live in Icons/ and Motion/. A single validation and generation pipeline builds packages/react, public/r/*.json, registry.json, and llms.txt so nothing drifts.`,
   },
 ];
 

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thermometer",
+  "type": "registry:ui",
+  "title": "Thermometer",
+  "description": "Thermometer icon from Pip & Pixel (Weather).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/thermometer.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/thermometer.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface ThermometerIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const ThermometerIcon = forwardRef<SVGSVGElement, ThermometerIconProps>(\n  function ThermometerIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M8 14V6A3 3 0 0 1 14 6V14A4.5 4.5 0 1 1 8 14ZM11 10V17.5M18 5H21M18 9H20\"/>\n      </svg>\n    );\n  },\n);\n\nexport default ThermometerIcon;\n"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
+import { motionCount } from "@/lib/catalog";
 export const metadata = {
   title: "Motion gallery · Pip & Pixel",
-  description: "Replay 75 animated SVG icons with CSS motion and reduced motion support.",
+  description: `Replay ${motionCount} animated SVG icons with CSS motion and reduced motion support.`,
   alternates: { canonical: "/motion" },
 };
 

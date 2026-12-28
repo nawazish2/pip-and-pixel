@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tornado",
+  "type": "registry:ui",
+  "title": "Tornado",
+  "description": "Tornado icon from Pip & Pixel (Weather).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/tornado.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/tornado.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface TornadoIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const TornadoIcon = forwardRef<SVGSVGElement, TornadoIconProps>(\n  function TornadoIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M2 5C2 1 22 1 22 5C22 9 2 9 2 5ZM4 10Q12 13 20 10M7 14Q12 16 17 14M8 18H14M9 21H11\"/>\n      </svg>\n    );\n  },\n);\n\nexport default TornadoIcon;\n"
+    }
+  ]
+}

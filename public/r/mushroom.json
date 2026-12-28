@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mushroom",
+  "type": "registry:ui",
+  "title": "Mushroom",
+  "description": "Mushroom icon from Pip & Pixel (Companions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/mushroom.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/mushroom.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface MushroomIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const MushroomIcon = forwardRef<SVGSVGElement, MushroomIconProps>(\n  function MushroomIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 13C0 13 4 3 12 3C20 3 24 13 20 13ZM8 13Q4 22 12 21Q20 22 16 13M10 16V17M14 16V17M8 9H8.5M13 6V6.5M16 10H16.5\"/>\n      </svg>\n    );\n  },\n);\n\nexport default MushroomIcon;\n"
+    }
+  ]
+}

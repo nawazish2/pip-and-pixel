@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paw",
+  "type": "registry:ui",
+  "title": "Paw",
+  "description": "Paw icon from Pip & Pixel (Companions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/paw.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/paw.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PawIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PawIcon = forwardRef<SVGSVGElement, PawIconProps>(\n  function PawIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M6 16Q12 6 18 16Q21 22 15 21Q12 20 9 21Q3 22 6 16ZM3 9Q1 12 5 13Q7 11 3 9ZM8 4Q5 6 9 9Q12 7 8 4ZM16 4Q12 7 15 9Q19 6 16 4ZM21 9Q17 11 19 13Q23 12 21 9Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PawIcon;\n"
+    }
+  ]
+}

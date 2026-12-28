@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bank",
+  "type": "registry:ui",
+  "title": "Bank",
+  "description": "Bank icon from Pip & Pixel (Finance).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/bank.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/bank.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface BankIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const BankIcon = forwardRef<SVGSVGElement, BankIconProps>(\n  function BankIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M2 9L12 3L22 9ZM6 12V17M12 12V17M18 12V17M3 20H21\"/>\n      </svg>\n    );\n  },\n);\n\nexport default BankIcon;\n"
+    }
+  ]
+}

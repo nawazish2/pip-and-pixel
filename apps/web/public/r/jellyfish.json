@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "jellyfish",
+  "type": "registry:ui",
+  "title": "Jellyfish",
+  "description": "Jellyfish icon from Pip & Pixel (Companions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/jellyfish.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/jellyfish.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface JellyfishIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const JellyfishIcon = forwardRef<SVGSVGElement, JellyfishIconProps>(\n  function JellyfishIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 13Q3 3 12 3Q21 3 21 13ZM8 9V10M16 9V10M6 13C9 16 3 17 6 20M12 13C15 17 9 18 12 22M18 13C21 16 15 17 18 20\"/>\n      </svg>\n    );\n  },\n);\n\nexport default JellyfishIcon;\n"
+    }
+  ]
+}

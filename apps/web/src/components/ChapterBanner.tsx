@@ -1,19 +1,20 @@
 "use client";
 
+import { iconCount, motionCount } from "@/lib/catalog";
 import { useState } from "react";
 
 const pages = {
   library: [
     "Icon",
     "library",
-    "200 icons. Pick one to customize, copy or download.",
+    `${iconCount} icons. Pick one to customize, copy or download.`,
     "#d4eaff",
     "#2553d4",
   ],
   motion: [
     "Motion",
     "gallery",
-    "75 animated icons. Replay a drawing or try the whole set.",
+    `${motionCount} animated icons. Replay a drawing or try the whole set.`,
     "#e5dfff",
     "#6245b1",
   ],

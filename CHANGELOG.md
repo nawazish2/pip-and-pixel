@@ -2,6 +2,11 @@
 
 All notable changes to Pip & Pixel are documented in this file.
 
+## Unreleased
+
+- Added 50 icons across Craft, Finance, Weather, Audio and Companions. The catalog now contains 250 icons and 276 shadcn items.
+- Added 20 optional CSS animations for a total of 95. All 20 share their resting geometry with the static SVGs.
+
 ## [0.17.0] - Unreleased
 
 - Added 50 icons across Productivity, Communication, Travel and Everyday for a total of 200.

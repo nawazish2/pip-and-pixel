@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cassette",
+  "type": "registry:ui",
+  "title": "Cassette",
+  "description": "Cassette icon from Pip & Pixel (Audio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/cassette.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/cassette.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CassetteIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const CassetteIcon = forwardRef<SVGSVGElement, CassetteIconProps>(\n  function CassetteIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM6 20L8 16H16L18 20M8 8H16A2.5 2.5 0 0 1 16 13H8A2.5 2.5 0 0 1 8 8ZM9 10.5H9.2M15 10.5H15.2\"/>\n      </svg>\n    );\n  },\n);\n\nexport default CassetteIcon;\n"
+    }
+  ]
+}

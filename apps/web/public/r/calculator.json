@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calculator",
+  "type": "registry:ui",
+  "title": "Calculator",
+  "description": "Calculator icon from Pip & Pixel (Finance).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/calculator.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/calculator.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CalculatorIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const CalculatorIcon = forwardRef<SVGSVGElement, CalculatorIconProps>(\n  function CalculatorIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M7 2.5H17Q20 2.5 20 6V18Q20 21.5 17 21.5H7Q4 21.5 4 18V6Q4 2.5 7 2.5ZM8 7H16M8 12V12.4M12 12V12.4M16 12V17M8 17V17.4M12 17V17.4\"/>\n      </svg>\n    );\n  },\n);\n\nexport default CalculatorIcon;\n"
+    }
+  ]
+}

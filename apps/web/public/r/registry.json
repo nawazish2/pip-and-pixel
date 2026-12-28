@@ -172,6 +172,18 @@
       ]
     },
     {
+      "name": "bank",
+      "type": "registry:ui",
+      "title": "Bank",
+      "description": "Bank icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/bank.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "Bar chart",
@@ -352,6 +364,18 @@
       ]
     },
     {
+      "name": "bunny",
+      "type": "registry:ui",
+      "title": "Bunny",
+      "description": "Bunny icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/bunny.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cake",
       "type": "registry:ui",
       "title": "Cake",
@@ -359,6 +383,18 @@
       "files": [
         {
           "path": "components/icons/cake.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calculator",
+      "type": "registry:ui",
+      "title": "Calculator",
+      "description": "Calculator icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/calculator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -419,6 +455,30 @@
       "files": [
         {
           "path": "components/icons/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cash",
+      "type": "registry:ui",
+      "title": "Cash",
+      "description": "Cash icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/cash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cassette",
+      "type": "registry:ui",
+      "title": "Cassette",
+      "description": "Cassette icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/cassette.tsx",
           "type": "registry:ui"
         }
       ]
@@ -575,6 +635,18 @@
       "files": [
         {
           "path": "components/icons/coffee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coins",
+      "type": "registry:ui",
+      "title": "Coins",
+      "description": "Coins icon from Pip & Pixel (Finance, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/coins.tsx",
           "type": "registry:ui"
         }
       ]
@@ -772,6 +844,18 @@
       ]
     },
     {
+      "name": "drafting-compass",
+      "type": "registry:ui",
+      "title": "Drafting compass",
+      "description": "Drafting compass icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/drafting-compass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "droplet",
       "type": "registry:ui",
       "title": "Droplet",
@@ -779,6 +863,30 @@
       "files": [
         {
           "path": "components/icons/droplet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drum",
+      "type": "registry:ui",
+      "title": "Drum",
+      "description": "Drum icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/drum.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "easel",
+      "type": "registry:ui",
+      "title": "Easel",
+      "description": "Easel icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/easel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -803,6 +911,42 @@
       "files": [
         {
           "path": "components/icons/embeddings.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "equalizer",
+      "type": "registry:ui",
+      "title": "Equalizer",
+      "description": "Equalizer icon from Pip & Pixel (Audio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/equalizer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eraser",
+      "type": "registry:ui",
+      "title": "Eraser",
+      "description": "Eraser icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/eraser.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "exchange",
+      "type": "registry:ui",
+      "title": "Exchange",
+      "description": "Exchange icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/exchange.tsx",
           "type": "registry:ui"
         }
       ]
@@ -904,6 +1048,18 @@
       ]
     },
     {
+      "name": "fog",
+      "type": "registry:ui",
+      "title": "Fog",
+      "description": "Fog icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/fog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "folder",
       "type": "registry:ui",
       "title": "Folder",
@@ -911,6 +1067,18 @@
       "files": [
         {
           "path": "components/icons/folder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fountain-pen",
+      "type": "registry:ui",
+      "title": "Fountain pen",
+      "description": "Fountain pen icon from Pip & Pixel (Craft, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/fountain-pen.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1144,6 +1312,18 @@
       ]
     },
     {
+      "name": "jellyfish",
+      "type": "registry:ui",
+      "title": "Jellyfish",
+      "description": "Jellyfish icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/jellyfish.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kanban",
       "type": "registry:ui",
       "title": "Kanban",
@@ -1235,6 +1415,18 @@
       "files": [
         {
           "path": "components/icons/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "little-whale",
+      "type": "registry:ui",
+      "title": "Little whale",
+      "description": "Little whale icon from Pip & Pixel (Companions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/little-whale.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1384,6 +1576,18 @@
       ]
     },
     {
+      "name": "metronome",
+      "type": "registry:ui",
+      "title": "Metronome",
+      "description": "Metronome icon from Pip & Pixel (Audio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/metronome.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mic",
       "type": "registry:ui",
       "title": "Mic",
@@ -1468,6 +1672,18 @@
       ]
     },
     {
+      "name": "mushroom",
+      "type": "registry:ui",
+      "title": "Mushroom",
+      "description": "Mushroom icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/mushroom.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "music",
       "type": "registry:ui",
       "title": "Music",
@@ -1516,6 +1732,18 @@
       ]
     },
     {
+      "name": "paint-roller",
+      "type": "registry:ui",
+      "title": "Paint roller",
+      "description": "Paint roller icon from Pip & Pixel (Craft, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/paint-roller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "palette",
       "type": "registry:ui",
       "title": "Palette",
@@ -1535,6 +1763,18 @@
       "files": [
         {
           "path": "components/icons/paper-boat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-crane",
+      "type": "registry:ui",
+      "title": "Paper crane",
+      "description": "Paper crane icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/paper-crane.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1588,6 +1828,18 @@
       ]
     },
     {
+      "name": "paw",
+      "type": "registry:ui",
+      "title": "Paw",
+      "description": "Paw icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/paw.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pen-tool",
       "type": "registry:ui",
       "title": "Pen tool",
@@ -1595,6 +1847,18 @@
       "files": [
         {
           "path": "components/icons/pen-tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "percent",
+      "type": "registry:ui",
+      "title": "Percent",
+      "description": "Percent icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/percent.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1612,6 +1876,18 @@
       ]
     },
     {
+      "name": "piano",
+      "type": "registry:ui",
+      "title": "Piano",
+      "description": "Piano icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/piano.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pie-chart",
       "type": "registry:ui",
       "title": "Pie chart",
@@ -1619,6 +1895,18 @@
       "files": [
         {
           "path": "components/icons/pie-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "piggy-bank",
+      "type": "registry:ui",
+      "title": "Piggy bank",
+      "description": "Piggy bank icon from Pip & Pixel (Finance, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/piggy-bank.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1655,6 +1943,18 @@
       "files": [
         {
           "path": "components/icons/play.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pocket-cat",
+      "type": "registry:ui",
+      "title": "Pocket cat",
+      "description": "Pocket cat icon from Pip & Pixel (Companions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/pocket-cat.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1703,6 +2003,30 @@
       "files": [
         {
           "path": "components/icons/pull-request.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Radio icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rain",
+      "type": "registry:ui",
+      "title": "Rain",
+      "description": "Rain icon from Pip & Pixel (Weather, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/rain.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1775,6 +2099,18 @@
       "files": [
         {
           "path": "components/icons/regex.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "repeat",
+      "type": "registry:ui",
+      "title": "Repeat",
+      "description": "Repeat icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/repeat.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1900,6 +2236,18 @@
       ]
     },
     {
+      "name": "sewing-needle",
+      "type": "registry:ui",
+      "title": "Sewing needle",
+      "description": "Sewing needle icon from Pip & Pixel (Craft, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sewing-needle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "share",
       "type": "registry:ui",
       "title": "Share",
@@ -1907,6 +2255,30 @@
       "files": [
         {
           "path": "components/icons/share.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "type": "registry:ui",
+      "title": "Shopping cart",
+      "description": "Shopping cart icon from Pip & Pixel (Finance).",
+      "files": [
+        {
+          "path": "components/icons/shopping-cart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shuffle",
+      "type": "registry:ui",
+      "title": "Shuffle",
+      "description": "Shuffle icon from Pip & Pixel (Audio).",
+      "files": [
+        {
+          "path": "components/icons/shuffle.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1936,6 +2308,18 @@
       ]
     },
     {
+      "name": "sleepy-bear",
+      "type": "registry:ui",
+      "title": "Sleepy bear",
+      "description": "Sleepy bear icon from Pip & Pixel (Companions).",
+      "files": [
+        {
+          "path": "components/icons/sleepy-bear.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sleepy-cloud",
       "type": "registry:ui",
       "title": "Sleepy cloud",
@@ -1955,6 +2339,30 @@
       "files": [
         {
           "path": "components/icons/sliders.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "snail",
+      "type": "registry:ui",
+      "title": "Snail",
+      "description": "Snail icon from Pip & Pixel (Companions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/snail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "snowflake",
+      "type": "registry:ui",
+      "title": "Snowflake",
+      "description": "Snowflake icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/snowflake.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1984,6 +2392,18 @@
       ]
     },
     {
+      "name": "stamp",
+      "type": "registry:ui",
+      "title": "Stamp",
+      "description": "Stamp icon from Pip & Pixel (Craft, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/stamp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "star",
       "type": "registry:ui",
       "title": "Star",
@@ -2003,6 +2423,18 @@
       "files": [
         {
           "path": "components/icons/sticky-note.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sticky-tape",
+      "type": "registry:ui",
+      "title": "Sticky tape",
+      "description": "Sticky tape icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/sticky-tape.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2039,6 +2471,30 @@
       "files": [
         {
           "path": "components/icons/sunny-side.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sunrise",
+      "type": "registry:ui",
+      "title": "Sunrise",
+      "description": "Sunrise icon from Pip & Pixel (Weather, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/sunrise.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swatches",
+      "type": "registry:ui",
+      "title": "Swatches",
+      "description": "Swatches icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/swatches.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2116,6 +2572,30 @@
       ]
     },
     {
+      "name": "thermometer",
+      "type": "registry:ui",
+      "title": "Thermometer",
+      "description": "Thermometer icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/thermometer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thread-spool",
+      "type": "registry:ui",
+      "title": "Thread spool",
+      "description": "Thread spool icon from Pip & Pixel (Craft).",
+      "files": [
+        {
+          "path": "components/icons/thread-spool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "thumbs-up",
       "type": "registry:ui",
       "title": "Thumbs up",
@@ -2123,6 +2603,18 @@
       "files": [
         {
           "path": "components/icons/thumbs-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thunder",
+      "type": "registry:ui",
+      "title": "Thunder",
+      "description": "Thunder icon from Pip & Pixel (Weather, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/thunder.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2164,6 +2656,18 @@
       ]
     },
     {
+      "name": "toast-pal",
+      "type": "registry:ui",
+      "title": "Toast pal",
+      "description": "Toast pal icon from Pip & Pixel (Companions, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/toast-pal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tokens",
       "type": "registry:ui",
       "title": "Tokens",
@@ -2188,6 +2692,18 @@
       ]
     },
     {
+      "name": "tornado",
+      "type": "registry:ui",
+      "title": "Tornado",
+      "description": "Tornado icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/tornado.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "train",
       "type": "registry:ui",
       "title": "Train",
@@ -2207,6 +2723,30 @@
       "files": [
         {
           "path": "components/icons/trash.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trend-up",
+      "type": "registry:ui",
+      "title": "Trend up",
+      "description": "Trend up icon from Pip & Pixel (Finance, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/trend-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tuning-fork",
+      "type": "registry:ui",
+      "title": "Tuning fork",
+      "description": "Tuning fork icon from Pip & Pixel (Audio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/tuning-fork.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2320,6 +2860,18 @@
       ]
     },
     {
+      "name": "vinyl",
+      "type": "registry:ui",
+      "title": "Vinyl",
+      "description": "Vinyl icon from Pip & Pixel (Audio, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/vinyl.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "voice",
       "type": "registry:ui",
       "title": "Voice",
@@ -2356,6 +2908,18 @@
       ]
     },
     {
+      "name": "wallet",
+      "type": "registry:ui",
+      "title": "Wallet",
+      "description": "Wallet icon from Pip & Pixel (Finance, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/wallet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "watch",
       "type": "registry:ui",
       "title": "Watch",
@@ -2363,6 +2927,18 @@
       "files": [
         {
           "path": "components/icons/watch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waves",
+      "type": "registry:ui",
+      "title": "Waves",
+      "description": "Waves icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/waves.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2387,6 +2963,30 @@
       "files": [
         {
           "path": "components/icons/wifi.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wind",
+      "type": "registry:ui",
+      "title": "Wind",
+      "description": "Wind icon from Pip & Pixel (Weather, includes animated variant).",
+      "files": [
+        {
+          "path": "components/icons/wind.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "windsock",
+      "type": "registry:ui",
+      "title": "Windsock",
+      "description": "Windsock icon from Pip & Pixel (Weather).",
+      "files": [
+        {
+          "path": "components/icons/windsock.tsx",
           "type": "registry:ui"
         }
       ]

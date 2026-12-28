@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "snowflake",
+  "type": "registry:ui",
+  "title": "Snowflake",
+  "description": "Snowflake icon from Pip & Pixel (Weather).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/snowflake.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/snowflake.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SnowflakeIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SnowflakeIcon = forwardRef<SVGSVGElement, SnowflakeIconProps>(\n  function SnowflakeIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M12 2V22M9 4L12 7L15 4M9 20L12 17L15 20M3 7L21 17M3 10L7 9L6 5M18 19L17 15L21 14M3 17L21 7M3 14L7 15L6 19M18 5L17 9L21 10\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SnowflakeIcon;\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "Radio icon from Pip & Pixel (Audio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/radio.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/radio.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface RadioIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const RadioIcon = forwardRef<SVGSVGElement, RadioIconProps>(\n  function RadioIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 8L18 2M5 8H19Q22 8 22 11V18Q22 21 19 21H5Q2 21 2 18V11Q2 8 5 8ZM5.5 14.5A3 3 0 1 0 11.5 14.5A3 3 0 1 0 5.5 14.5M15 13H19M15 17H17\"/>\n      </svg>\n    );\n  },\n);\n\nexport default RadioIcon;\n"
+    }
+  ]
+}

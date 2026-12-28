@@ -13,6 +13,7 @@ const TINTS: Record<string, string> = {
   bookmark: "#ffedb8",
   plant: "#ddf2dd",
   "tiny-rocket": "#e7e1ff",
+  "pocket-cat": "#ffe1df",
   moon: "#e7e1ff",
   "happy-folder": "#ffedb8",
   bot: "#ddf2dd",

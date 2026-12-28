@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "repeat",
+  "type": "registry:ui",
+  "title": "Repeat",
+  "description": "Repeat icon from Pip & Pixel (Audio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/repeat.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/repeat.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface RepeatIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const RepeatIcon = forwardRef<SVGSVGElement, RepeatIconProps>(\n  function RepeatIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 11V9Q3 6 6 6H20L17 3M20 6L17 9M21 13V15Q21 18 18 18H4L7 21M4 18L7 15\"/>\n      </svg>\n    );\n  },\n);\n\nexport default RepeatIcon;\n"
+    }
+  ]
+}

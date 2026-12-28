@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "eraser",
+  "type": "registry:ui",
+  "title": "Eraser",
+  "description": "Eraser icon from Pip & Pixel (Craft).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/eraser.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/eraser.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface EraserIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const EraserIcon = forwardRef<SVGSVGElement, EraserIconProps>(\n  function EraserIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 13L13 3Q14 2 15 3L21 9Q22 10 21 11L11 21H9L3 15Q2 14 3 13ZM7 9L15 17M11 21H21\"/>\n      </svg>\n    );\n  },\n);\n\nexport default EraserIcon;\n"
+    }
+  ]
+}

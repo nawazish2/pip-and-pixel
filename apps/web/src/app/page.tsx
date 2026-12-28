@@ -20,7 +20,7 @@ const sampleIds = [
   "bookmark",
   "plant",
   "tiny-rocket",
-  "moon",
+  "pocket-cat",
   "happy-folder",
   "bot",
 ];

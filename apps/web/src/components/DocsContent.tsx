@@ -10,7 +10,7 @@ import {
   PipProvider,
   Sparkle,
 } from "pip-and-pixel";
-import { getIconComponent, registry } from "@/lib/catalog";
+import { getIconComponent, registry, iconCount, motionCount } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
 const SITE = "https://pip-and-pixel.vercel.app";
@@ -384,14 +384,14 @@ export function DocsContent() {
             <div className="card-panel">
               <h3>Reduced motion safe</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
-                All 75 animated icons wrap keyframes in{" "}
+                All {motionCount} animated icons wrap keyframes in{" "}
                 <code>prefers-reduced-motion: no-preference</code> with zero JS.
               </p>
             </div>
             <div className="card-panel">
               <h3>Agent &amp; MCP ready</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
-                Query all 200 icons from Cursor, Claude, or Antigravity via{" "}
+                Query all {iconCount} icons from Cursor, Claude, or Antigravity via{" "}
                 <Link
                   href="/mcp"
                   style={{ color: "var(--blue)", fontWeight: 500 }}

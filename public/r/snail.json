@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "snail",
+  "type": "registry:ui",
+  "title": "Snail",
+  "description": "Snail icon from Pip & Pixel (Companions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/snail.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/snail.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SnailIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const SnailIcon = forwardRef<SVGSVGElement, SnailIconProps>(\n  function SnailIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_Snail2{30%{transform:rotate(14deg)}57%{transform:rotate(-6deg)}}.pipPixel_Snail2{transform-origin:18px 8px;animation:pipPixel_Snail2 1.2s ease-in-out}@keyframes pipPixel_Snail1{46%{transform:rotate(9deg)}}.pipPixel_Snail1{transform-origin:9px 10px;animation:pipPixel_Snail1 1.2s ease-in-out}}\"}</style><path d=\"M3 17Q3 20 7 20H16Q21 20 21 15V11Q21 8 18 8Q15 8 15 11V16H3Z\"/><path className=\"pipPixel_Snail1\" d=\"M5 16C0 11 3 4 9 4C17 4 17 16 10 16C4 16 5 8 9 8Q12 8 11 12H9\"/><path className=\"pipPixel_Snail2\" d=\"M16 8L15 5M20 8L21 4\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 17Q3 20 7 20H16Q21 20 21 15V11Q21 8 18 8Q15 8 15 11V16H3Z\"/><path d=\"M5 16C0 11 3 4 9 4C17 4 17 16 10 16C4 16 5 8 9 8Q12 8 11 12H9\"/><path d=\"M16 8L15 5M20 8L21 4\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default SnailIcon;\n"
+    }
+  ]
+}

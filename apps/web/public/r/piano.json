@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "piano",
+  "type": "registry:ui",
+  "title": "Piano",
+  "description": "Piano icon from Pip & Pixel (Audio).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/piano.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/piano.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PianoIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PianoIcon = forwardRef<SVGSVGElement, PianoIconProps>(\n  function PianoIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM7 4V12H10V4M14 4V12H17V4M8.5 12V20M15.5 12V20\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PianoIcon;\n"
+    }
+  ]
+}

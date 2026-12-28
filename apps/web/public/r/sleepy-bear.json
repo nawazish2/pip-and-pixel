@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleepy-bear",
+  "type": "registry:ui",
+  "title": "Sleepy bear",
+  "description": "Sleepy bear icon from Pip & Pixel (Companions).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/sleepy-bear.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/sleepy-bear.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface SleepyBearIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const SleepyBearIcon = forwardRef<SVGSVGElement, SleepyBearIconProps>(\n  function SleepyBearIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 10C0 6 6 1 9 6Q12 5 15 6C18 1 24 6 19 10C24 17 18 21 12 21C6 21 0 17 5 10ZM7 12Q8 14 10 12M14 12Q16 14 17 12M11 16H13L12 17Z\"/>\n      </svg>\n    );\n  },\n);\n\nexport default SleepyBearIcon;\n"
+    }
+  ]
+}

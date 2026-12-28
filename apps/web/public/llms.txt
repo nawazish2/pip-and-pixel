@@ -1,6 +1,6 @@
 # Pip & Pixel
 
-> 200 handcrafted 24x24 SVG icons, 75 pure-CSS animated variants, 16 stateful React icons, and 10 micro-interactions. Licensed under the MIT License.
+> 250 handcrafted 24x24 SVG icons, 95 pure-CSS animated variants, 16 stateful React icons, and 10 micro-interactions. Licensed under the MIT License.
 
 ## Find a drawing
 

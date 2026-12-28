@@ -17,6 +17,9 @@ export const registry = registryData as {
   icons: RegistryIcon[];
 };
 
+export const iconCount = registry.icons.length;
+export const motionCount = registry.icons.filter((icon) => icon.motion).length;
+
 export function toPascal(name: string): string {
   return name
     .replace(/[^a-zA-Z0-9]+/g, " ")
@@ -40,7 +43,7 @@ export function matchesIcon(icon: RegistryIcon, query: string) {
   return query.trim().toLowerCase().split(/\s+/).every(term => text.includes(term));
 }
 
-export const releaseCategories = ["Productivity", "Communication", "Travel", "Everyday"];
+export const releaseCategories = ["Craft", "Finance", "Weather", "Audio", "Companions"];
 export const categories = [
   "All",
   "New",

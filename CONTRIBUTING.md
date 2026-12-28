@@ -4,18 +4,38 @@ Thanks for helping grow Pip & Pixel. Every icon, animation, and stateful compone
 
 ## Icon design rules
 
-Every source SVG in `Icons/` and `Motion/` is enforced by `scripts/validate-icons.mjs`:
+The validator checks the root of every static and animated SVG.
 
 - Exact `viewBox="0 0 24 24"`, `width="24"`, `height="24"`.
 - `fill="none"`, `stroke="currentColor"`, `stroke-width="1.75"`.
 - `stroke-linecap="round"`, `stroke-linejoin="round"`.
 - No hardcoded hex colors in source SVGs.
-- Keep artwork optically balanced inside a `3` to `21` safe area.
 - Animated SVGs in `Motion/` must wrap `@keyframes` inside `@media (prefers-reduced-motion: no-preference)`.
+
+### Optical review
+
+Start with the silhouette inside coordinates 3–21. Allow rounded edges and
+diagonals to extend toward 2–22 for optical balance. Keep the outer stroke
+inside the viewBox throughout the animation.
+
+| Size | Check |
+| --- | --- |
+| 16px | The silhouette reads without a label. Counters and gaps stay open. |
+| 24px | Compare the drawing with two neighbors. Match their weight and visual center. |
+| 48px | Inspect joins, curves, stray points and unintended overlaps. |
+
+Use one defining gesture per animation. Anchor each moving path to its
+physical pivot, such as the base of a metronome arm. Use a unique
+`pipPixel_ComponentNameN` keyframe name per moving part. Play once, settle
+back into the static drawing and test replay. With reduced motion enabled,
+the resting drawing should appear immediately.
+
+Give each icon a concrete name and at least three useful search terms.
+Check it on light and dark backgrounds, in a toolbar and beside text.
 
 ## Adding a static icon
 
-1. Draw `Icons/<Category>/<id>.svg` using an existing category (`Navigation`, `Actions`, `Workspace`, `Social`, `Commerce`, `Studio`, `Nature`, `Objects`).
+1. Draw `Icons/<Category>/<id>.svg` using the closest category in `data/catalog.json`.
 2. Add `[ "<Name>", "<Category>", "Icons/<Category>/<id>.svg" ]` to `data/catalog.json`.
 3. Add search keywords to `data/aliases.json`.
 4. Run:
@@ -27,7 +47,7 @@ Every source SVG in `Icons/` and `Motion/` is enforced by `scripts/validate-icon
 
 ## Adding a pure-CSS animated icon
 
-1. Create `Motion/<lowercase-name>.svg` preserving the exact paths from `Icons/`.
+1. Create `Motion/<kebab-case-id>.svg` preserving the exact paths from `Icons/`.
 2. Add `"<Name>": [ "<pastel-tint>", "<short motion note>" ]` to `data/motion.json`.
 3. Run `npm run registry && npm run build`.
 

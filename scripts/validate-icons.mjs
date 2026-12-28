@@ -6,20 +6,49 @@ const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 let staticCount = 0;
 let motionCount = 0;
 
+const rootAttributes = {
+  width: "24",
+  height: "24",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "1.75",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+};
+
+function validateDrawing(file) {
+  const svg = readFileSync(file, "utf8");
+  const root = svg.match(/<svg\b[^>]*>/)?.[0];
+  assert.ok(root, file + ": missing svg root");
+  const attrs = new Set(
+    root
+      .slice(0, -1)
+      .trim()
+      .split(/\s+(?=[\w:-]+=)/),
+  );
+  for (const [name, value] of Object.entries(rootAttributes)) {
+    const attr = name + '="' + value + '"';
+    assert.ok(attrs.has(attr), file + ": expected " + attr);
+  }
+  assert.ok(
+    !/#[0-9a-fA-F]{3,6}\b/.test(svg),
+    file + ": contains hardcoded hex color",
+  );
+  return svg;
+}
+
 for (const icon of registry.icons) {
-  const staticSvg = readFileSync(icon.svg, "utf8");
-  assert.match(staticSvg, /viewBox="0 0 24 24"/, `${icon.svg}: missing 24x24 viewBox`);
-  assert.match(staticSvg, /fill="none"/, `${icon.svg}: missing fill="none"`);
-  assert.match(staticSvg, /stroke="currentColor"/, `${icon.svg}: missing stroke="currentColor"`);
-  assert.match(staticSvg, /stroke-linecap="round"/, `${icon.svg}: missing round linecap`);
-  assert.match(staticSvg, /stroke-linejoin="round"/, `${icon.svg}: missing round linejoin`);
-  assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(staticSvg), `${icon.svg}: contains hardcoded hex color`);
+  validateDrawing(icon.svg);
   staticCount++;
 
   if (icon.motion) {
-    const motionSvg = readFileSync(icon.motion.svg, "utf8");
-    assert.match(motionSvg, /viewBox="0 0 24 24"/, `${icon.motion.svg}: missing 24x24 viewBox`);
-    assert.match(motionSvg, /@keyframes/, `${icon.motion.svg}: missing @keyframes`);
+    const motionSvg = validateDrawing(icon.motion.svg);
+    assert.match(
+      motionSvg,
+      /@keyframes/,
+      `${icon.motion.svg}: missing @keyframes`,
+    );
     assert.match(
       motionSvg,
       /prefers-reduced-motion:\s*(?:reduce|no-preference)/,

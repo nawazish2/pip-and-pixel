@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pocket-cat",
+  "type": "registry:ui",
+  "title": "Pocket cat",
+  "description": "Pocket cat icon from Pip & Pixel (Companions, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/pocket-cat.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/pocket-cat.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PocketCatIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const PocketCatIcon = forwardRef<SVGSVGElement, PocketCatIconProps>(\n  function PocketCatIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_PocketCat1{17%,39%{transform:none}25%,30%{transform:scaleY(.08)}}.pipPixel_PocketCat1{transform-origin:12px 13px;animation:pipPixel_PocketCat1 1.2s ease-in-out}@keyframes pipPixel_PocketCat2{28%{transform:none}52%{transform:scale(1.3,1.55)}}.pipPixel_PocketCat2{transform-origin:12px 16px;animation:pipPixel_PocketCat2 1.2s ease-in-out}}\"}</style><path d=\"M3 14L4 4L9 8Q12 7 15 8L20 4L21 14Q21 21 12 21Q3 21 3 14Z\"/><path className=\"pipPixel_PocketCat1\" d=\"M8 12V14M16 12V14\"/><path className=\"pipPixel_PocketCat2\" d=\"M9 16Q10 18 12 16Q14 18 15 16\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M3 14L4 4L9 8Q12 7 15 8L20 4L21 14Q21 21 12 21Q3 21 3 14Z\"/><path d=\"M8 12V14M16 12V14\"/><path d=\"M9 16Q10 18 12 16Q14 18 15 16\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default PocketCatIcon;\n"
+    }
+  ]
+}

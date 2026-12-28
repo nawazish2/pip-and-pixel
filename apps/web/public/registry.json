@@ -191,6 +191,18 @@
       "motion": null
     },
     {
+      "id": "bank",
+      "name": "Bank",
+      "category": "Finance",
+      "keywords": [
+        "institution",
+        "columns",
+        "treasury"
+      ],
+      "svg": "Icons/Finance/bank.svg",
+      "motion": null
+    },
+    {
       "id": "bar-chart",
       "name": "Bar chart",
       "category": "Productivity",
@@ -402,6 +414,19 @@
       "motion": null
     },
     {
+      "id": "bunny",
+      "name": "Bunny",
+      "category": "Companions",
+      "keywords": [
+        "rabbit",
+        "pet",
+        "animal",
+        "cute"
+      ],
+      "svg": "Icons/Companions/bunny.svg",
+      "motion": null
+    },
+    {
       "id": "cake",
       "name": "Cake",
       "category": "Everyday",
@@ -415,6 +440,19 @@
         "svg": "Motion/cake.svg",
         "description": "A candle flame flickers in a draft."
       }
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "category": "Finance",
+      "keywords": [
+        "math",
+        "accounting",
+        "sum",
+        "budget"
+      ],
+      "svg": "Icons/Finance/calculator.svg",
+      "motion": null
     },
     {
       "id": "calendar",
@@ -474,6 +512,32 @@
         "payment"
       ],
       "svg": "Icons/Commerce/card.svg",
+      "motion": null
+    },
+    {
+      "id": "cash",
+      "name": "Cash",
+      "category": "Finance",
+      "keywords": [
+        "bill",
+        "note",
+        "currency",
+        "payment"
+      ],
+      "svg": "Icons/Finance/cash.svg",
+      "motion": null
+    },
+    {
+      "id": "cassette",
+      "name": "Cassette",
+      "category": "Audio",
+      "keywords": [
+        "retro",
+        "tape",
+        "music",
+        "recording"
+      ],
+      "svg": "Icons/Audio/cassette.svg",
       "motion": null
     },
     {
@@ -643,6 +707,22 @@
       "motion": {
         "svg": "Motion/coffee.svg",
         "description": "A curved bowl sits just above a shallow saucer. Two curls of steam drift at different speeds."
+      }
+    },
+    {
+      "id": "coins",
+      "name": "Coins",
+      "category": "Finance",
+      "keywords": [
+        "cash",
+        "currency",
+        "stack",
+        "savings"
+      ],
+      "svg": "Icons/Finance/coins.svg",
+      "motion": {
+        "svg": "Motion/coins.svg",
+        "description": "The front stack lifts and lands with a soft clink."
       }
     },
     {
@@ -847,11 +927,50 @@
       }
     },
     {
+      "id": "drafting-compass",
+      "name": "Drafting compass",
+      "category": "Craft",
+      "keywords": [
+        "geometry",
+        "circle",
+        "draw",
+        "math"
+      ],
+      "svg": "Icons/Craft/drafting-compass.svg",
+      "motion": null
+    },
+    {
       "id": "droplet",
       "name": "Droplet",
       "category": "Nature",
       "keywords": [],
       "svg": "Icons/Nature/droplet.svg",
+      "motion": null
+    },
+    {
+      "id": "drum",
+      "name": "Drum",
+      "category": "Audio",
+      "keywords": [
+        "percussion",
+        "rhythm",
+        "snare",
+        "beat"
+      ],
+      "svg": "Icons/Audio/drum.svg",
+      "motion": null
+    },
+    {
+      "id": "easel",
+      "name": "Easel",
+      "category": "Craft",
+      "keywords": [
+        "painting",
+        "canvas",
+        "gallery",
+        "art"
+      ],
+      "svg": "Icons/Craft/easel.svg",
       "motion": null
     },
     {
@@ -878,6 +997,48 @@
         "plot"
       ],
       "svg": "Icons/AI/embeddings.svg",
+      "motion": null
+    },
+    {
+      "id": "equalizer",
+      "name": "Equalizer",
+      "category": "Audio",
+      "keywords": [
+        "sound",
+        "wave",
+        "bars",
+        "mixer",
+        "levels"
+      ],
+      "svg": "Icons/Audio/equalizer.svg",
+      "motion": {
+        "svg": "Motion/equalizer.svg",
+        "description": "The levels pulse in opposite directions."
+      }
+    },
+    {
+      "id": "eraser",
+      "name": "Eraser",
+      "category": "Craft",
+      "keywords": [
+        "remove",
+        "clear",
+        "rubber"
+      ],
+      "svg": "Icons/Craft/eraser.svg",
+      "motion": null
+    },
+    {
+      "id": "exchange",
+      "name": "Exchange",
+      "category": "Finance",
+      "keywords": [
+        "transfer",
+        "swap",
+        "currency",
+        "trade"
+      ],
+      "svg": "Icons/Finance/exchange.svg",
       "motion": null
     },
     {
@@ -992,6 +1153,19 @@
       }
     },
     {
+      "id": "fog",
+      "name": "Fog",
+      "category": "Weather",
+      "keywords": [
+        "mist",
+        "haze",
+        "visibility",
+        "forecast"
+      ],
+      "svg": "Icons/Weather/fog.svg",
+      "motion": null
+    },
+    {
       "id": "folder",
       "name": "Folder",
       "category": "Workspace",
@@ -1003,6 +1177,22 @@
       "motion": {
         "svg": "Motion/folder.svg",
         "description": "The page peeks above the tab. Its bottom stays open so it reads as a sheet tucked inside a pocket."
+      }
+    },
+    {
+      "id": "fountain-pen",
+      "name": "Fountain pen",
+      "category": "Craft",
+      "keywords": [
+        "nib",
+        "ink",
+        "writing",
+        "signature"
+      ],
+      "svg": "Icons/Craft/fountain-pen.svg",
+      "motion": {
+        "svg": "Motion/fountain-pen.svg",
+        "description": "The nib rocks around its writing point."
       }
     },
     {
@@ -1248,6 +1438,19 @@
       "motion": null
     },
     {
+      "id": "jellyfish",
+      "name": "Jellyfish",
+      "category": "Companions",
+      "keywords": [
+        "sea",
+        "ocean",
+        "animal",
+        "swim"
+      ],
+      "svg": "Icons/Companions/jellyfish.svg",
+      "motion": null
+    },
+    {
       "id": "kanban",
       "name": "Kanban",
       "category": "Productivity",
@@ -1350,6 +1553,22 @@
       ],
       "svg": "Icons/Workspace/list.svg",
       "motion": null
+    },
+    {
+      "id": "little-whale",
+      "name": "Little whale",
+      "category": "Companions",
+      "keywords": [
+        "ocean",
+        "animal",
+        "spout",
+        "cute"
+      ],
+      "svg": "Icons/Companions/little-whale.svg",
+      "motion": {
+        "svg": "Motion/little-whale.svg",
+        "description": "The whale sends two curling jets into the air."
+      }
     },
     {
       "id": "location",
@@ -1509,6 +1728,22 @@
       "motion": null
     },
     {
+      "id": "metronome",
+      "name": "Metronome",
+      "category": "Audio",
+      "keywords": [
+        "tempo",
+        "beat",
+        "rhythm",
+        "practice"
+      ],
+      "svg": "Icons/Audio/metronome.svg",
+      "motion": {
+        "svg": "Motion/metronome.svg",
+        "description": "The weighted arm swings around its lower pivot twice."
+      }
+    },
+    {
       "id": "mic",
       "name": "Mic",
       "category": "Communication",
@@ -1599,6 +1834,19 @@
       "motion": null
     },
     {
+      "id": "mushroom",
+      "name": "Mushroom",
+      "category": "Companions",
+      "keywords": [
+        "forest",
+        "toadstool",
+        "smile",
+        "nature"
+      ],
+      "svg": "Icons/Companions/mushroom.svg",
+      "motion": null
+    },
+    {
       "id": "music",
       "name": "Music",
       "category": "Studio",
@@ -1647,6 +1895,22 @@
       "motion": null
     },
     {
+      "id": "paint-roller",
+      "name": "Paint roller",
+      "category": "Craft",
+      "keywords": [
+        "theme",
+        "decorate",
+        "color",
+        "wall"
+      ],
+      "svg": "Icons/Craft/paint-roller.svg",
+      "motion": {
+        "svg": "Motion/paint-roller.svg",
+        "description": "The roller travels down the wall and rolls back up."
+      }
+    },
+    {
       "id": "palette",
       "name": "Palette",
       "category": "Design",
@@ -1671,6 +1935,19 @@
         "journey"
       ],
       "svg": "Icons/Playful/paper-boat.svg",
+      "motion": null
+    },
+    {
+      "id": "paper-crane",
+      "name": "Paper crane",
+      "category": "Companions",
+      "keywords": [
+        "origami",
+        "bird",
+        "fold",
+        "peace"
+      ],
+      "svg": "Icons/Companions/paper-crane.svg",
       "motion": null
     },
     {
@@ -1724,11 +2001,36 @@
       "motion": null
     },
     {
+      "id": "paw",
+      "name": "Paw",
+      "category": "Companions",
+      "keywords": [
+        "pet",
+        "dog",
+        "animal",
+        "adoption"
+      ],
+      "svg": "Icons/Companions/paw.svg",
+      "motion": null
+    },
+    {
       "id": "pen-tool",
       "name": "Pen tool",
       "category": "Studio",
       "keywords": [],
       "svg": "Icons/Studio/pen-tool.svg",
+      "motion": null
+    },
+    {
+      "id": "percent",
+      "name": "Percent",
+      "category": "Finance",
+      "keywords": [
+        "sale",
+        "rate",
+        "discount"
+      ],
+      "svg": "Icons/Finance/percent.svg",
       "motion": null
     },
     {
@@ -1747,6 +2049,19 @@
       }
     },
     {
+      "id": "piano",
+      "name": "Piano",
+      "category": "Audio",
+      "keywords": [
+        "keyboard",
+        "keys",
+        "synthesizer",
+        "midi"
+      ],
+      "svg": "Icons/Audio/piano.svg",
+      "motion": null
+    },
+    {
       "id": "pie-chart",
       "name": "Pie chart",
       "category": "Productivity",
@@ -1759,6 +2074,22 @@
       "motion": {
         "svg": "Motion/pie-chart.svg",
         "description": "A slice slides out and clicks back into place."
+      }
+    },
+    {
+      "id": "piggy-bank",
+      "name": "Piggy bank",
+      "category": "Finance",
+      "keywords": [
+        "saving",
+        "deposit",
+        "money",
+        "coin"
+      ],
+      "svg": "Icons/Finance/piggy-bank.svg",
+      "motion": {
+        "svg": "Motion/piggy-bank.svg",
+        "description": "A coin slips through the slot and the pig gives a little bounce."
       }
     },
     {
@@ -1801,6 +2132,22 @@
       "motion": {
         "svg": "Motion/play.svg",
         "description": "The triangle nudges forward on press and springs back cleanly."
+      }
+    },
+    {
+      "id": "pocket-cat",
+      "name": "Pocket cat",
+      "category": "Companions",
+      "keywords": [
+        "pet",
+        "kitten",
+        "feline",
+        "cute"
+      ],
+      "svg": "Icons/Companions/pocket-cat.svg",
+      "motion": {
+        "svg": "Motion/pocket-cat.svg",
+        "description": "The cat blinks, then gives a tiny grin."
       }
     },
     {
@@ -1855,6 +2202,35 @@
       ],
       "svg": "Icons/Developer/pull-request.svg",
       "motion": null
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "category": "Audio",
+      "keywords": [
+        "fm",
+        "tuner",
+        "antenna",
+        "music"
+      ],
+      "svg": "Icons/Audio/radio.svg",
+      "motion": null
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "category": "Weather",
+      "keywords": [
+        "cloud",
+        "shower",
+        "forecast",
+        "wet"
+      ],
+      "svg": "Icons/Weather/rain.svg",
+      "motion": {
+        "svg": "Motion/rain.svg",
+        "description": "The outer drops fall first, followed by a single late drop."
+      }
     },
     {
       "id": "rainbow",
@@ -1933,6 +2309,19 @@
         "match"
       ],
       "svg": "Icons/Developer/regex.svg",
+      "motion": null
+    },
+    {
+      "id": "repeat",
+      "name": "Repeat",
+      "category": "Audio",
+      "keywords": [
+        "loop",
+        "playlist",
+        "cycle",
+        "tracks"
+      ],
+      "svg": "Icons/Audio/repeat.svg",
       "motion": null
     },
     {
@@ -2078,6 +2467,22 @@
       }
     },
     {
+      "id": "sewing-needle",
+      "name": "Sewing needle",
+      "category": "Craft",
+      "keywords": [
+        "thread",
+        "stitch",
+        "tailor",
+        "mend"
+      ],
+      "svg": "Icons/Craft/sewing-needle.svg",
+      "motion": {
+        "svg": "Motion/sewing-needle.svg",
+        "description": "The thread pulls tight on one side, then relaxes on the other."
+      }
+    },
+    {
       "id": "share",
       "name": "Share",
       "category": "Actions",
@@ -2085,6 +2490,32 @@
         "send"
       ],
       "svg": "Icons/Actions/share.svg",
+      "motion": null
+    },
+    {
+      "id": "shopping-cart",
+      "name": "Shopping cart",
+      "category": "Finance",
+      "keywords": [
+        "checkout",
+        "ecommerce",
+        "buy",
+        "trolley"
+      ],
+      "svg": "Icons/Finance/shopping-cart.svg",
+      "motion": null
+    },
+    {
+      "id": "shuffle",
+      "name": "Shuffle",
+      "category": "Audio",
+      "keywords": [
+        "random",
+        "playlist",
+        "mix",
+        "tracks"
+      ],
+      "svg": "Icons/Audio/shuffle.svg",
       "motion": null
     },
     {
@@ -2116,6 +2547,19 @@
       }
     },
     {
+      "id": "sleepy-bear",
+      "name": "Sleepy bear",
+      "category": "Companions",
+      "keywords": [
+        "animal",
+        "nap",
+        "tired",
+        "offline"
+      ],
+      "svg": "Icons/Companions/sleepy-bear.svg",
+      "motion": null
+    },
+    {
       "id": "sleepy-cloud",
       "name": "Sleepy cloud",
       "category": "Playful",
@@ -2145,6 +2589,35 @@
       "motion": null
     },
     {
+      "id": "snail",
+      "name": "Snail",
+      "category": "Companions",
+      "keywords": [
+        "garden",
+        "slow",
+        "animal",
+        "patience"
+      ],
+      "svg": "Icons/Companions/snail.svg",
+      "motion": {
+        "svg": "Motion/snail.svg",
+        "description": "The feelers lean forward as the shell rolls a fraction behind."
+      }
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "category": "Weather",
+      "keywords": [
+        "ice",
+        "cold",
+        "winter",
+        "frost"
+      ],
+      "svg": "Icons/Weather/snowflake.svg",
+      "motion": null
+    },
+    {
       "id": "sort",
       "name": "Sort",
       "category": "Actions",
@@ -2165,6 +2638,22 @@
       "motion": {
         "svg": "Motion/sparkle.svg",
         "description": "The main star pulses while the smaller cross twinkles with a slight turn."
+      }
+    },
+    {
+      "id": "stamp",
+      "name": "Stamp",
+      "category": "Craft",
+      "keywords": [
+        "rubber",
+        "seal",
+        "print",
+        "approve"
+      ],
+      "svg": "Icons/Craft/stamp.svg",
+      "motion": {
+        "svg": "Motion/stamp.svg",
+        "description": "The handle presses down, leaving a fresh line of ink."
       }
     },
     {
@@ -2198,6 +2687,18 @@
         "svg": "Motion/sticky-note.svg",
         "description": "The folded corner rolls inward and springs back."
       }
+    },
+    {
+      "id": "sticky-tape",
+      "name": "Sticky tape",
+      "category": "Craft",
+      "keywords": [
+        "dispenser",
+        "roll",
+        "adhesive"
+      ],
+      "svg": "Icons/Craft/sticky-tape.svg",
+      "motion": null
     },
     {
       "id": "suitcase",
@@ -2237,6 +2738,35 @@
         "brunch"
       ],
       "svg": "Icons/Playful/sunny-side.svg",
+      "motion": null
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise",
+      "category": "Weather",
+      "keywords": [
+        "dawn",
+        "morning",
+        "horizon",
+        "daylight"
+      ],
+      "svg": "Icons/Weather/sunrise.svg",
+      "motion": {
+        "svg": "Motion/sunrise.svg",
+        "description": "The sun rises above the horizon and the rays stretch out."
+      }
+    },
+    {
+      "id": "swatches",
+      "name": "Swatches",
+      "category": "Craft",
+      "keywords": [
+        "colors",
+        "palette",
+        "fan",
+        "sample"
+      ],
+      "svg": "Icons/Craft/swatches.svg",
       "motion": null
     },
     {
@@ -2321,6 +2851,32 @@
       "motion": null
     },
     {
+      "id": "thermometer",
+      "name": "Thermometer",
+      "category": "Weather",
+      "keywords": [
+        "temperature",
+        "fever",
+        "heat",
+        "degrees"
+      ],
+      "svg": "Icons/Weather/thermometer.svg",
+      "motion": null
+    },
+    {
+      "id": "thread-spool",
+      "name": "Thread spool",
+      "category": "Craft",
+      "keywords": [
+        "cotton",
+        "yarn",
+        "sewing",
+        "reel"
+      ],
+      "svg": "Icons/Craft/thread-spool.svg",
+      "motion": null
+    },
+    {
       "id": "thumbs-up",
       "name": "Thumbs up",
       "category": "Social",
@@ -2332,6 +2888,22 @@
       ],
       "svg": "Icons/Social/thumbs-up.svg",
       "motion": null
+    },
+    {
+      "id": "thunder",
+      "name": "Thunder",
+      "category": "Weather",
+      "keywords": [
+        "storm",
+        "lightning",
+        "bolt",
+        "electric"
+      ],
+      "svg": "Icons/Weather/thunder.svg",
+      "motion": {
+        "svg": "Motion/thunder.svg",
+        "description": "A double flash runs through the bolt."
+      }
     },
     {
       "id": "ticket",
@@ -2380,6 +2952,22 @@
       }
     },
     {
+      "id": "toast-pal",
+      "name": "Toast pal",
+      "category": "Companions",
+      "keywords": [
+        "bread",
+        "breakfast",
+        "happy",
+        "food"
+      ],
+      "svg": "Icons/Companions/toast-pal.svg",
+      "motion": {
+        "svg": "Motion/toast-pal.svg",
+        "description": "The toast pops up and settles with a soft squash."
+      }
+    },
+    {
       "id": "tokens",
       "name": "Tokens",
       "category": "AI",
@@ -2410,6 +2998,19 @@
       "motion": null
     },
     {
+      "id": "tornado",
+      "name": "Tornado",
+      "category": "Weather",
+      "keywords": [
+        "cyclone",
+        "funnel",
+        "storm",
+        "twist"
+      ],
+      "svg": "Icons/Weather/tornado.svg",
+      "motion": null
+    },
+    {
       "id": "train",
       "name": "Train",
       "category": "Travel",
@@ -2437,6 +3038,38 @@
       "motion": {
         "svg": "Motion/trash.svg",
         "description": "The lid pivots around its left edge and bounces once when it lands."
+      }
+    },
+    {
+      "id": "trend-up",
+      "name": "Trend up",
+      "category": "Finance",
+      "keywords": [
+        "growth",
+        "chart",
+        "profit",
+        "analytics"
+      ],
+      "svg": "Icons/Finance/trend-up.svg",
+      "motion": {
+        "svg": "Motion/trend-up.svg",
+        "description": "The line climbs from its baseline and eases into place."
+      }
+    },
+    {
+      "id": "tuning-fork",
+      "name": "Tuning fork",
+      "category": "Audio",
+      "keywords": [
+        "pitch",
+        "tone",
+        "instrument",
+        "resonance"
+      ],
+      "svg": "Icons/Audio/tuning-fork.svg",
+      "motion": {
+        "svg": "Motion/tuning-fork.svg",
+        "description": "The tines vibrate apart in progressively smaller arcs."
       }
     },
     {
@@ -2563,6 +3196,22 @@
       }
     },
     {
+      "id": "vinyl",
+      "name": "Vinyl",
+      "category": "Audio",
+      "keywords": [
+        "record",
+        "turntable",
+        "album",
+        "disc"
+      ],
+      "svg": "Icons/Audio/vinyl.svg",
+      "motion": {
+        "svg": "Motion/vinyl.svg",
+        "description": "Two reflections travel half a turn around the stationary label."
+      }
+    },
+    {
       "id": "voice",
       "name": "Voice",
       "category": "AI",
@@ -2603,6 +3252,22 @@
       "motion": null
     },
     {
+      "id": "wallet",
+      "name": "Wallet",
+      "category": "Finance",
+      "keywords": [
+        "cash",
+        "payment",
+        "balance",
+        "purse"
+      ],
+      "svg": "Icons/Finance/wallet.svg",
+      "motion": {
+        "svg": "Motion/wallet.svg",
+        "description": "The clasp slides open and catches again."
+      }
+    },
+    {
       "id": "watch",
       "name": "Watch",
       "category": "Everyday",
@@ -2616,6 +3281,19 @@
         "svg": "Motion/watch.svg",
         "description": "The hands turn around the centre pin."
       }
+    },
+    {
+      "id": "waves",
+      "name": "Waves",
+      "category": "Weather",
+      "keywords": [
+        "ocean",
+        "water",
+        "tide",
+        "sea"
+      ],
+      "svg": "Icons/Weather/waves.svg",
+      "motion": null
     },
     {
       "id": "webhook",
@@ -2645,6 +3323,35 @@
         "svg": "Motion/wifi.svg",
         "description": "The connection rebuilds one arc at a time."
       }
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "category": "Weather",
+      "keywords": [
+        "breeze",
+        "gust",
+        "air",
+        "forecast"
+      ],
+      "svg": "Icons/Weather/wind.svg",
+      "motion": {
+        "svg": "Motion/wind.svg",
+        "description": "Three gusts drift across in a staggered wave."
+      }
+    },
+    {
+      "id": "windsock",
+      "name": "Windsock",
+      "category": "Weather",
+      "keywords": [
+        "airport",
+        "direction",
+        "air",
+        "breeze"
+      ],
+      "svg": "Icons/Weather/windsock.svg",
+      "motion": null
     },
     {
       "id": "workflow",

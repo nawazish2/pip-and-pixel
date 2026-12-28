@@ -31,14 +31,14 @@ const TINTS = [
   "#ffe6cf",
 ];
 
-const featured = ["bot", "tiny-rocket", "happy-folder", "sleepy-cloud"];
+const featured = ["pocket-cat", "piggy-bank", "stamp", "equalizer", "sunrise"];
 const rank = (id: string) =>
   featured.includes(id) ? featured.indexOf(id) : featured.length;
 const motions = registry.icons
   .filter((i) => i.motion)
   .sort((a, b) => rank(a.id) - rank(b.id));
 const latest = motions.filter(
-  (i) => featured.includes(i.id) || releaseCategories.includes(i.category),
+  (i) => releaseCategories.includes(i.category),
 );
 
 export default function MotionPage() {

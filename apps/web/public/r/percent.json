@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "percent",
+  "type": "registry:ui",
+  "title": "Percent",
+  "description": "Percent icon from Pip & Pixel (Finance).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/percent.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/percent.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PercentIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const PercentIcon = forwardRef<SVGSVGElement, PercentIconProps>(\n  function PercentIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M5 20L19 4M3 7A3 3 0 1 0 9 7A3 3 0 1 0 3 7M15 17A3 3 0 1 0 21 17A3 3 0 1 0 15 17\"/>\n      </svg>\n    );\n  },\n);\n\nexport default PercentIcon;\n"
+    }
+  ]
+}

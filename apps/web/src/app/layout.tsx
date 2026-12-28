@@ -1,3 +1,4 @@
+import { iconCount, motionCount } from "@/lib/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
   title: "Pip & Pixel · Hand-drawn SVG icons, CSS motion & React components",
   description:
-    "200 handcrafted 24x24 SVG icons, 75 pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.",
+    `${iconCount} handcrafted 24x24 SVG icons, ${motionCount} pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.`,
   icons: { icon: "/art/mark.svg" },
 };
 

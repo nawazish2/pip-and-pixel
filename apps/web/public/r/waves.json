@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waves",
+  "type": "registry:ui",
+  "title": "Waves",
+  "description": "Waves icon from Pip & Pixel (Weather).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/waves.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/waves.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface WavesIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const WavesIcon = forwardRef<SVGSVGElement, WavesIconProps>(\n  function WavesIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M2 7Q4 4 7 7T12 7T17 7T22 7M2 12Q4 9 7 12T12 12T17 12T22 12M2 17Q4 14 7 17T12 17T17 17T22 17\"/>\n      </svg>\n    );\n  },\n);\n\nexport default WavesIcon;\n"
+    }
+  ]
+}

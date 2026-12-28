@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "piggy-bank",
+  "type": "registry:ui",
+  "title": "Piggy bank",
+  "description": "Piggy bank icon from Pip & Pixel (Finance, includes animated variant).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/piggy-bank.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/piggy-bank.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface PiggyBankIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n  animated?: boolean;\n}\n\nexport const PiggyBankIcon = forwardRef<SVGSVGElement, PiggyBankIconProps>(\n  function PiggyBankIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", animated = false, ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        {animated ? (\n          <>\n            <style>{\"@media (prefers-reduced-motion:no-preference){@keyframes pipPixel_PiggyBank1{34%{transform:translateY(6px) scaleX(.45);opacity:1}42%,65%{transform:translateY(8px) scale(.15);opacity:0}66%{transform:scale(.1);opacity:0}}.pipPixel_PiggyBank1{transform-origin:10.5px 4.5px;animation:pipPixel_PiggyBank1 1.2s ease-in-out}@keyframes pipPixel_PiggyBank0{36%{transform:none}48%{transform:scale(1.05,.9)}64%{transform:scale(.98,1.04)}}.pipPixel_PiggyBank0{transform-origin:11px 21px;animation:pipPixel_PiggyBank0 1.2s ease-in-out}}\"}</style><path className=\"pipPixel_PiggyBank0\" d=\"M5 12Q8 7 15 10L19 8V12L21.5 13V17L18 18L17 21H14L13 19H9L8 21H5L5.5 18Q3 15 5 12ZM5 13Q2 13 2 10M16 14V14.4M9 12H12\"/><path className=\"pipPixel_PiggyBank1\" d=\"M8 4.5A2.5 2.5 0 1 0 13 4.5A2.5 2.5 0 1 0 8 4.5\"/>\n          </>\n        ) : (\n          <>\n            <path d=\"M5 12Q8 7 15 10L19 8V12L21.5 13V17L18 18L17 21H14L13 19H9L8 21H5L5.5 18Q3 15 5 12ZM5 13Q2 13 2 10M16 14V14.4M9 12H12\"/><path d=\"M8 4.5A2.5 2.5 0 1 0 13 4.5A2.5 2.5 0 1 0 8 4.5\"/>\n          </>\n        )}\n      </svg>\n    );\n  },\n);\n\nexport default PiggyBankIcon;\n"
+    }
+  ]
+}

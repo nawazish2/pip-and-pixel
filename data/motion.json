@@ -298,5 +298,85 @@
   "Rainbow": [
     "#ebe1ff",
     "Three arches sweep across the sky."
+  ],
+  "Stamp": [
+    "#ffe7ce",
+    "The handle presses down, leaving a fresh line of ink."
+  ],
+  "Paint roller": [
+    "#ffe7ce",
+    "The roller travels down the wall and rolls back up."
+  ],
+  "Fountain pen": [
+    "#ffe7ce",
+    "The nib rocks around its writing point."
+  ],
+  "Sewing needle": [
+    "#ffe7ce",
+    "The thread pulls tight on one side, then relaxes on the other."
+  ],
+  "Piggy bank": [
+    "#dcf4dc",
+    "A coin slips through the slot and the pig gives a little bounce."
+  ],
+  "Wallet": [
+    "#dcf4dc",
+    "The clasp slides open and catches again."
+  ],
+  "Trend up": [
+    "#dcf4dc",
+    "The line climbs from its baseline and eases into place."
+  ],
+  "Coins": [
+    "#dcf4dc",
+    "The front stack lifts and lands with a soft clink."
+  ],
+  "Rain": [
+    "#dbeaff",
+    "The outer drops fall first, followed by a single late drop."
+  ],
+  "Wind": [
+    "#dbeaff",
+    "Three gusts drift across in a staggered wave."
+  ],
+  "Sunrise": [
+    "#dbeaff",
+    "The sun rises above the horizon and the rays stretch out."
+  ],
+  "Thunder": [
+    "#dbeaff",
+    "A double flash runs through the bolt."
+  ],
+  "Metronome": [
+    "#e8e1ff",
+    "The weighted arm swings around its lower pivot twice."
+  ],
+  "Equalizer": [
+    "#e8e1ff",
+    "The levels pulse in opposite directions."
+  ],
+  "Vinyl": [
+    "#e8e1ff",
+    "Two reflections travel half a turn around the stationary label."
+  ],
+  "Tuning fork": [
+    "#e8e1ff",
+    "The tines vibrate apart in progressively smaller arcs."
+  ],
+  "Pocket cat": [
+    "#ffe1df",
+    "The cat blinks, then gives a tiny grin."
+  ],
+  "Little whale": [
+    "#ffe1df",
+    "The whale sends two curling jets into the air."
+  ],
+  "Snail": [
+    "#ffe1df",
+    "The feelers lean forward as the shell rolls a fraction behind."
+  ],
+  "Toast pal": [
+    "#ffe1df",
+    "The toast pops up and settles with a soft squash."
   ]
 }

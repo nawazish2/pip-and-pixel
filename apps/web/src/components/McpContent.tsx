@@ -3,7 +3,7 @@
 import { FlowExample } from "./FlowExample";
 import { useState } from "react";
 import Link from "next/link";
-import { getIconComponent, registry } from "@/lib/catalog";
+import { getIconComponent, registry, iconCount, motionCount } from "@/lib/catalog";
 import { CopyButton } from "./CopyButton";
 
 const CLIENTS = {
@@ -187,7 +187,7 @@ const TOOLS = [
   {
     name: "search_icons",
     sig: "{ query?, category?, motion? }",
-    desc: "Filter all 200 icons by keyword, category, or pure-CSS animation support.",
+    desc: `Filter all ${iconCount} icons by keyword, category, or pure-CSS animation support.`,
   },
   {
     name: "inspect_icon",
@@ -485,7 +485,7 @@ export function McpContent() {
                 /registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                Full catalog of 200 icons, 75 animations, and keywords.
+                Full catalog of {iconCount} icons, {motionCount} animations, and keywords.
               </p>
             </a>
             <a
@@ -499,7 +499,7 @@ export function McpContent() {
                 /r/registry.json
               </code>
               <p style={{ marginTop: 6, fontSize: "0.84rem" }}>
-                226 shadcn-compatible component registry items.
+                276 shadcn-compatible component registry items.
               </p>
             </a>
           </div>

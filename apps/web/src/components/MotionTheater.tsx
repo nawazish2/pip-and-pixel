@@ -13,14 +13,14 @@ const SHOWCASE_IDS = [
   "tiny-rocket",
   "happy-folder",
   "sleepy-cloud",
-  "typing",
-  "sailboat",
+  "equalizer",
+  "little-whale",
   "coffee",
-  "rainbow",
+  "sunrise",
   "sparkle",
   "heart",
-  "compass",
-  "notification",
+  "stamp",
+  "piggy-bank",
 ] as const;
 
 const DAY_TINTS = [

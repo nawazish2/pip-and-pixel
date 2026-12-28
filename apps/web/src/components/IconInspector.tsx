@@ -28,6 +28,7 @@ const TINTS: Record<string, string> = {
   bookmark: "#ffedb8",
   plant: "#ddf2dd",
   notification: "#e7e1ff",
+  "pocket-cat": "#ffe1df",
   moon: "#e7e1ff",
   folder: "#ffedb8",
   search: "#ddf2dd",
@@ -126,7 +127,7 @@ export function IconInspector({
                 type="button"
                 className="loupe-toggle"
                 onClick={onShuffle}
-                title="Pick a random icon from all 200"
+                title="Pick a random icon from the library"
               >
                 <Sparkle size={13} />
                 Shuffle

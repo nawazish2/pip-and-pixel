@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cash",
+  "type": "registry:ui",
+  "title": "Cash",
+  "description": "Cash icon from Pip & Pixel (Finance).",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "components/icons/cash.tsx",
+      "type": "registry:ui",
+      "target": "components/icons/cash.tsx",
+      "content": "import { forwardRef, type SVGProps } from \"react\";\n\nexport interface CashIconProps extends Omit<SVGProps<SVGSVGElement>, \"color\"> {\n  size?: number | string;\n  strokeWidth?: number | string;\n  color?: string;\n}\n\nexport const CashIcon = forwardRef<SVGSVGElement, CashIconProps>(\n  function CashIcon(\n    { size = 24, strokeWidth = 1.75, color = \"currentColor\", ...props },\n    ref,\n  ) {\n    const hasLabel = Boolean(props[\"aria-label\"] || props[\"aria-labelledby\"]);\n    return (\n      <svg\n        ref={ref}\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke={color}\n        strokeWidth={strokeWidth}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        aria-hidden={hasLabel ? undefined : true}\n        role={hasLabel ? \"img\" : undefined}\n        {...props}\n      >\n        <path d=\"M3 6Q8 4 12 6T21 6V18Q17 20 12 18T3 18ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12M6 11V11.5M18 12.5V13\"/>\n      </svg>\n    );\n  },\n);\n\nexport default CashIcon;\n"
+    }
+  ]
+}
