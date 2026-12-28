@@ -349,13 +349,13 @@ export default function InteractionsPage() {
   return (
     <main>
       <ChapterBanner page="interactions" />
-      <section className="page-section">
-        <div className="shell two-col">
+      <section className="page-section" data-reveal>
+        <div className="shell two-col interactions-grid">
           {items.map((item) => (
+            <div key={item.id} className="bezel-tray">
             <div
-              key={item.id}
-              className="card-panel"
-              style={{ display: "flex", flexDirection: "column" }}
+              className="bezel-core"
+              style={{ display: "flex", flexDirection: "column", padding: 20 }}
             >
               <div
                 className="stage-dots"
@@ -411,6 +411,7 @@ export default function InteractionsPage() {
                   JSON
                 </a>
               </div>
+            </div>
             </div>
           ))}
         </div>

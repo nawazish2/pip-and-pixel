@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Sparkle } from "pip-and-pixel";
 import { ArrowUp } from "./FooterArrow";
 import { CopyButton } from "./CopyButton";
 
@@ -9,34 +10,16 @@ export function CampfireFooter() {
   const [wish, setWish] = useState(0);
   return (
     <footer className="pip-footer">
-      <div className="night">
-        <div className="shell fireside">
-          <div>
-            <h2>
-              Pip <em>&amp;</em> Pixel
-            </h2>
-            <p>Drawing little things in public, one icon at a time.</p>
-            <button className="wish" onClick={() => setWish((w) => w + 1)}>
-              ✧ {wish ? "Wish again" : "Make a wish"}
-            </button>
-          </div>
-          <img src="/art/camp.svg" alt="Pip and Pixel by the campfire" />
-          {wish > 0 && (
-            <span key={wish} className="meteors" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-          )}
-        </div>
-      </div>
       <div className="shell pip-footer-grid">
         <div className="pip-footer-brand">
-          <Link href="/" className="brand">
-            <img src="/art/mark.svg" alt="" width={28} height={28} />
-            Pip &amp; Pixel
+          <Link href="/" className="footer-signature">
+            Pip <em>&amp;</em> Pixel
           </Link>
-          <p>200 SVG icons, 75 animations and 16 stateful React components.</p>
+          <p>
+            Drawing little things in public,
+            <br />
+            one icon at a time.
+          </p>
           <div className="pip-footer-install">
             <code>npm install pip-and-pixel</code>
             <CopyButton value="npm install pip-and-pixel" label="Copy" />
@@ -77,14 +60,48 @@ export function CampfireFooter() {
             llms.txt
           </a>
         </div>
+
+        <button
+          className="wish-print"
+          type="button"
+          onClick={() => setWish((n) => n + 1)}
+        >
+          <span className="stamp" aria-hidden="true">
+            <span className="stamp-field">
+              <img src="/art/pip.svg" alt="" width="70" height="74" />
+              <img src="/art/pixel.svg" alt="" width="70" height="74" />
+              <Sparkle size={15} fill="#fff6c9" />
+            </span>
+          </span>
+          <svg
+            className="postmark"
+            viewBox="0 0 60 36"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10q11-10 26-4t27-3M3 20q11-10 26-4t27-3M3 30q11-10 26-4t27-3" />
+          </svg>
+          {wish > 0 && (
+            <span className="wish-stars" key={wish} aria-hidden="true">
+              <Sparkle size={19} />
+              <Sparkle size={24} />
+              <Sparkle size={14} />
+            </span>
+          )}
+          <span className="wish-label" aria-live="polite">
+            {wish ? "Wish again" : "Make a wish"}
+          </span>
+        </button>
       </div>
 
       <div className="shell pip-footer-bottom">
         <span>MIT License · Open source</span>
         <button
           type="button"
-          className="btn-outline"
-          style={{ minHeight: 32, padding: "0 12px", fontSize: "0.8rem" }}
+          className="footer-top"
           onClick={() =>
             window.scrollTo({
               top: 0,

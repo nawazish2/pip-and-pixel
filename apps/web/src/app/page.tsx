@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { ArrowRight } from "pip-and-pixel";
 
 import { registry } from "@/lib/catalog";
 import { HeroArt } from "@/components/HeroArt";
+import { HeroInstallBar } from "@/components/HeroInstallBar";
 import { LandingPlayground } from "@/components/LandingPlayground";
+import { MotionTheater } from "@/components/MotionTheater";
 import { StatefulShowcase } from "@/components/StatefulShowcase";
 import { RealUiPreview } from "@/components/RealUiPreview";
-import { CopyButton } from "@/components/CopyButton";
+import { McpFlowStage } from "@/components/McpFlowStage";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -16,125 +19,118 @@ const sampleIds = [
   "camera",
   "bookmark",
   "plant",
-  "notification",
+  "tiny-rocket",
   "moon",
-  "folder",
-  "search",
+  "happy-folder",
+  "bot",
 ];
 const sampleIcons = sampleIds
   .map((id) => registry.icons.find((i) => i.id === id)!)
   .filter(Boolean);
 
-export default function HomePage() {
-  const mcpConfig = JSON.stringify(
-    {
-      mcpServers: {
-        "pip-and-pixel": {
-          command: "npx",
-          args: ["-y", "pip-and-pixel-mcp"],
-        },
-      },
-    },
-    null,
-    2,
-  );
+const motionCount = registry.icons.filter((i) => i.motion).length;
 
+export default function HomePage() {
   return (
     <main className="landing">
-      <section className="hero">
-        <HeroArt />
-        <div className="shell hero-content">
+      <section className="shell opening">
+        <div className="opening-copy">
           <h1>
             Little icons.
             <br />
-            Big <em>personality.</em>
+            Big{" "}
+            <em>
+              personality.
+              <svg
+                viewBox="0 0 330 16"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M2 12Q117-5 313 6Q349 10 307 10Q164 6 14 16Q-4 17 2 12Z"
+                />
+              </svg>
+            </em>
           </h1>
           <p>
-            {registry.icons.length} hand-drawn SVG icons with playful motion and ready-to-use React components.
+            {registry.icons.length} hand-drawn icons. {motionCount} playful
+            animations.
+            <br />
+            Ready to copy as SVG or React.
           </p>
-          <div className="hero-cta">
-            <Link href="/icons" className="btn-primary">
-              Explore icons →
+          <div className="opening-actions">
+            <Link href="/icons" className="browse-link">
+              Browse icons <ArrowRight size={17} />
             </Link>
-            <Link href="/studio" className="btn-outline">
+            <Link href="/studio" className="studio-link">
               Open Studio
             </Link>
           </div>
         </div>
+        <HeroArt />
       </section>
 
-      <section className="page-section">
+      <section className="shell play-section">
+        <LandingPlayground icons={sampleIcons} />
+      </section>
+
+      <div className="shell install-strip">
+        <div className="install-title">
+          <strong>Quick start</strong>
+          <span>MIT licensed · SVG &amp; React</span>
+        </div>
+        <HeroInstallBar />
+        <Link href="/docs">
+          View docs <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
         <div className="shell">
           <div className="section-row">
             <div>
-              <h2>Icon playground</h2>
-              <Link className="new-icons-link" href="/icons?category=New">Explore 50 new icons →</Link>
+              <h2>Icons in motion</h2>
             </div>
-            <Link href="/icons" className="btn-outline">
-              Browse all {registry.icons.length} →
+            <Link href="/motion" className="btn-outline">
+              Motion gallery →
             </Link>
           </div>
-          <LandingPlayground icons={sampleIcons} />
+          <MotionTheater />
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
         <div className="shell">
           <div className="section-row">
             <div>
-              <h2>Icons that respond</h2>
+              <h2>Icons that change state</h2>
             </div>
-            <Link href="/docs" className="btn-outline">
-              Read usage docs →
+            <Link href="/interactions" className="btn-outline">
+              Try interactions →
             </Link>
           </div>
           <StatefulShowcase />
         </div>
       </section>
 
-      <section className="page-section" style={{ paddingTop: 0 }}>
+      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
         <div className="shell">
           <div className="section-row">
             <div>
-              <h2>In the workspace</h2>
+              <h2>At 16px in an app</h2>
             </div>
-            <Link href="/icons" className="btn-outline">
-              Explore icons →
+            <Link href="/design" className="btn-outline">
+              Design notes →
             </Link>
           </div>
           <RealUiPreview />
         </div>
       </section>
 
-      <section className="page-section" style={{ paddingTop: 0 }}>
+      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
         <div className="shell">
-          <div className="dark-band">
-            <div>
-              <span className="kicker">MCP for coding assistants</span>
-              <h2>Give your agent an eye for icons.</h2>
-              <p>
-                Ask for a sign-in screen and get matching icons for email,
-                password visibility and verification.
-              </p>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <Link href="/mcp" className="btn-primary">
-                  Connect MCP →
-                </Link>
-                <Link href="/mcp#flow-demo" className="btn-outline">
-                  Preview flows
-                </Link>
-              </div>
-            </div>
-            <div className="code-box">
-              <div className="code-head">
-                <span>mcpServers.json</span>
-                <CopyButton value={mcpConfig} label="Copy config" />
-              </div>
-              <pre>
-                <code>{mcpConfig}</code>
-              </pre>
-            </div>
-          </div>
+          <McpFlowStage />
         </div>
       </section>
     </main>

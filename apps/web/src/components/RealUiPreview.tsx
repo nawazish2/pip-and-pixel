@@ -46,18 +46,18 @@ export function RealUiPreview() {
 
   return (
     <PipProvider size={16} strokeWidth={1.75} color={ink}>
+      <div className="bezel-tray">
       <div
         data-preview-pending={pending || undefined} className="workspace"
         style={{
-          borderRadius: 16,
+          borderRadius: 21,
           border: `1px solid ${border}`,
           background: bg,
           color: ink,
           overflow: "hidden",
-          boxShadow: "var(--shadow)",
           display: "grid",
           gridTemplateColumns: "200px minmax(0, 1fr)",
-          minHeight: 280,
+          minHeight: 292,
         }}
       >
         {/* Mini Sidebar */}
@@ -333,6 +333,7 @@ export function RealUiPreview() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </PipProvider>
   );

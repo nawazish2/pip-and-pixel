@@ -1,10 +1,11 @@
 "use client";
+import { CanvasToggle } from "@/components/CanvasToggle";
 import { usePreviewTheme } from "@/lib/preview";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconInspector } from "./IconInspector";
 import { Save, useCollection } from "./Collection";
-import { Check, Copy, Moon, PipProvider, Sun } from "pip-and-pixel";
+import { Check, Copy, PipProvider, Search } from "pip-and-pixel";
 import {
   categories,
   matchesIcon,
@@ -25,7 +26,9 @@ const PRESETS = [
 ] as const;
 
 const shortcuts = ["All", "New", "Animated", "Saved", "Recent"];
-const collections = categories.filter((category) => !shortcuts.includes(category));
+const collections = categories.filter(
+  (category) => !shortcuts.includes(category),
+);
 const filters = [...shortcuts, ...collections];
 
 export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
@@ -42,8 +45,7 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
     try {
       const data = JSON.parse(sessionStorage.getItem("pip-browser") || "{}");
       if (typeof data.query === "string") setQuery(data.query);
-      if (filters.includes(data.category))
-        setCategory(data.category);
+      if (filters.includes(data.category)) setCategory(data.category);
       setPreset(PRESETS.find((p) => p.id === data.preset) || PRESETS[0]);
     } catch {}
     const params = new URLSearchParams(window.location.search);
@@ -125,12 +127,25 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         if (!icon.motion) return false;
       } else if (category === "New") {
         if (!releaseCategories.includes(icon.category)) return false;
-      } else if (!collection && category !== "All" && icon.category !== category) {
+      } else if (
+        !collection &&
+        category !== "All" &&
+        icon.category !== category
+      ) {
         return false;
       }
       return matchesIcon(icon, q);
     });
   }, [icons, query, category, shelf]);
+
+  const broaderResults =
+    !filtered.length && query.trim() && category !== "All"
+      ? icons.filter((icon) => matchesIcon(icon, query)).length
+      : 0;
+  function inspect(icon: RegistryIcon) {
+    record(icon.id, "recent");
+    select(icon);
+  }
 
   const quickCopy = async (key: string, text: string) => {
     await navigator.clipboard.writeText(text);
@@ -145,8 +160,18 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
       {/* Search + Dark preview + Presets */}
       <div className="browser-toolbar">
         <div className="search-wrap">
+          <Search size={17} aria-hidden="true" />
           <input
             ref={inputRef}
+            aria-keyshortcuts="/"
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" &&
+                !event.nativeEvent.isComposing &&
+                filtered.length === 1
+              )
+                inspect(filtered[0]);
+            }}
             type="search"
             className="search-input"
             aria-label="Search icons"
@@ -155,7 +180,7 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
             onChange={(e) => setQuery(e.target.value)}
           />
           <kbd className="search-kbd" aria-hidden="true">
-            /
+            {query && filtered.length === 1 ? "↵" : "/"}
           </kbd>
         </div>
 
@@ -179,16 +204,10 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
 
           <CopyButton value={providerSnippet} label="Copy PipProvider" />
 
-          <button
-            type="button"
-            className="btn-outline"
-            title="Change only the icon preview background"
-            onClick={() => setDarkPreview((v) => !v)}
-            style={{ minHeight: 34, padding: "0 12px", fontSize: "0.8rem" }}
-          >
-            {darkPreview ? <Sun size={15} /> : <Moon size={15} />}
-            {darkPreview ? "Light canvas" : "Dark canvas"}
-          </button>
+          <CanvasToggle
+            dark={darkPreview}
+            toggle={() => setDarkPreview((v) => !v)}
+          />
         </div>
       </div>
 
@@ -209,7 +228,9 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
             onChange={(e) => setCategory(e.target.value || "All")}
           >
             <option value="">Categories</option>
-            {collections.map((cat) => <option key={cat}>{cat}</option>)}
+            {collections.map((cat) => (
+              <option key={cat}>{cat}</option>
+            ))}
           </select>
         </div>
         <select
@@ -222,7 +243,9 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           ))}
         </select>
         <small className="grid-meta" role="status">
-          {filtered.some((icon) => icon.motion) && <span className="motion-key">Animated</span>}
+          {filtered.some((icon) => icon.motion) && (
+            <span className="motion-key">Animated</span>
+          )}
           <span>
             {filtered.length} / {icons.length} · {preset.size}px ·{" "}
             {preset.stroke} stroke
@@ -235,85 +258,90 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         strokeWidth={preset.stroke}
         color={darkPreview ? "#f8fafc" : "#0f172a"}
       >
-        <div
-          data-preview-pending={pending || undefined} className={
-            "icon-grid library-grid" + (darkPreview ? " is-dark-grid" : "")
-          }
-        >
-          {filtered.map((icon) => {
-            const Icon = getIconComponent(icon.name);
-            const comp = toPascal(icon.name);
-            const jsxText = `<${comp} size={${preset.size}} strokeWidth={${preset.stroke}}${icon.motion ? " animated" : ""} />`;
-            const cliText = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
-            const jsxKey = `${icon.id}-jsx`;
-            const cliKey = `${icon.id}-cli`;
+        <div className="bezel-tray" hidden={!filtered.length}>
+          <div
+            data-preview-pending={pending || undefined}
+            className={
+              "bezel-core icon-grid library-grid" +
+              (darkPreview ? " is-dark-grid" : "")
+            }
+          >
+            {filtered.map((icon) => {
+              const Icon = getIconComponent(icon.name);
+              const comp = toPascal(icon.name);
+              const jsxText = `<${comp} size={${preset.size}} strokeWidth={${preset.stroke}}${icon.motion ? " animated" : ""} />`;
+              const cliText = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
+              const jsxKey = `${icon.id}-jsx`;
+              const cliKey = `${icon.id}-cli`;
 
-            return (
-              <div key={icon.id} className="icon-card-wrap">
-                <Save
-                  name={icon.name}
-                  saved={shelf.saved.includes(icon.id)}
-                  toggle={() => record(icon.id, "saved")}
-                />
-                <button
-                  className="icon-card"
-                  onPointerEnter={() => setHover(icon.id)}
-                  onPointerLeave={() => setHover("")}
-                  onFocus={() => setHover(icon.id)}
-                  onBlur={() => setHover("")}
-                  aria-label={"Inspect " + icon.name}
-                  onClick={() => {
-                    record(icon.id, "recent");
-                    select(icon);
-                  }}
-                >
-                  {icon.motion && (
-                    <span className="motion-dot" title="Animated">
-                      motion
-                    </span>
-                  )}
-                  <div
-                    style={{
-                      height: 34,
-                      display: "grid",
-                      placeItems: "center",
-                    }}
+              return (
+                <div key={icon.id} className="icon-card-wrap">
+                  <Save
+                    name={icon.name}
+                    saved={shelf.saved.includes(icon.id)}
+                    toggle={() => record(icon.id, "saved")}
+                  />
+                  <button
+                    className="icon-card"
+                    onPointerEnter={() => setHover(icon.id)}
+                    onPointerLeave={() => setHover("")}
+                    onFocus={() => setHover(icon.id)}
+                    onBlur={() => setHover("")}
+                    aria-label={
+                      "Inspect " + icon.name + (icon.motion ? ", animated" : "")
+                    }
+                    onClick={() => inspect(icon)}
                   >
-                    <Icon
-                      animated={Boolean(icon.motion) && hover === icon.id}
-                    />
+                    {icon.motion && (
+                      <span
+                        className="motion-dot"
+                        title="Animated"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div
+                      style={{
+                        height: 34,
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      <Icon
+                        animated={Boolean(icon.motion) && hover === icon.id}
+                      />
+                    </div>
+                    <span>{icon.name}</span>
+                  </button>
+                  <div className="quick-copy-bar">
+                    <button
+                      type="button"
+                      title="Copy React JSX"
+                      onClick={() => quickCopy(jsxKey, jsxText)}
+                    >
+                      {copiedId === jsxKey ? (
+                        <Check size={12} />
+                      ) : (
+                        <Copy size={12} />
+                      )}
+                      JSX
+                    </button>
+                    <button
+                      type="button"
+                      title="Copy shadcn CLI"
+                      onClick={() => quickCopy(cliKey, cliText)}
+                    >
+                      {copiedId === cliKey ? (
+                        <Check size={12} />
+                      ) : (
+                        <Copy size={12} />
+                      )}
+                      CLI
+                    </button>
                   </div>
-                  <span>{icon.name}</span>
-                </button>
-                <div className="quick-copy-bar">
-                  <button
-                    type="button"
-                    title="Copy React JSX"
-                    onClick={() => quickCopy(jsxKey, jsxText)}
-                  >
-                    {copiedId === jsxKey ? (
-                      <Check size={12} />
-                    ) : (
-                      <Copy size={12} />
-                    )}
-                    JSX
-                  </button>
-                  <button
-                    type="button"
-                    title="Copy shadcn CLI"
-                    onClick={() => quickCopy(cliKey, cliText)}
-                  >
-                    {copiedId === cliKey ? (
-                      <Check size={12} />
-                    ) : (
-                      <Copy size={12} />
-                    )}
-                    CLI
-                  </button>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
         {filtered.length === 0 && !query ? (
           <div className="empty-shelf">
@@ -338,10 +366,11 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
                 justifyItems: "center",
               }}
             >
-              <h3>No icons match &ldquo;{query}&rdquo;</h3>
-              <p style={{ maxWidth: "42ch" }}>
-                Missing an icon you need for your project? Open a one-click
-                request and we will prioritize it in the next release.
+              <h3>No matches{category !== "All" ? ` in ${category}` : ""}</h3>
+              <p>
+                {broaderResults
+                  ? `“${query}” matches ${broaderResults} ${broaderResults === 1 ? "icon" : "icons"} in the full library.`
+                  : "Try a shorter keyword or request a new icon on GitHub."}
               </p>
               <div
                 style={{
@@ -351,20 +380,30 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
                   justifyContent: "center",
                 }}
               >
-                <a
-                  className="btn-primary"
-                  target="_blank"
-                  rel="noopener"
-                  href={`https://github.com/nawazish2/pip-and-pixel/issues/new?template=icon-request.md&title=${encodeURIComponent("[Icon] " + query.trim())}`}
-                >
-                  Request &ldquo;{query.trim()}&rdquo; on GitHub ↗
-                </a>
+                {broaderResults ? (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => setCategory("All")}
+                  >
+                    Search all icons
+                  </button>
+                ) : (
+                  <a
+                    className="btn-primary"
+                    target="_blank"
+                    rel="noopener"
+                    href={`https://github.com/nawazish2/pip-and-pixel/issues/new?template=icon-request.md&title=${encodeURIComponent("[Icon] " + query.trim())}`}
+                  >
+                    Request an icon ↗
+                  </a>
+                )}
                 <button
                   type="button"
                   className="btn-outline"
                   onClick={() => {
                     setQuery("");
-                    setCategory("All");
+                    inputRef.current?.focus();
                   }}
                 >
                   Clear search

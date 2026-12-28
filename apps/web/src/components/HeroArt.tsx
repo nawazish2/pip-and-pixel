@@ -1,51 +1,87 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, Sparkle, Coffee, Star, Moon, Camera } from "pip-and-pixel";
+import { Heart, Sparkle } from "pip-and-pixel";
 
-function Runner({ name }: { name: "Pip" | "Pixel" }) {
-  const [jump, setJump] = useState(0);
+function CharacterCard({ name }: { name: "Pip" | "Pixel" }) {
+  const [flipped, flip] = useState(false);
   const pip = name === "Pip";
-  const reactions = pip ? [Heart, Coffee, Star] : [Sparkle, Camera, Moon];
-  const Reaction = reactions[(jump + reactions.length - 1) % reactions.length];
+  const Icon = pip ? Heart : Sparkle;
+  const iconName = pip ? "Heart" : "Sparkle";
   return (
     <button
       type="button"
-      className={"hero-runner hero-" + name.toLowerCase()}
-      aria-label={"Make " + name + " jump"}
-      onClick={() => setJump(jump + 1)}
+      className={`print-card print-${name.toLowerCase()}`}
+      aria-label={
+        flipped ? `Show ${name}` : `Flip ${name} to reveal ${iconName}`
+      }
+      onClick={() => flip(!flipped)}
+      data-flipped={flipped}
     >
-      <img
-        key={jump}
-        className={jump ? (pip ? "leap-left" : "leap-right") : ""}
-        src={"/art/" + name.toLowerCase() + ".svg"}
-        alt=""
-        width="380"
-        height="400"
-      />
-      {jump > 0 && (
-        <span aria-hidden="true" key={"reaction" + jump} className="reaction">
-          <Reaction size={21} />
+      <span className="print-turn" aria-hidden="true">
+        <span className="print-face">
+          <span className="print-mark">
+            <Icon size={20} fill="currentColor" />
+          </span>
+          <span className="print-number">{pip ? "01" : "02"}</span>
+          <img
+            className="print-character"
+            src={pip ? "/art/pip.svg" : "/art/pixel.svg"}
+            alt=""
+            width="380"
+            height="400"
+          />
+          <span className="print-name">{name}</span>
         </span>
-      )}
+        <span className="print-face print-back">
+          <span className="print-number">24 × 24</span>
+          <Icon key={Number(flipped)} size={80} animated={flipped} />
+          <span className="print-name">{iconName}</span>
+        </span>
+      </span>
     </button>
   );
 }
 
 export function HeroArt() {
   return (
-    <>
-      {["park", "flight", "flutter"].map((art) => (
-        <img
-          key={art}
-          className={"hero-" + (art === "park" ? "scenery" : art)}
-          src={"/art/" + art + ".svg"}
-          alt=""
-          aria-hidden="true"
+    <div
+      className="print-pair"
+      role="group"
+      aria-label="Flip the cards to preview motion"
+    >
+      <svg
+        className="print-flourish"
+        viewBox="0 0 560 416"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="3"
+        aria-hidden="true"
+      >
+        <path d="M30 130 7 117m33-2L28 91m4 56-17 1M519 302l20 8m-28 5 11 17" />
+        <path
+          fill="#ffca55"
+          d="M373 10q2 22 21 24-18 2-20 23-4-21-21-22 17-4 20-25Z"
         />
-      ))}
-      <Runner name="Pip" />
-      <Runner name="Pixel" />
-    </>
+        <path d="M413 32v13m-6-6 13-1M177 384v13m-6-6h12" />
+        <path
+          fill="#ff9382"
+          d="M55 327q1 15 15 18-14 1-15 17-3-15-16-17 13-3 16-18Z"
+        />
+        <path
+          d="M284 383c34 14 70-22 42-23-23 0 4 65 95 7"
+          strokeWidth="2"
+          strokeDasharray="4 7"
+        />
+        <path d="m404 366 17 2-7 14" strokeWidth="2.5" />
+      </svg>
+      <span className="print-hint" aria-hidden="true">
+        Flip us
+      </span>
+      <CharacterCard name="Pip" />
+      <CharacterCard name="Pixel" />
+    </div>
   );
 }

@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   DownloadStateIcon,
+  Grid,
+  Sparkle,
   Search,
   Share,
   Copy,
@@ -16,6 +18,10 @@ import { CopyButton } from "./CopyButton";
 const SITE = "https://pip-and-pixel.vercel.app";
 const TINTS: Record<string, string> = {
   heart: "#ffe3e1",
+  download: "#dcecff",
+  "tiny-rocket": "#e7e1ff",
+  "happy-folder": "#ffedb8",
+  bot: "#ddf2dd",
   home: "#dcecff",
   coffee: "#ffe6cf",
   camera: "#dcecff",
@@ -33,15 +39,18 @@ export function IconInspector({
   initialSize = 24,
   initialStroke = 1.75,
   dark,
+  onShuffle,
 }: {
   icon: RegistryIcon;
   hideDetailLink?: boolean;
   initialSize?: number;
   initialStroke?: number;
   dark?: boolean;
+  onShuffle?: () => void;
 }) {
   const [size, setSize] = useState(initialSize);
   const [stroke, setStroke] = useState(initialStroke);
+  const [showGrid, setShowGrid] = useState(false);
   const [theme, , pending] = usePreviewTheme();
   const [customInk, setColor] = useState<string>();
   const [linkedNight, setNight] = useState<boolean>();
@@ -86,40 +95,77 @@ export function IconInspector({
   const file = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   const Icon = getIconComponent(icon.name);
   const comp = toPascal(icon.name);
-  const tint = night ? "var(--preview-night, #202b42)" : (TINTS[icon.id] ?? "#f3f6ff");
-  const reactSnippet = `import { ${comp} } from "pip-and-pixel";\n\n<${comp} size={${size}} strokeWidth={${stroke}}${color !== "#0f172a" ? ` color="${color}"` : ""}${animated && icon.motion ? " animated" : ""} />`;
+  const tint = night
+    ? "var(--preview-night, #202b42)"
+    : (TINTS[icon.id] ?? "#f3f6ff");
+  const props =
+    "size={" +
+    size +
+    "} strokeWidth={" +
+    stroke +
+    '}\n  color="' +
+    color +
+    '"' +
+    (animated ? " animated" : "");
+  const reactSnippet = `import { ${comp} } from "pip-and-pixel";\n\n<${comp}\n  ${props} />`;
   const shadcnCmd = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
 
   return (
     <div className="desk-panel">
       <div
         className="desk-stage"
-        data-preview-pending={pending || undefined} data-night={night}
+        data-preview-pending={pending || undefined}
+        data-night={night}
         style={{ backgroundColor: tint }}
       >
         <div className="desk-stage-top">
           {hideDetailLink ? <span /> : <h3 aria-live="polite">{icon.name}</h3>}
-          {icon.motion && (
-            <div className="segmented" role="group" aria-label="Icon style">
+          <div className="desk-stage-actions">
+            {onShuffle && (
               <button
                 type="button"
-                aria-pressed={!animated}
-                onClick={() => setAnimated(false)}
+                className="loupe-toggle"
+                onClick={onShuffle}
+                title="Pick a random icon from all 200"
               >
-                Static
+                <Sparkle size={13} />
+                Shuffle
               </button>
+            )}
+            {view === "Icon" && (
               <button
                 type="button"
-                aria-pressed={animated}
-                onClick={() => {
-                  setAnimated(true);
-                  setRun((r) => r + 1);
-                }}
+                className="loupe-toggle"
+                aria-pressed={showGrid}
+                onClick={() => setShowGrid((g) => !g)}
+                title="Toggle 24x24 optical blueprint grid"
               >
-                Animated
+                <Grid size={13} />
+                24×24
               </button>
-            </div>
-          )}
+            )}
+            {icon.motion && (
+              <div className="segmented" role="group" aria-label="Icon style">
+                <button
+                  type="button"
+                  aria-pressed={!animated}
+                  onClick={() => setAnimated(false)}
+                >
+                  Static
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={animated}
+                  onClick={() => {
+                    setAnimated(true);
+                    setRun((r) => r + 1);
+                  }}
+                >
+                  Animated
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="desk-canvas">
@@ -131,16 +177,77 @@ export function IconInspector({
               animated={animated}
             />
           </span>
-          <div className="scene" key={icon.id + view + "-" + run + "-" + animated}>
+          <div
+            className="scene"
+            key={icon.id + view + "-" + run + "-" + animated}
+          >
             {view === "Icon" ? (
-              <Icon
-                size={size * 3}
-                color={color}
-                strokeWidth={stroke}
-                animated={animated}
-              />
+              <div
+                className="blueprint-frame"
+                data-grid={showGrid || undefined}
+                style={{ width: size * 3 + 36, height: size * 3 + 36 }}
+              >
+                {showGrid && (
+                  <>
+                    <span className="loupe-coord tl" aria-hidden="true">
+                      0,0
+                    </span>
+                    <svg
+                      className="blueprint-svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      {[4, 8, 12, 16, 20].map((n) => (
+                        <g key={n} stroke="currentColor" strokeWidth="0.12">
+                          <line x1={n} y1="0" x2={n} y2="24" />
+                          <line x1="0" y1={n} x2="24" y2={n} />
+                        </g>
+                      ))}
+                      <rect
+                        x="2"
+                        y="2"
+                        width="20"
+                        height="20"
+                        stroke="currentColor"
+                        strokeWidth="0.18"
+                        strokeDasharray="0.6 0.6"
+                      />
+                      <rect
+                        x="3"
+                        y="3"
+                        width="18"
+                        height="18"
+                        rx="2"
+                        stroke="currentColor"
+                        strokeWidth="0.16"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="0.18"
+                      />
+                    </svg>
+                    <span className="loupe-coord br" aria-hidden="true">
+                      24,24
+                    </span>
+                  </>
+                )}
+                <Icon
+                  size={size * 3}
+                  color={color}
+                  strokeWidth={stroke}
+                  animated={animated}
+                />
+              </div>
             ) : (
-              <div className="context-preview" data-preview-pending={pending || undefined} data-night={night}>
+              <div
+                className="context-preview"
+                data-preview-pending={pending || undefined}
+                data-night={night}
+              >
                 {view === "Toolbar" && (
                   <>
                     <Search size={20} />
@@ -250,19 +357,22 @@ export function IconInspector({
             <div className="swatch-row">
               {(preferred
                 ? ["#f8fafc", "#91b4ff", "#ff988b", "#85dcaf", "#c4a8ff"]
-                : ["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"]).map(
-                (c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-label={`Color ${c}`}
-                    aria-pressed={color === c}
-                    className="swatch-dot"
-                    onClick={() => setColor(c === (preferred ? "#f8fafc" : "#0f172a") ? undefined : c)}
-                    style={{ background: c }}
-                  />
-                ),
-              )}
+                : ["#0f172a", "#2553d4", "#dc2626", "#15803d", "#7c3aed"]
+              ).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={`Color ${c}`}
+                  aria-pressed={color === c}
+                  className="swatch-dot"
+                  onClick={() =>
+                    setColor(
+                      c === (preferred ? "#f8fafc" : "#0f172a") ? undefined : c,
+                    )
+                  }
+                  style={{ background: c }}
+                />
+              ))}
               <input
                 type="color"
                 aria-label="Custom color"
@@ -271,7 +381,29 @@ export function IconInspector({
                 onChange={(e) => setColor(e.target.value)}
               />
             </div>
-            <output>{color}</output>
+            <input
+              className="hex-field"
+              aria-label="Hex color"
+              key={color}
+              defaultValue={color}
+              maxLength={7}
+              spellCheck={false}
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.currentTarget.value = color;
+                }
+                if (e.key === "Enter") e.currentTarget.blur();
+              }}
+              onBlur={(e) => {
+                const hex = e.target.value
+                  .trim()
+                  .replace(/^#/, "")
+                  .toLowerCase();
+                if (/^[a-f0-9]{6}$/.test(hex)) setColor("#" + hex);
+                e.target.value = color;
+              }}
+            />
           </div>
         </div>
 
@@ -299,11 +431,34 @@ export function IconInspector({
             />
           </div>
           <pre>
-            <code>{codeTab === "react" ? reactSnippet : shadcnCmd}</code>
+            <code>
+              {codeTab === "react" ? (
+                <>
+                  <b>import</b>
+                  {" { " + comp + " } "}
+                  <b>from</b> <i>"pip-and-pixel"</i>
+                  {";\n\n"}
+                  <b>{"<" + comp}</b>
+                  {"\n  " + props + " />"}
+                </>
+              ) : (
+                shadcnCmd
+              )}
+            </code>
           </pre>
+          {codeTab === "shadcn" && (
+            <a
+              href={`/r/${icon.id}.json`}
+              className="registry-source"
+              target="_blank"
+              rel="noopener"
+            >
+              View registry JSON ↗
+            </a>
+          )}
         </div>
 
-        <div className="export-row">
+        <div className="desk-exports">
           <Link
             href={`/studio?icon=${icon.id}&size=${size}&stroke=${stroke}&ink=${color.slice(1)}&animated=${Number(animated)}`}
             className="btn-primary"
@@ -314,11 +469,13 @@ export function IconInspector({
           <a
             href={file}
             download={icon.id + ".svg"}
+            aria-label="Save SVG"
+            title="Save SVG"
             className="btn-outline"
             onClick={() => setPhase("loading")}
           >
             <Download size={16} />
-            Save SVG
+            <span>Save SVG</span>
           </a>
           {!hideDetailLink && (
             <Link
@@ -328,14 +485,6 @@ export function IconInspector({
               Details →
             </Link>
           )}
-          <a
-            href={`/r/${icon.id}.json`}
-            className="btn-outline"
-            target="_blank"
-            rel="noopener"
-          >
-            Registry ↗
-          </a>
         </div>
       </div>
     </div>

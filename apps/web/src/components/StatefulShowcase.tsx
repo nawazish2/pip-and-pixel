@@ -13,6 +13,7 @@ import {
   LockStateIcon,
   MenuStateIcon,
   PlayStateIcon,
+  Refresh,
   SortStateIcon,
   StarStateIcon,
   SyncStateIcon,
@@ -20,6 +21,8 @@ import {
   VolumeStateIcon,
 } from "pip-and-pixel";
 import { CopyButton } from "./CopyButton";
+
+const SITE = "https://pip-and-pixel.vercel.app";
 
 type DemoKey =
   | "download"
@@ -57,9 +60,30 @@ export function StatefulShowcase() {
   const [sort, setSort] = useState<"asc" | "desc">("asc");
   const [sync, setSync] = useState<"idle" | "syncing" | "done">("idle");
   const [active, setActive] = useState<DemoKey>("download");
+  const [codeTab, setCodeTab] = useState<"react" | "shadcn">("react");
+
+  function cycleAll() {
+    setDl((s) => (s === "idle" ? "loading" : s === "loading" ? "done" : "idle"));
+    setCopy((s) => (s === "idle" ? "done" : "idle"));
+    setLock((s) => (s === "locked" ? "open" : "locked"));
+    setEye((s) => (s === "show" ? "hide" : "show"));
+    setTheme((s) => (s === "light" ? "dark" : "light"));
+    setPlay((s) => (s === "play" ? "pause" : "play"));
+    setLike((s) => (s === "idle" ? "liked" : "idle"));
+    setSave((s) => (s === "idle" ? "saved" : "idle"));
+    setVol((s) => (s === "on" ? "muted" : "on"));
+    setMenu((s) => (s === "closed" ? "open" : "closed"));
+    setChev((s) => (s === "collapsed" ? "expanded" : "collapsed"));
+    setBell((s) => (s === "active" ? "muted" : "active"));
+    setExp((s) => (s === "normal" ? "expanded" : "normal"));
+    setStar((s) => (s === "idle" ? "starred" : "idle"));
+    setSort((s) => (s === "asc" ? "desc" : "asc"));
+    setSync((s) => (s === "idle" ? "syncing" : s === "syncing" ? "done" : "idle"));
+  }
 
   const items: {
     key: DemoKey;
+    slug: string;
     name: string;
     state: string;
     tint: string;
@@ -69,6 +93,7 @@ export function StatefulShowcase() {
   }[] = [
     {
       key: "download",
+      slug: "download-state-icon",
       name: "DownloadStateIcon",
       state: dl,
       tint: "#ddf2dd",
@@ -77,55 +102,61 @@ export function StatefulShowcase() {
         setDl((s) =>
           s === "idle" ? "loading" : s === "loading" ? "done" : "idle",
         ),
-      icon: <DownloadStateIcon size={26} state={dl} />,
+      icon: <DownloadStateIcon size={24} state={dl} />,
     },
     {
       key: "copy",
+      slug: "copy-state-icon",
       name: "CopyStateIcon",
       state: copy,
       tint: "#dcecff",
       snippet: `<CopyStateIcon state="${copy}" />`,
       onClick: () => setCopy((s) => (s === "idle" ? "done" : "idle")),
-      icon: <CopyStateIcon size={26} state={copy} />,
+      icon: <CopyStateIcon size={24} state={copy} />,
     },
     {
       key: "lock",
+      slug: "lock-state-icon",
       name: "LockStateIcon",
       state: lock,
       tint: "#e7e1ff",
       snippet: `<LockStateIcon state="${lock}" />`,
       onClick: () => setLock((s) => (s === "locked" ? "open" : "locked")),
-      icon: <LockStateIcon size={26} state={lock} />,
+      icon: <LockStateIcon size={24} state={lock} />,
     },
     {
       key: "eye",
+      slug: "eye-state-icon",
       name: "EyeStateIcon",
       state: eye,
       tint: "#dcecff",
       snippet: `<EyeStateIcon state="${eye}" />`,
       onClick: () => setEye((s) => (s === "show" ? "hide" : "show")),
-      icon: <EyeStateIcon size={26} state={eye} />,
+      icon: <EyeStateIcon size={24} state={eye} />,
     },
     {
       key: "theme",
+      slug: "theme-state-icon",
       name: "ThemeStateIcon",
       state: theme,
       tint: "#ffedb8",
       snippet: `<ThemeStateIcon state="${theme}" />`,
       onClick: () => setTheme((s) => (s === "light" ? "dark" : "light")),
-      icon: <ThemeStateIcon size={26} state={theme} />,
+      icon: <ThemeStateIcon size={24} state={theme} />,
     },
     {
       key: "play",
+      slug: "play-state-icon",
       name: "PlayStateIcon",
       state: play,
       tint: "#ddf2dd",
       snippet: `<PlayStateIcon state="${play}" />`,
       onClick: () => setPlay((s) => (s === "play" ? "pause" : "play")),
-      icon: <PlayStateIcon size={26} state={play} />,
+      icon: <PlayStateIcon size={24} state={play} />,
     },
     {
       key: "like",
+      slug: "like-state-icon",
       name: "LikeStateIcon",
       state: like,
       tint: "#ffe3e1",
@@ -133,7 +164,7 @@ export function StatefulShowcase() {
       onClick: () => setLike((s) => (s === "idle" ? "liked" : "idle")),
       icon: (
         <LikeStateIcon
-          size={26}
+          size={24}
           state={like}
           color={like === "liked" ? "#be123c" : "currentColor"}
         />
@@ -141,6 +172,7 @@ export function StatefulShowcase() {
     },
     {
       key: "bookmark",
+      slug: "bookmark-state-icon",
       name: "BookmarkStateIcon",
       state: save,
       tint: "#ffedb8",
@@ -148,7 +180,7 @@ export function StatefulShowcase() {
       onClick: () => setSave((s) => (s === "idle" ? "saved" : "idle")),
       icon: (
         <BookmarkStateIcon
-          size={26}
+          size={24}
           state={save}
           color={save === "saved" ? "#2553d4" : "currentColor"}
         />
@@ -156,52 +188,58 @@ export function StatefulShowcase() {
     },
     {
       key: "volume",
+      slug: "volume-state-icon",
       name: "VolumeStateIcon",
       state: vol,
       tint: "#e7e1ff",
       snippet: `<VolumeStateIcon state="${vol}" />`,
       onClick: () => setVol((s) => (s === "on" ? "muted" : "on")),
-      icon: <VolumeStateIcon size={26} state={vol} />,
+      icon: <VolumeStateIcon size={24} state={vol} />,
     },
     {
       key: "menu",
+      slug: "menu-state-icon",
       name: "MenuStateIcon",
       state: menu,
       tint: "#dcecff",
       snippet: `<MenuStateIcon state="${menu}" />`,
       onClick: () => setMenu((s) => (s === "closed" ? "open" : "closed")),
-      icon: <MenuStateIcon size={26} state={menu} />,
+      icon: <MenuStateIcon size={24} state={menu} />,
     },
     {
       key: "chevron",
+      slug: "chevron-state-icon",
       name: "ChevronStateIcon",
       state: chev,
       tint: "#f2f1ec",
       snippet: `<ChevronStateIcon state="${chev}" />`,
       onClick: () =>
         setChev((s) => (s === "collapsed" ? "expanded" : "collapsed")),
-      icon: <ChevronStateIcon size={26} state={chev} />,
+      icon: <ChevronStateIcon size={24} state={chev} />,
     },
     {
       key: "bell",
+      slug: "bell-state-icon",
       name: "BellStateIcon",
       state: bell,
       tint: "#e7e1ff",
       snippet: `<BellStateIcon state="${bell}" />`,
       onClick: () => setBell((s) => (s === "active" ? "muted" : "active")),
-      icon: <BellStateIcon size={26} state={bell} />,
+      icon: <BellStateIcon size={24} state={bell} />,
     },
     {
       key: "expand",
+      slug: "expand-state-icon",
       name: "ExpandStateIcon",
       state: exp,
       tint: "#ddf2dd",
       snippet: `<ExpandStateIcon state="${exp}" />`,
       onClick: () => setExp((s) => (s === "normal" ? "expanded" : "normal")),
-      icon: <ExpandStateIcon size={26} state={exp} />,
+      icon: <ExpandStateIcon size={24} state={exp} />,
     },
     {
       key: "star",
+      slug: "star-state-icon",
       name: "StarStateIcon",
       state: star,
       tint: "#ffedb8",
@@ -209,7 +247,7 @@ export function StatefulShowcase() {
       onClick: () => setStar((s) => (s === "idle" ? "starred" : "idle")),
       icon: (
         <StarStateIcon
-          size={26}
+          size={24}
           state={star}
           color={star === "starred" ? "#d97706" : "currentColor"}
         />
@@ -217,15 +255,17 @@ export function StatefulShowcase() {
     },
     {
       key: "sort",
+      slug: "sort-state-icon",
       name: "SortStateIcon",
       state: sort,
       tint: "#dcecff",
       snippet: `<SortStateIcon state="${sort}" />`,
       onClick: () => setSort((s) => (s === "asc" ? "desc" : "asc")),
-      icon: <SortStateIcon size={26} state={sort} />,
+      icon: <SortStateIcon size={24} state={sort} />,
     },
     {
       key: "sync",
+      slug: "sync-state-icon",
       name: "SyncStateIcon",
       state: sync,
       tint: "#ddf2dd",
@@ -234,110 +274,99 @@ export function StatefulShowcase() {
         setSync((s) =>
           s === "idle" ? "syncing" : s === "syncing" ? "done" : "idle",
         ),
-      icon: <SyncStateIcon size={26} state={sync} />,
+      icon: <SyncStateIcon size={24} state={sync} />,
     },
   ];
 
-  const [expanded, expand] = useState(false);
   const current = items.find((i) => i.key === active) ?? items[0];
   const fullCode = `import { ${current.name} } from "pip-and-pixel";\n\n${current.snippet}`;
+  const shadcnCode = `npx shadcn@latest add ${SITE}/r/${current.slug}.json`;
+  const displayedCode = codeTab === "react" ? fullCode : shadcnCode;
 
   return (
-    <div style={{ display: "grid", gap: 16 }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-          gap: 10,
-        }}
-      >
-        {items.slice(0, expanded ? items.length : 4).map((item) => (
+    <div className="bezel-tray">
+      <div className="bezel-core">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+            padding: "14px 16px 0",
+            flexWrap: "wrap",
+          }}
+        >
+          <small style={{ color: "var(--muted)", fontSize: "0.8rem" }}>
+            Select an icon to try its next state.
+          </small>
           <button
-            key={item.key}
             type="button"
-            onClick={() => {
-              setActive(item.key);
-              item.onClick();
-            }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              padding: "10px 12px",
-              borderRadius: 12,
-              background: "var(--surface)",
-              border:
-                active === item.key
-                  ? "1px solid var(--blue)"
-                  : "1px solid var(--line-strong)",
-              boxShadow:
-                active === item.key
-                  ? "0 0 0 3px var(--wash)"
-                  : "0 1px 2px rgba(15, 23, 42, 0.03)",
-              cursor: "pointer",
-              textAlign: "left",
-            }}
+            className="btn-outline"
+            style={{ minHeight: 32, padding: "0 12px", fontSize: "0.78rem", borderRadius: 999 }}
+            onClick={cycleAll}
           >
-            <span
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 10,
-                backgroundColor: `color-mix(in oklab, ${item.tint} var(--chip-tint, 100%), var(--surface))`,
-                color: "var(--ink)",
-                display: "grid",
-                placeItems: "center",
-                flex: "none",
+            <Refresh size={14} />
+            Change all
+          </button>
+        </div>
+
+        <div className="stateful-pad-grid">
+          {items.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className="stateful-key"
+              data-selected={active === item.key || undefined}
+              onClick={() => {
+                setActive(item.key);
+                item.onClick();
               }}
             >
-              {item.icon}
-            </span>
-            <span
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 3,
-                minWidth: 0,
-              }}
-            >
-              <strong style={{ fontSize: "0.82rem", color: "var(--ink)" }}>
-                {item.name}
-              </strong>
-              <code
+              <span
+                className="stateful-key-swatch"
                 style={{
-                  fontSize: "0.7rem",
-                  color: "var(--blue)",
-                  background: "var(--wash)",
-                  padding: "1px 6px",
-                  borderRadius: 5,
-                  width: "fit-content",
+                  backgroundColor: `color-mix(in oklab, ${item.tint} var(--chip-tint, 100%), var(--surface))`,
                 }}
               >
-                state=&quot;{item.state}&quot;
-              </code>
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <button
-        className="show-states"
-        aria-expanded={expanded}
-        onClick={() => {
-          if (expanded) setActive("download");
-          expand(!expanded);
-        }}
-      >
-        {expanded ? "Show fewer" : "Explore all 16 components ↓"}
-      </button>
-      <div className="code-box">
-        <div className="code-head">
-          <span>Choose an icon to change its state</span>
-          <CopyButton value={fullCode} label="Copy JSX" />
+                {item.icon}
+              </span>
+              <span className="stateful-key-meta">
+                <strong>{item.name}</strong>
+                <code>state=&quot;{item.state}&quot;</code>
+              </span>
+            </button>
+          ))}
         </div>
-        <pre>
-          <code>{fullCode}</code>
-        </pre>
+
+        <div className="stateful-footer-bar">
+          <div className="code-box">
+            <div className="code-head">
+              <div className="segmented" role="group" aria-label="Stateful snippet format">
+                <button
+                  type="button"
+                  aria-pressed={codeTab === "react"}
+                  onClick={() => setCodeTab("react")}
+                >
+                  React JSX
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={codeTab === "shadcn"}
+                  onClick={() => setCodeTab("shadcn")}
+                >
+                  shadcn CLI
+                </button>
+              </div>
+              <CopyButton
+                value={displayedCode}
+                label={codeTab === "react" ? "Copy JSX" : "Copy CLI"}
+              />
+            </div>
+            <pre>
+              <code>{displayedCode}</code>
+            </pre>
+          </div>
+        </div>
       </div>
     </div>
   );

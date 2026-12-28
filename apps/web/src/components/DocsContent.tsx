@@ -42,11 +42,36 @@ const STATEFUL_LIST = [
 
 const PROPS_ROWS = [
   ["size", "number | string", "24", "Width and height of the SVG"],
-  ["strokeWidth", "number | string", "1.75", "Stroke weight on the 24×24 viewBox"],
-  ["color", "string", "currentColor", "Stroke color (inherits CSS color by default)"],
-  ["animated", "boolean", "false", "Enables pure-CSS @keyframes on supported icons"],
-  ["trigger", '"mount" | "hover" | "always"', '"mount"', "Controls when animated icons play"],
-  ["aria-label", "string", "undefined", 'Adds role="img"; omitted sets aria-hidden="true"'],
+  [
+    "strokeWidth",
+    "number | string",
+    "1.75",
+    "Stroke weight on the 24×24 viewBox",
+  ],
+  [
+    "color",
+    "string",
+    "currentColor",
+    "Stroke color (inherits CSS color by default)",
+  ],
+  [
+    "animated",
+    "boolean",
+    "false",
+    "Enables pure-CSS @keyframes on supported icons",
+  ],
+  [
+    "trigger",
+    '"mount" | "hover" | "always"',
+    '"mount"',
+    "Controls when animated icons play",
+  ],
+  [
+    "aria-label",
+    "string",
+    "undefined",
+    'Adds role="img"; omitted sets aria-hidden="true"',
+  ],
 ];
 
 const providerSnippet = `import { PipProvider, Heart, Coffee } from "pip-and-pixel";
@@ -97,14 +122,19 @@ export function DocsContent() {
               <h2>Install the package</h2>
               <p>
                 Tree-shakeable ESM + TypeScript types with zero runtime
-                dependencies. Importing 3 icons never bundles all 150.
+                dependencies. With tree shaking enabled, you can import three
+                icons without bundling all {registry.icons.length}.
               </p>
             </div>
           </div>
 
           <div className="code-box">
             <div className="code-head">
-              <div className="segmented" role="group" aria-label="Package manager">
+              <div
+                className="segmented"
+                role="group"
+                aria-label="Package manager"
+              >
                 {(Object.keys(PM_COMMANDS) as (keyof typeof PM_COMMANDS)[]).map(
                   (key) => (
                     <button
@@ -141,7 +171,9 @@ export function DocsContent() {
 
           <div className="docs-split">
             <div className="docs-preview-card">
-              <span className="docs-preview-label">Live preview (hover Heart)</span>
+              <span className="docs-preview-label">
+                Live preview (hover Heart)
+              </span>
               <div className="docs-preview-stage">
                 <PipProvider size={22} strokeWidth={1.75}>
                   <span className="docs-icon-chip">
@@ -204,7 +236,11 @@ export function DocsContent() {
                   className="btn-outline"
                   onClick={() =>
                     setDlDemo((s) =>
-                      s === "idle" ? "loading" : s === "loading" ? "done" : "idle",
+                      s === "idle"
+                        ? "loading"
+                        : s === "loading"
+                          ? "done"
+                          : "idle",
                     )
                   }
                 >
@@ -212,7 +248,9 @@ export function DocsContent() {
                   {dlDemo}
                 </button>
               </div>
-              <span className="docs-preview-meta">16 stateful icons included</span>
+              <span className="docs-preview-meta">
+                16 stateful icons included
+              </span>
             </div>
 
             <div className="code-box">
@@ -240,8 +278,9 @@ export function DocsContent() {
             <div>
               <h2>Add individual components via shadcn CLI</h2>
               <p>
-                Prefer owning the TSX files in your repo? Pick any of the 150
-                icons to copy its standalone zero-dependency registry command.
+                Prefer owning the TSX files in your repo? Pick any of the{" "}
+                {registry.icons.length} icons to copy its standalone
+                zero-dependency registry command.
               </p>
             </div>
           </div>
@@ -263,7 +302,15 @@ export function DocsContent() {
             <div className="docs-picker-preview">
               <ChosenIcon size={24} animated={Boolean(chosen.motion)} />
               <span>{chosen.name}</span>
-              <Link href={`/icons/${chosen.id}`} className="btn-outline" style={{ minHeight: 30, padding: "0 10px", fontSize: "0.78rem" }}>
+              <Link
+                href={`/icons/${chosen.id}`}
+                className="btn-outline"
+                style={{
+                  minHeight: 30,
+                  padding: "0 10px",
+                  fontSize: "0.78rem",
+                }}
+              >
                 Inspect →
               </Link>
             </div>
@@ -345,7 +392,10 @@ export function DocsContent() {
               <h3>Agent &amp; MCP ready</h3>
               <p style={{ marginTop: 6, fontSize: "0.875rem" }}>
                 Query all 200 icons from Cursor, Claude, or Antigravity via{" "}
-                <Link href="/mcp" style={{ color: "var(--blue)", fontWeight: 500 }}>
+                <Link
+                  href="/mcp"
+                  style={{ color: "var(--blue)", fontWeight: 500 }}
+                >
                   pip-and-pixel-mcp →
                 </Link>
               </p>

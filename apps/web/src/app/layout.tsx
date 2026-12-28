@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download } from "pip-and-pixel";
+
 import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/SiteNav";
 import { CampfireFooter } from "@/components/CampfireFooter";
 import { Commands } from "@/components/Commands";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import "./globals.css";
 import "./workshop.css";
 import "./theme.css";
 import "./finish.css";
+import "./craft.css";
+import "./prints.css";
+import "./finder.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
-  title: "Pip & Pixel — Little icons. Big personality.",
+  title: "Pip & Pixel · Hand-drawn SVG icons, CSS motion & React components",
   description:
     "200 handcrafted 24x24 SVG icons, 75 pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.",
   icons: { icon: "/art/mark.svg" },
@@ -40,7 +44,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <a className="skip" href="#content">Skip to content</a>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
         <header className="site-header">
           <div className="shell header-inner">
             <Link href="/" className="brand">
@@ -50,14 +56,16 @@ export default function RootLayout({
             <SiteNav />
             <div className="header-actions">
               <Commands />
-              <Link href="/docs" className="btn-primary">
-                <Download size={15} />
+              <Link href="/docs" className="btn-primary header-install-pill">
                 Install
               </Link>
             </div>
           </div>
         </header>
-        <div id="content" tabIndex={-1}>{children}</div>
+        <ScrollReveal />
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
         <CampfireFooter />
         <Analytics />
       </body>

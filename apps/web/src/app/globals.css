@@ -186,25 +186,6 @@ code, pre {
 .hero-flutter {
   left: max(9%, 50% - 540px);
 }
-/* Light product footer */
-.pip-footer {
-  margin-top: 64px;
-  background: #f4f3ee;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
-}
-.pip-footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  padding: 48px 0 36px;
-}
-.pip-footer-brand p {
-  margin: 12px 0 18px;
-  max-width: 34ch;
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
 .pip-footer-install {
   display: inline-flex;
   align-items: center;

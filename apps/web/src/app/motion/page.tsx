@@ -1,24 +1,52 @@
 "use client";
+import { CanvasToggle } from "@/components/CanvasToggle";
 import { usePreviewTheme } from "@/lib/preview";
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Moon, Sun } from "pip-and-pixel";
-import { registry, getIconComponent, matchesIcon, toPascal, releaseCategories } from "@/lib/catalog";
+import { Check, Copy, Search } from "pip-and-pixel";
+import {
+  registry,
+  getIconComponent,
+  matchesIcon,
+  toPascal,
+  releaseCategories,
+} from "@/lib/catalog";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
-const NIGHT = ["#1c2c46", "#372632", "#362e22", "#2a2641", "#183430", "#382821"];
-const TINTS = ["#dcecff", "#ffe3e1", "#ffedb8", "#e7e1ff", "#ddf2dd", "#ffe6cf"];
+const NIGHT = [
+  "#1c2c46",
+  "#372632",
+  "#362e22",
+  "#2a2641",
+  "#183430",
+  "#382821",
+];
+const TINTS = [
+  "#dcecff",
+  "#ffe3e1",
+  "#ffedb8",
+  "#e7e1ff",
+  "#ddf2dd",
+  "#ffe6cf",
+];
 
 const featured = ["bot", "tiny-rocket", "happy-folder", "sleepy-cloud"];
-const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
-const motions = registry.icons.filter((i) => i.motion).sort((a, b) => rank(a.id) - rank(b.id));
-const latest = motions.filter((i) => featured.includes(i.id) || releaseCategories.includes(i.category));
+const rank = (id: string) =>
+  featured.includes(id) ? featured.indexOf(id) : featured.length;
+const motions = registry.icons
+  .filter((i) => i.motion)
+  .sort((a, b) => rank(a.id) - rank(b.id));
+const latest = motions.filter(
+  (i) => featured.includes(i.id) || releaseCategories.includes(i.category),
+);
 
 export default function MotionPage() {
   const [query, setQuery] = useState("");
   const [newOnly, setNewOnly] = useState(false);
-  const animated = (newOnly ? latest : motions).filter((icon) => matchesIcon(icon, query));
+  const animated = (newOnly ? latest : motions).filter((icon) =>
+    matchesIcon(icon, query),
+  );
   const [playAll, setPlayAll] = useState(0);
   const [runs, setRuns] = useState<Record<string, number>>({});
   const [hoverMode, setHoverMode] = useState(false);
@@ -43,8 +71,19 @@ export default function MotionPage() {
       <ChapterBanner page="motion" />
       <section className="page-section">
         <div className="shell">
-          <div className="section-row">
-            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <div className="gallery-controls">
+            <div className="search-wrap">
+              <Search size={17} aria-hidden="true" />
+              <input
+                className="search-input"
+                type="search"
+                aria-label="Search animations"
+                placeholder="Search animations…"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
+            <div className="gallery-actions">
               <button
                 type="button"
                 className="btn-primary"
@@ -71,28 +110,29 @@ export default function MotionPage() {
                   setHoverMode((v) => !v);
                 }}
               >
-                Trigger: {hoverMode ? "hover" : "mount"}
+                {hoverMode ? "On hover" : "On load"}
               </button>
+              <CanvasToggle
+                dark={darkPreview}
+                toggle={() => setDarkPreview((v) => !v)}
+              />
+            </div>
+          </div>
+          {!animated.length && (
+            <div className="empty-shelf">
+              <p role="status">No matching animations.</p>
               <button
                 type="button"
                 className="btn-outline"
-                title="Change only the icon preview background"
-                onClick={() => setDarkPreview((v) => !v)}
+                onClick={() => {
+                  setNewOnly(false);
+                  setQuery("");
+                }}
               >
-                {darkPreview ? <Sun size={15} /> : <Moon size={15} />}
-                {darkPreview ? "Light canvas" : "Dark canvas"}
+                Show all animations
               </button>
             </div>
-            <input
-              type="search"
-              className="motion-search"
-              aria-label="Search animations"
-              placeholder="Search animations…"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </div>
-          {!animated.length && <p role="status">No matching animations. Try another keyword or filter.</p>}
+          )}
           <div className="motion-grid">
             {animated.map((icon) => {
               const Icon = getIconComponent(icon.name);
@@ -101,16 +141,20 @@ export default function MotionPage() {
                 <div key={icon.id} className="motion-tile-card">
                   <button
                     type="button"
-                    data-preview-pending={pending || undefined} className="motion-tile-stage"
+                    data-preview-pending={pending || undefined}
+                    className="motion-tile-stage"
                     data-night={darkPreview}
                     aria-label={`Replay ${icon.name}`}
                     title={icon.motion?.description}
                     onPointerEnter={(event) => {
-                      if (hoverMode && event.pointerType === "mouse") replay(icon.id);
+                      if (hoverMode && event.pointerType === "mouse")
+                        replay(icon.id);
                     }}
                     onClick={() => replay(icon.id)}
                     style={{
-                      backgroundColor: (darkPreview ? NIGHT : TINTS)[motions.indexOf(icon) % TINTS.length],
+                      backgroundColor: (darkPreview ? NIGHT : TINTS)[
+                        motions.indexOf(icon) % TINTS.length
+                      ],
                       color: darkPreview ? "#f8fafc" : "var(--ink)",
                     }}
                   >
@@ -121,7 +165,13 @@ export default function MotionPage() {
                       animated={!hoverMode || playAll > 0 || !!runs[icon.id]}
                       trigger="mount"
                     />
-                    <span className="replay-btn" aria-hidden="true" style={{ position: "absolute", right: 8, bottom: 8 }}>↻</span>
+                    <span
+                      className="replay-btn"
+                      aria-hidden="true"
+                      style={{ position: "absolute", right: 8, bottom: 8 }}
+                    >
+                      ↻
+                    </span>
                   </button>
                   <div
                     style={{
@@ -132,8 +182,12 @@ export default function MotionPage() {
                       gap: 8,
                     }}
                   >
-                    <strong style={{ fontSize: "0.875rem" }}>{icon.name}</strong>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <strong style={{ fontSize: "0.875rem" }}>
+                      {icon.name}
+                    </strong>
+                    <div
+                      style={{ display: "flex", alignItems: "center", gap: 10 }}
+                    >
                       <button
                         type="button"
                         aria-label={`Copy ${icon.name} JSX`}
@@ -143,7 +197,10 @@ export default function MotionPage() {
                           alignItems: "center",
                           gap: 4,
                           fontSize: "0.75rem",
-                          color: copiedId === icon.id ? "var(--blue)" : "var(--muted)",
+                          color:
+                            copiedId === icon.id
+                              ? "var(--blue)"
+                              : "var(--muted)",
                           fontWeight: 500,
                           background: "none",
                           border: "none",
@@ -151,12 +208,20 @@ export default function MotionPage() {
                           cursor: "pointer",
                         }}
                       >
-                        {copiedId === icon.id ? <Check size={12} /> : <Copy size={12} />}
+                        {copiedId === icon.id ? (
+                          <Check size={12} />
+                        ) : (
+                          <Copy size={12} />
+                        )}
                         {copiedId === icon.id ? "Copied" : "JSX"}
                       </button>
                       <Link
                         href={`/icons/${icon.id}`}
-                        style={{ fontSize: "0.75rem", color: "var(--blue)", fontWeight: 500 }}
+                        style={{
+                          fontSize: "0.75rem",
+                          color: "var(--blue)",
+                          fontWeight: 500,
+                        }}
                       >
                         Inspect →
                       </Link>

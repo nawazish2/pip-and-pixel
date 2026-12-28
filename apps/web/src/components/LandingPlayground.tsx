@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import { getIconComponent, type RegistryIcon } from "@/lib/catalog";
+import { Search } from "pip-and-pixel";
+import { useEffect, useState, type CSSProperties } from "react";
+import { registry, getIconComponent, type RegistryIcon } from "@/lib/catalog";
 import { IconInspector } from "./IconInspector";
 
 const TINTS: Record<string, string> = {
@@ -11,39 +12,70 @@ const TINTS: Record<string, string> = {
   camera: "#dcecff",
   bookmark: "#ffedb8",
   plant: "#ddf2dd",
-  notification: "#e7e1ff",
+  "tiny-rocket": "#e7e1ff",
   moon: "#e7e1ff",
-  folder: "#ffedb8",
-  search: "#ddf2dd",
+  "happy-folder": "#ffedb8",
+  bot: "#ddf2dd",
 };
 
 export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
   const [selected, setSelected] = useState(icons[0]);
 
+  useEffect(() => {
+    function pick(event: Event) {
+      setSelected((event as CustomEvent<RegistryIcon>).detail);
+    }
+    window.addEventListener("pip-picked", pick);
+    return () => window.removeEventListener("pip-picked", pick);
+  }, []);
+  const samples = icons.some((i) => i.id === selected.id)
+    ? icons
+    : [...icons.slice(0, -1), selected];
+
+  function shuffleIcon() {
+    const pool = registry.icons.filter((i) => i.id !== selected.id);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    if (next) setSelected(next);
+  }
+
   return (
-    <div className="sampler">
-      <div className="quick-samples" role="group" aria-label="Choose an icon">
-        {icons.map((icon) => {
-          const Icon = getIconComponent(icon.name);
-          const active = selected.id === icon.id;
-          return (
-            <button
-              key={icon.id}
-              type="button"
-              title={icon.name}
-              aria-label={icon.name}
-              aria-pressed={active}
-              className="sample-tile"
-              style={{ "--tint": TINTS[icon.id] } as CSSProperties}
-              onClick={() => setSelected(icon)}
-            >
-              <Icon size={26} animated={!!icon.motion} trigger="hover" />
-              <span>{icon.name}</span>
-            </button>
-          );
-        })}
+    <>
+      <div className="section-row">
+        <h2>Icon playground</h2>
+        <button
+          className="find-sample"
+          onClick={() => window.dispatchEvent(new Event("pip-pick"))}
+        >
+          <Search size={16} />
+          Find an icon
+        </button>
       </div>
-      <IconInspector icon={selected} />
-    </div>
+      <div className="sampler">
+        <div className="quick-samples" role="group" aria-label="Choose an icon">
+          {samples.map((icon) => {
+            const Icon = getIconComponent(icon.name);
+            const active = selected.id === icon.id;
+            return (
+              <button
+                key={icon.id}
+                type="button"
+                title={icon.name}
+                aria-label={icon.name}
+                aria-pressed={active}
+                className="sample-tile"
+                style={
+                  { "--tint": TINTS[icon.id] ?? "#dcecff" } as CSSProperties
+                }
+                onClick={() => setSelected(icon)}
+              >
+                <Icon size={26} animated={!!icon.motion} trigger="hover" />
+                <span>{icon.name}</span>
+              </button>
+            );
+          })}
+        </div>
+        <IconInspector icon={selected} onShuffle={shuffleIcon} />
+      </div>
+    </>
   );
 }

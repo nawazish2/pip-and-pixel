@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Check, Copy } from "pip-and-pixel";
 
 export function CopyButton({
@@ -10,20 +10,34 @@ export function CopyButton({
   value: string;
   label?: string;
 }) {
-  const [ok, setOk] = useState(false);
+  const [last, setLast] = useState<{ value: string; ok: boolean }>();
+  useEffect(() => {
+    if (!last) return;
+    const timer = setTimeout(() => setLast(undefined), 1800);
+    return () => clearTimeout(timer);
+  }, [last]);
+  const status = last?.value === value ? last : undefined;
   return (
     <button
       type="button"
       className="btn-outline"
+      disabled={!value}
       style={{ minHeight: 28, padding: "0 10px", fontSize: "0.75rem" }}
       onClick={async () => {
-        await navigator.clipboard.writeText(value);
-        setOk(true);
-        setTimeout(() => setOk(false), 1400);
+        try {
+          await navigator.clipboard.writeText(value);
+          setLast({ value, ok: true });
+        } catch {
+          setLast({ value, ok: false });
+          window.prompt(
+            "Clipboard unavailable. Select and copy this text.",
+            value,
+          );
+        }
       }}
     >
-      {ok ? <Check size={14} /> : <Copy size={14} />}
-      <span>{ok ? "Copied" : label}</span>
+      {status?.ok ? <Check size={14} /> : <Copy size={14} />}
+      <span aria-live="polite">{status?.ok ? "Copied" : label}</span>
     </button>
   );
 }

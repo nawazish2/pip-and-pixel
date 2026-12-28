@@ -1,9 +1,67 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Sun, Moon, ArrowRight, Sliders, Copy } from "pip-and-pixel";
-import { registry, matchesIcon, getIconComponent } from "@/lib/catalog";
+import {
+  registry,
+  matchesIcon,
+  getIconComponent,
+  toPascal,
+  type RegistryIcon,
+} from "@/lib/catalog";
 import { useCollection } from "./Collection";
+
+import { CopyButton } from "./CopyButton";
+
+function QuickPreview({ icon }: { icon: RegistryIcon }) {
+  const Icon = getIconComponent(icon.name);
+  const component = toPascal(icon.name);
+  const [svg, setSvg] = useState("");
+  const capture = useCallback((node: HTMLSpanElement | null) => {
+    if (node) setSvg(node.querySelector("svg")?.outerHTML ?? "");
+  }, []);
+  const [play, setPlay] = useState(0);
+  return (
+    <>
+      <div className="proof">
+        <span hidden ref={capture}>
+          <Icon animated={!!icon.motion} />
+        </span>
+        <Icon key={play} size={76} animated={!!icon.motion} />
+        {icon.motion && (
+          <button
+            type="button"
+            aria-label="Replay animation"
+            onClick={() => setPlay((p) => p + 1)}
+          >
+            ↻
+          </button>
+        )}
+      </div>
+      <div className="proof-name">
+        <strong>{icon.name}</strong>
+        <small>
+          {icon.category}
+          {icon.motion && " · Animated"}
+        </small>
+      </div>
+      <div className="proof-actions">
+        <CopyButton value={svg} label="Copy SVG" />
+        <CopyButton
+          value={
+            "import { " +
+            component +
+            ' } from "pip-and-pixel";\n\n<' +
+            component +
+            (icon.motion ? " animated" : "") +
+            " />"
+          }
+          label="Copy JSX"
+        />
+      </div>
+    </>
+  );
+}
 
 export function Commands() {
   const dialog = useRef<HTMLDialogElement>(null),
@@ -23,7 +81,9 @@ export function Commands() {
       localStorage.setItem("pip-mode", next ? "dark" : "light");
     } catch {}
   }
-  function open() {
+  const [picker, setPicker] = useState(false);
+  function open(pick = false) {
+    setPicker(pick);
     if (dialog.current?.open) {
       dialog.current.close();
       return;
@@ -32,6 +92,7 @@ export function Commands() {
     setIndex(0);
     notify("");
     dialog.current?.showModal();
+    document.getElementById("options")?.scrollTo(0, 0);
     field.current?.focus();
   }
   useEffect(() => {
@@ -43,9 +104,29 @@ export function Commands() {
       }
     }
     window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
+    const pick = () => open(true);
+    window.addEventListener("pip-pick", pick);
+    return () => {
+      window.removeEventListener("keydown", shortcut);
+      window.removeEventListener("pip-pick", pick);
+    };
   }, []);
-  const term = query.trim().toLowerCase();
+  const commandsOnly = !picker && query.trimStart().startsWith(">");
+  const term = query.trim().toLowerCase().replace(/^>\s*/, "");
+  const picks = [
+    ...new Set([
+      ...shelf.recent.slice(0, 3),
+      ...shelf.saved.slice(0, 2),
+      "happy-folder",
+      "tiny-rocket",
+      "coffee",
+      "heart",
+      "bot",
+      "camera",
+      "bookmark",
+      "moon",
+    ]),
+  ].slice(0, 8);
   const actions = [
     ["Icon Studio", "/studio"],
     ["Browse icons", "/icons"],
@@ -59,38 +140,46 @@ export function Commands() {
   ]
     .filter(
       ([title, target]) =>
-        title.toLowerCase().includes(term) || target === "/" + term || target === term,
+        title.toLowerCase().includes(term) ||
+        target === "/" + term ||
+        target === term,
     )
     .map(([title, target]) => ({
       title,
       target,
       group: "Action",
+      icon: undefined,
       Icon:
         target === "copy" ? Copy : target === "/studio" ? Sliders : ArrowRight,
     }));
-  const icons = registry.icons
-    .filter((i) =>
-      term
-        ? matchesIcon(i, term)
-        : shelf.recent.includes(i.id),
-    )
-    .sort((a, b) =>
-      term
-        ? Number(b.name.toLowerCase().startsWith(term)) -
-          Number(a.name.toLowerCase().startsWith(term))
-        : shelf.recent.indexOf(a.id) - shelf.recent.indexOf(b.id),
-    )
-    .slice(0, term ? undefined : 4)
-    .map((i) => ({
-      title: i.name,
-      group: term ? "Icon" : "Recent",
-      target: "/studio?icon=" + i.id,
-      Icon: getIconComponent(i.name),
-    }));
-  const rows = [...icons, ...actions];
+  const icons = commandsOnly
+    ? []
+    : registry.icons
+        .filter((i) => (term ? matchesIcon(i, term) : picks.includes(i.id)))
+        .sort((a, b) =>
+          term
+            ? Number(b.name.toLowerCase().startsWith(term)) -
+              Number(a.name.toLowerCase().startsWith(term))
+            : picks.indexOf(a.id) - picks.indexOf(b.id),
+        )
+
+        .map((i) => ({
+          title: i.name,
+          icon: i,
+          group: term
+            ? ""
+            : shelf.recent.includes(i.id)
+              ? "Recent"
+              : shelf.saved.includes(i.id)
+                ? "Saved"
+                : "",
+          target: "/studio?icon=" + i.id,
+          Icon: getIconComponent(i.name),
+        }));
+  const rows = picker ? icons : [...icons, ...actions];
   if (term) {
     const rank = (r: (typeof rows)[number]) =>
-      r.title.toLowerCase() === term
+      r.title.toLowerCase() === term || r.icon?.id === term
         ? 0
         : r.target === "/" + term
           ? 1
@@ -101,7 +190,15 @@ export function Commands() {
               : 4;
     rows.sort((a, b) => rank(a) - rank(b));
   }
+  const active = rows[index];
   async function run(target: string) {
+    if (picker && active?.icon) {
+      dialog.current?.close();
+      window.dispatchEvent(
+        new CustomEvent("pip-picked", { detail: active.icon }),
+      );
+      return;
+    }
     if (target === "copy") {
       try {
         await navigator.clipboard.writeText("npm install pip-and-pixel");
@@ -121,7 +218,7 @@ export function Commands() {
         className="nav-tool"
         aria-label="Search commands and icons"
         aria-keyshortcuts="Meta+K Control+K"
-        onClick={open}
+        onClick={() => open()}
       >
         <Search size={18} />
         <kbd>⌘ K</kbd>
@@ -154,7 +251,11 @@ export function Commands() {
               aria-activedescendant={
                 rows.length ? "option-" + index : undefined
               }
-              placeholder="Search icons and commands…"
+              placeholder={
+                picker
+                  ? "Find an icon…"
+                  : "Search icons or type > for commands…"
+              }
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -163,6 +264,7 @@ export function Commands() {
                 document.getElementById("options")?.scrollTo(0, 0);
               }}
               onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
                 if (e.key === "Enter" && rows[index]) {
                   e.preventDefault();
                   run(rows[index].target);
@@ -175,6 +277,7 @@ export function Commands() {
                   const n =
                     (index + (e.key === "ArrowDown" ? 1 : -1) + rows.length) %
                     rows.length;
+                  notify("");
                   setIndex(n);
                   document
                     .getElementById("option-" + n)
@@ -184,27 +287,71 @@ export function Commands() {
             />
             <button onClick={() => dialog.current?.close()}>Esc</button>
           </div>
-          <div id="options" role="listbox" aria-label="Results">
-            {rows.map(({ title, group, target, Icon }, i) => (
-              <button
-                type="button"
-                tabIndex={-1}
-                role="option"
-                aria-selected={index === i}
-                key={target}
-                id={"option-" + i}
-                onMouseMove={() => setIndex(i)}
-                onClick={() => run(target)}
-              >
-                <Icon size={20} />
-                {title}
-                <small>{group}</small>
-              </button>
-            ))}
-            {!rows.length && <p>No matches. Try “bell” or “studio”.</p>}
+          <div className="finder">
+            <div id="options" role="listbox" aria-label="Results">
+              {rows.map(({ title, group, target, Icon }, i) => (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  role="option"
+                  aria-selected={index === i}
+                  key={target}
+                  id={"option-" + i}
+                  onClick={() => {
+                    if (!rows[i].icon || index === i) {
+                      run(target);
+                      return;
+                    }
+                    setIndex(i);
+                    notify("");
+                    field.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  <Icon size={20} />
+                  {title}
+                  <small>{group === "Action" ? "↗" : group}</small>
+                </button>
+              ))}
+              {!rows.length && (
+                <p>
+                  No matches. Try{" "}
+                  {commandsOnly ? "“docs”" : "“bell” or “heart”"}.
+                </p>
+              )}
+            </div>
+            {active && (
+              <div className="result-preview">
+                {active.icon ? (
+                  <QuickPreview icon={active.icon} key={active.icon.id} />
+                ) : (
+                  <div className="command-summary">
+                    <active.Icon size={36} />
+                    <strong>{active.title}</strong>
+                  </div>
+                )}
+                <button
+                  className="btn-primary"
+                  onClick={() => run(active.target)}
+                >
+                  {active.icon
+                    ? picker
+                      ? "Use in playground"
+                      : "Open Studio"
+                    : "Run command"}{" "}
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            )}
           </div>
-          <div className="command-hint" role="status">
-            {feedback || "↑ ↓  Navigate　 ↵  Select　 Esc  Close"}
+          <div
+            className="command-hint"
+            data-feedback={feedback || undefined}
+            role="status"
+          >
+            {feedback ||
+              (!rows.length
+                ? "No results"
+                : "↑ ↓  Navigate　 ↵  Open　 Esc  Close")}
           </div>
         </div>
       </dialog>
