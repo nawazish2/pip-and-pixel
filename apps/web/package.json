@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "fflate": "^0.8.4",
     "next": "^15.3.0",
     "pip-and-pixel": "*",
     "react": "^19.3.1",

@@ -131,3 +131,67 @@ test("duotone protects details and keeps external marks in the original ink", ()
     render(drawings.wind, { ...defaults, id: "wind" }),
   );
 });
+
+test("bulk edits only change requested fields and respect style and motion support", async () => {
+  const { applySettings, groups } =
+    await import("../apps/web/src/app/studio/render.ts");
+  const source = {
+    ...defaults,
+    id: "pocket-cat",
+    size: 48,
+    color: "#225522",
+    style: "Duotone",
+    speed: 1.5,
+    trigger: "Loop",
+  };
+  const item = { ...defaults, id: "wind" };
+  assert.deepEqual(applySettings(item, source, ["Size"], drawings), {
+    ...item,
+    size: 48,
+  });
+  const result = applySettings(item, source, [...groups], drawings);
+  assert.equal(result.id, "wind");
+  assert.equal(result.style, "Outline");
+  assert.equal(result.color, source.color);
+  assert.equal(result.speed, 1.5);
+  const still = applySettings(
+    { ...item, id: "bunny" },
+    source,
+    ["Style", "Motion"],
+    drawings,
+  );
+  assert.equal(still.style, "Duotone");
+  assert.equal(still.trigger, "Once");
+  assert.equal(item.size, 24);
+});
+
+test("collection ZIP contains the customized SVGs, CSS and React components", async () => {
+  const { collectionZip } =
+    await import("../apps/web/src/app/studio/collection.ts");
+  const { unzipSync, strFromU8 } = await import("fflate");
+  const entries = ["heart", "wind"].map((id) => {
+    const settings = {
+      ...defaults,
+      id,
+      size: 36,
+      style: "Duotone",
+      trigger: "Hover",
+    };
+    const svg = render(drawings[id], settings);
+    return { id, svg, react: jsx(svg, id), css: css(drawings[id], settings) };
+  });
+  const files = unzipSync(collectionZip(entries));
+  assert.deepEqual(Object.keys(files).sort(), [
+    "icons.css",
+    "icons.jsx",
+    "svg/heart.svg",
+    "svg/wind.svg",
+  ]);
+  for (const entry of entries) {
+    assert.equal(strFromU8(files["svg/" + entry.id + ".svg"]), entry.svg);
+    assert.ok(strFromU8(files["icons.jsx"]).includes(entry.react));
+    assert.ok(strFromU8(files["icons.css"]).includes(entry.css));
+  }
+  assert.throws(() => collectionZip([...entries, entries[0]]));
+  assert.throws(() => collectionZip([{ ...entries[0], id: "../bad" }]));
+});

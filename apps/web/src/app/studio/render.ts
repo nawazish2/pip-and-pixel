@@ -239,3 +239,37 @@ export function css(d: Drawing, s: Settings) {
         `\n${selector}:hover {\n  background-image: ${image(render(d, { ...s, trigger: "Once" }))};\n}`
     : rule;
 }
+
+export const groups = ["Size", "Stroke", "Colors", "Style", "Motion"] as const;
+export type Group = (typeof groups)[number];
+
+export function applySettings(
+  item: Settings,
+  source: Settings,
+  fields: Group[],
+  drawings: Record<string, Drawing>,
+): Settings {
+  const next = { ...item };
+  if (fields.includes("Size")) next.size = source.size;
+  if (fields.includes("Stroke")) next.stroke = source.stroke;
+  if (fields.includes("Colors")) {
+    next.color = source.color;
+    if (source.style === "Duotone" && fillable.includes(source.id))
+      next.accent = source.accent;
+  }
+  if (
+    fields.includes("Style") &&
+    fillable.includes(item.id) &&
+    fillable.includes(source.id)
+  )
+    next.style = source.style;
+  if (
+    fields.includes("Motion") &&
+    drawings[item.id].motion &&
+    drawings[source.id].motion
+  ) {
+    const { animated, speed, delay, easing, trigger } = source;
+    Object.assign(next, { animated, speed, delay, easing, trigger });
+  }
+  return next;
+}

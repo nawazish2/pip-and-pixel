@@ -23,6 +23,9 @@ import { CopyButton } from "@/components/CopyButton";
 import { useCollection } from "@/components/Collection";
 import {
   defaults,
+  groups,
+  applySettings,
+  type Group,
   css,
   fillable,
   styles,
@@ -192,6 +195,71 @@ function Workbench({ drawings }: Props) {
       ),
     )
     .join("\n\n");
+  const [fields, setFields] = useState<Group[]>(["Size", "Stroke", "Colors"]);
+  const [previous, setPrevious] = useState<{
+    name: string;
+    values: string[];
+  }>();
+  const [packing, setPacking] = useState(false);
+  const eligible = groups.filter((group) =>
+    group === "Style" ? hasStyles : group === "Motion" ? !!icon.motion : true,
+  );
+  const changes = fields.filter((field) => eligible.includes(field));
+  const proposed = items.map((item) =>
+    applySettings(item, s, changes, drawings),
+  );
+  const changed = proposed.filter(
+    (item, index) => serialize(item) !== serialize(items[index]),
+  ).length;
+  const missing = registry.icons.filter(
+    (entry) =>
+      shelf.saved.includes(entry.id) &&
+      !items.some((item) => item.id === entry.id),
+  );
+  function saveBatch(next: Settings[], message: string) {
+    setPrevious({ name: project, values: projects[project] });
+    tell(message);
+    persist({ ...projects, [project]: next.map(serialize) });
+  }
+  async function downloadZip() {
+    setPacking(true);
+    try {
+      const { collectionZip } = await import("./collection");
+      const bytes = collectionZip(
+        items.map((item) => {
+          const drawing = drawings[item.id];
+          const svg = render(drawing, item);
+          const name = registry.icons.find(
+            (entry) => entry.id === item.id,
+          )!.name;
+          return {
+            id: item.id,
+            svg,
+            react: jsx(svg, toPascal(name)),
+            css: css(drawing, item),
+          };
+        }),
+      );
+      const a = document.createElement("a");
+      a.download =
+        (project
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "pip-icons") + ".zip";
+      a.href = URL.createObjectURL(
+        new Blob([new Uint8Array(bytes)], { type: "application/zip" }),
+      );
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      tell("ZIP download started.");
+    } catch {
+      tell("ZIP export failed. Please try again.");
+    } finally {
+      setPacking(false);
+    }
+  }
   async function png() {
     const img = new Image();
     img.src = uri(render(drawings[s.id], { ...s, animated: false }));
@@ -231,6 +299,10 @@ function Workbench({ drawings }: Props) {
         <h1>
           Icon <em>Studio</em>
         </h1>
+        <a className="btn-outline jump-set" href="#collections">
+          <Bookmark size={15} />
+          Collection ({items.length})
+        </a>
         <button
           className="btn-outline"
           onClick={() => {
@@ -583,13 +655,22 @@ function Workbench({ drawings }: Props) {
             </small>
           )}
         </section>
-        <section className="collections">
-          <h3>Collections</h3>
+        <section className="collections" id="collections">
+          <h3>
+            Collections{" "}
+            <small>
+              {items.length} {items.length === 1 ? "icon" : "icons"}
+            </small>
+          </h3>
           <div>
             <select
               aria-label="Collection"
               value={project}
-              onChange={(e) => choose(e.target.value)}
+              onChange={(e) => {
+                choose(e.target.value);
+                tell("");
+                setPrevious(undefined);
+              }}
             >
               {Object.keys(projects).map((n) => (
                 <option key={n}>{n}</option>
@@ -598,14 +679,12 @@ function Workbench({ drawings }: Props) {
             <button
               className="btn-primary"
               onClick={() => {
-                tell("");
-                persist({
-                  ...projects,
-                  [project]: [
-                    ...items.filter((i) => i.id !== s.id).map(serialize),
-                    serialize(s),
-                  ],
-                });
+                saveBatch(
+                  items.some((i) => i.id === s.id)
+                    ? items.map((i) => (i.id === s.id ? s : i))
+                    : [...items, s],
+                  icon.name + " saved to " + project + ".",
+                );
               }}
             >
               <Plus size={15} />
@@ -620,6 +699,7 @@ function Workbench({ drawings }: Props) {
                 return tell("Choose a new collection name.");
               tell("");
               persist({ ...projects, [n]: [] });
+              setPrevious(undefined);
               choose(n);
               rename("");
             }}
@@ -634,12 +714,44 @@ function Workbench({ drawings }: Props) {
             />
             <button className="btn-outline">Create</button>
           </form>
+          {missing.length > 0 && (
+            <button
+              className="plain import-saved"
+              onClick={() =>
+                saveBatch(
+                  [
+                    ...items,
+                    ...missing.map((entry) => ({ ...s, id: entry.id })),
+                  ],
+                  "Added saved icons with the current appearance.",
+                )
+              }
+            >
+              <Bookmark size={15} /> Add {missing.length} saved{" "}
+              {missing.length === 1 ? "icon" : "icons"}
+            </button>
+          )}
+          {previous?.name === project && (
+            <button
+              type="button"
+              className="plain batch-undo"
+              onClick={() => {
+                tell("Collection restored.");
+                persist({ ...projects, [project]: previous.values });
+                setPrevious(undefined);
+              }}
+            >
+              ↶ Undo collection change
+            </button>
+          )}
           {items.length ? (
             <>
               <div className="saved-items">
                 {items.map((i, j) => (
                   <span key={i.id}>
                     <button
+                      aria-label={"Edit " + i.id}
+                      data-bg={needsDarkCanvas(i.color) ? "Ink" : "Paper"}
                       title={"Edit " + i.id}
                       onClick={() => {
                         set(i);
@@ -660,12 +772,10 @@ function Workbench({ drawings }: Props) {
                     <button
                       aria-label={"Remove " + i.id}
                       onClick={() =>
-                        persist({
-                          ...projects,
-                          [project]: projects[project].filter(
-                            (_, k) => j !== k,
-                          ),
-                        })
+                        saveBatch(
+                          items.filter((_, k) => j !== k),
+                          "Removed " + i.id + ".",
+                        )
                       }
                     >
                       <Close size={14} />
@@ -673,7 +783,60 @@ function Workbench({ drawings }: Props) {
                   </span>
                 ))}
               </div>
-              <div>
+              <details className="batch">
+                <summary>Apply current settings to collection</summary>
+                <p>
+                  Copy settings from {icon.name}. Style and motion apply only
+                  where supported.
+                </p>
+                <div className="batch-options">
+                  {eligible.map((group) => (
+                    <label key={group}>
+                      <input
+                        type="checkbox"
+                        checked={fields.includes(group)}
+                        onChange={(e) =>
+                          setFields(
+                            e.target.checked
+                              ? [...fields, group]
+                              : fields.filter((f) => f !== group),
+                          )
+                        }
+                      />
+                      {group}
+                    </label>
+                  ))}
+                </div>
+                <button
+                  className="btn-outline"
+                  disabled={!changed}
+                  onClick={() =>
+                    saveBatch(
+                      proposed,
+                      "Updated " +
+                        changed +
+                        " " +
+                        (changed === 1 ? "icon." : "icons."),
+                    )
+                  }
+                >
+                  {changed
+                    ? "Apply to " +
+                      changed +
+                      " " +
+                      (changed === 1 ? "icon" : "icons")
+                    : "No changes"}
+                </button>
+              </details>
+              <div className="batch-downloads">
+                <button
+                  className="btn-primary"
+                  disabled={packing}
+                  onClick={downloadZip}
+                >
+                  <Download size={15} />
+                  {packing ? "Preparing…" : "Download ZIP"}
+                </button>
                 <CopyButton value={bundle} label="Copy React" />
                 <a
                   className="btn-outline"
@@ -686,6 +849,9 @@ function Workbench({ drawings }: Props) {
                   Save JSX
                 </a>
               </div>
+              <small>
+                ZIP includes individual SVGs, icons.jsx and icons.css.
+              </small>
             </>
           ) : (
             <small>Add customized icons to save them in this browser.</small>

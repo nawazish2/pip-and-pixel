@@ -495,3 +495,110 @@
     margin-bottom: 8px;
   }
 }
+
+.studio-heading .jump-set {
+  margin-left: auto;
+}
+.collections {
+  scroll-margin-top: 96px;
+}
+.collections h3 small {
+  font: 500 13px var(--sans);
+  margin-left: auto;
+}
+.collections .batch-downloads {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.collections .batch-downloads > * {
+  min-height: 36px !important;
+  font-size: 13px !important;
+  padding-inline: 10px;
+}
+.collections .batch-downloads .btn-primary {
+  flex: 1;
+  white-space: nowrap;
+}
+.collections .saved-items {
+  gap: 8px;
+  max-height: 212px;
+  overflow: auto;
+  padding: 3px;
+}
+.collections .saved-items span {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+}
+.saved-items [data-bg] {
+  background: var(--canvas);
+}
+.collections .plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--blue);
+  margin: 0 12px 8px 0;
+}
+.batch {
+  margin-block: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+}
+.batch summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.batch p {
+  margin-block: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.batch-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.batch-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 30px;
+}
+.batch-options input {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--blue);
+}
+.collections button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 560px) {
+  .studio-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .studio-heading .btn-outline {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .studio-heading .btn-outline svg {
+    display: none;
+  }
+  .studio-heading h1 {
+    font-size: 27px;
+  }
+  .collections .batch-downloads .btn-primary {
+    flex-basis: 100%;
+  }
+}
