@@ -136,7 +136,7 @@
 }
 .workbench .design-stage {
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto auto auto;
   gap: 12px;
   min-height: 430px;
   background-color: var(--canvas);
@@ -430,4 +430,68 @@
 }
 .studio .design-stage[data-bg="Ink"] .segmented button[aria-pressed="true"] {
   background: var(--surface);
+}
+
+.family-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 330px);
+  margin-inline: auto;
+  gap: 8px;
+}
+.family-choices button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--pen) 15%, transparent);
+  border-radius: 12px;
+  color: var(--pen);
+  background: color-mix(in srgb, var(--canvas) 70%, transparent);
+  font: 550 12px var(--sans);
+}
+.family-choices button:hover {
+  border-color: var(--pen);
+}
+.family-choices button[aria-pressed="true"] {
+  border-color: var(--pen);
+  box-shadow: inset 0 0 0 0.5px var(--pen);
+  background: color-mix(in srgb, var(--canvas) 92%, var(--pen));
+  font-weight: 700;
+}
+.family-choices svg,
+.family-sample svg {
+  display: block;
+}
+.family-count {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 12px;
+}
+.family-sample {
+  padding: 5px;
+  background: var(--canvas);
+  border-radius: 7px;
+}
+.family-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.family-note button {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border: 0;
+  background: none;
+  min-height: 38px;
+}
+@media (max-width: 720px) {
+  .family-choices {
+    margin-bottom: 8px;
+  }
 }

@@ -85,3 +85,49 @@ test("Invalid settings cannot introduce markup into inline SVG", () => {
   );
   assert.deepEqual(s, defaults);
 });
+
+test("studio styles preserve the drawing, accents and motion across exports", async () => {
+  const { fillable } = await import("../apps/web/src/app/studio/render.ts");
+  assert.equal(new Set(fillable).size, 50);
+  for (const id of fillable) {
+    const d = drawings[id];
+    assert.ok(d, id);
+    for (const animated of [false, true]) {
+      const settings = { ...defaults, id, animated };
+      const outline = render(d, settings);
+      for (const style of ["Filled", "Duotone"]) {
+        const s = { ...settings, style };
+        const svg = render(d, s);
+        const color = style === "Filled" ? s.color : s.accent;
+        assert.ok(svg.includes('fill="' + color + '"'), id);
+        assert.ok(jsx(svg, "Family").includes('fill="' + color + '"'), id);
+        assert.ok(decodeURIComponent(css(d, s)).includes(svg), id);
+        assert.equal(svg.includes("@keyframes"), !!(d.motion && animated), id);
+        assert.equal(svg.includes('stroke="currentColor"'), false, id);
+        const paths = (markup) =>
+          Array.from(markup.matchAll(/ d="([^"]+)"/g), (m) => m[1]).join("");
+        if (id !== "leaf") assert.equal(paths(svg), paths(outline), id);
+      }
+    }
+  }
+});
+
+test("duotone protects details and keeps external marks in the original ink", () => {
+  for (const color of ["#ffffff", "#111111"]) {
+    const s = {
+      ...defaults,
+      id: "bot",
+      color,
+      accent: color,
+      style: "Duotone",
+    };
+    const svg = render(drawings.bot, s);
+    const detail = color === "#ffffff" ? "#10192b" : "#ffffff";
+    assert.ok(svg.includes('d="M9 11v2" stroke="' + detail + '"'));
+    assert.ok(svg.includes('d="M12 7V3h-2"/>'));
+  }
+  assert.equal(
+    render(drawings.wind, { ...defaults, id: "wind", style: "Filled" }),
+    render(drawings.wind, { ...defaults, id: "wind" }),
+  );
+});

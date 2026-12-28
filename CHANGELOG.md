@@ -4,6 +4,7 @@ All notable changes to Pip & Pixel are documented in this file.
 
 ## Unreleased
 
+- Expanded Icon Studio to 50 families with live Outline, Filled and Duotone previews, including contrast-aware interior details.
 - Added 50 icons across Craft, Finance, Weather, Audio and Companions. The catalog now contains 250 icons and 276 shadcn items.
 - Added 20 optional CSS animations for a total of 95. All 20 share their resting geometry with the static SVGs.
 

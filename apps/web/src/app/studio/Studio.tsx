@@ -1,6 +1,6 @@
 "use client";
 import { usePreviewTheme, needsDarkCanvas } from "@/lib/preview";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import {
@@ -13,13 +13,19 @@ import {
   Sliders,
   ArrowRight,
 } from "pip-and-pixel";
-import { registry, matchesIcon, getIconComponent, toPascal } from "@/lib/catalog";
+import {
+  registry,
+  matchesIcon,
+  getIconComponent,
+  toPascal,
+} from "@/lib/catalog";
 import { CopyButton } from "@/components/CopyButton";
 import { useCollection } from "@/components/Collection";
 import {
   defaults,
   css,
   fillable,
+  styles,
   fromParams,
   serialize,
   render,
@@ -63,6 +69,7 @@ export default function Studio(props: Props) {
 }
 function Workbench({ drawings }: Props) {
   const params = useSearchParams();
+  const searchField = useRef<HTMLInputElement>(null);
   const [night, , pending] = usePreviewTheme();
   const [settings, set] = useState(() =>
     fromParams(new URLSearchParams(params.toString()), drawings),
@@ -109,6 +116,7 @@ function Workbench({ drawings }: Props) {
     } catch {}
   }, []);
   const icon = registry.icons.find((i) => i.id === s.id)!;
+  const hasStyles = fillable.includes(s.id);
   const moving = !!icon.motion && s.animated;
   const svg = render(drawings[s.id], s);
   const [previewKey, previewOnce] = useState("");
@@ -129,7 +137,7 @@ function Workbench({ drawings }: Props) {
       (filter === "All" ||
         (filter === "Saved"
           ? shelf.saved.includes(i.id)
-          : filter === "Color"
+          : filter === "Styles"
             ? fillable.includes(i.id)
             : !!i.motion)) &&
       matchesIcon(i, query),
@@ -242,6 +250,7 @@ function Workbench({ drawings }: Props) {
           <label>
             <Search size={17} />
             <input
+              ref={searchField}
               type="search"
               aria-label="Search studio icons"
               placeholder="Find an icon"
@@ -251,10 +260,15 @@ function Workbench({ drawings }: Props) {
           </label>
           <Tabs
             label="Icon filter"
-            values={["All", "Motion", "Color", "Saved"]}
+            values={["All", "Motion", "Styles", "Saved"]}
             value={filter}
             change={filterBy}
           />
+          {filter === "Styles" && (
+            <small className="family-count" role="status">
+              {list.length} of {fillable.length} icon families
+            </small>
+          )}
           <div className="pick-grid">
             {list.map((i) => {
               const Icon = getIconComponent(i.name);
@@ -269,7 +283,23 @@ function Workbench({ drawings }: Props) {
                     record(i.id, "recent");
                   }}
                 >
-                  <Icon size={23} animated={!!i.motion} trigger="hover" />
+                  {filter === "Styles" && s.style !== "Outline" ? (
+                    <span
+                      className="family-sample"
+                      aria-hidden="true"
+                      data-bg={needsDarkCanvas(s.color) ? "Ink" : "Paper"}
+                      dangerouslySetInnerHTML={{
+                        __html: render(drawings[i.id], {
+                          ...s,
+                          id: i.id,
+                          animated: false,
+                          size: 23,
+                        }),
+                      }}
+                    />
+                  ) : (
+                    <Icon size={23} animated={!!i.motion} trigger="hover" />
+                  )}
                 </button>
               );
             })}
@@ -292,7 +322,8 @@ function Workbench({ drawings }: Props) {
         <section
           tabIndex={-1}
           aria-label="Icon preview"
-          data-preview-pending={pending || undefined} className="design-stage"
+          data-preview-pending={pending || undefined}
+          className="design-stage"
           data-bg={bg}
         >
           <div className="stage-head">
@@ -319,6 +350,45 @@ function Workbench({ drawings }: Props) {
               </div>
             )}
           </div>
+          {hasStyles ? (
+            <div className="family-choices" role="group" aria-label="Style">
+              {styles.map((style) => (
+                <button
+                  key={style}
+                  type="button"
+                  aria-pressed={s.style === style}
+                  onClick={() => edit({ style })}
+                >
+                  <span
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{
+                      __html: render(drawings[s.id], {
+                        ...s,
+                        style,
+                        animated: false,
+                        size: 28,
+                      }),
+                    }}
+                  />
+                  {style}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="family-note">
+              Outline only
+              <button
+                type="button"
+                onClick={() => {
+                  search("");
+                  filterBy("Styles");
+                  searchField.current?.focus();
+                }}
+              >
+                Browse {fillable.length} icon families
+              </button>
+            </div>
+          )}
           <div className="stage-foot">
             <div>
               {["Sky", "Paper", "Ink"].map((v) => (
@@ -359,20 +429,9 @@ function Workbench({ drawings }: Props) {
           </h3>
           {range("size", "Size", 16, 64, 2, "px")}
           {range("stroke", "Stroke", 1, 3, 0.25, "")}
-          {fillable.includes(s.id) ? (
-            <Tabs
-              label="Style"
-              values={["Outline", "Filled", "Duotone"] as const}
-              value={s.style}
-              change={(style) => edit({ style })}
-            />
-          ) : (
-            <small>Outline only · Choose Color for fillable icons.</small>
-          )}
           <div className="paints">
             {(["color", "accent"] as const).map((k) =>
-              k === "color" ||
-              (s.style === "Duotone" && fillable.includes(s.id)) ? (
+              k === "color" || (s.style === "Duotone" && hasStyles) ? (
                 <label key={k}>
                   <input
                     aria-label={k === "color" ? "Stroke color" : "Fill color"}
@@ -386,15 +445,26 @@ function Workbench({ drawings }: Props) {
             )}
           </div>
           <div className="palette">
-            {(night ? ["#f8fafc", "#b3caff", "#c5a4ff", "#ff91ac", "#ffbb88", "#80dfba", "#16223b"] : [
-              "#16223b",
-              "#243c89",
-              "#7748bd",
-              "#c32f63",
-              "#c4511c",
-              "#157462",
-              "#ffffff",
-            ]).map((c) => (
+            {(night
+              ? [
+                  "#f8fafc",
+                  "#b3caff",
+                  "#c5a4ff",
+                  "#ff91ac",
+                  "#ffbb88",
+                  "#80dfba",
+                  "#16223b",
+                ]
+              : [
+                  "#16223b",
+                  "#243c89",
+                  "#7748bd",
+                  "#c32f63",
+                  "#c4511c",
+                  "#157462",
+                  "#ffffff",
+                ]
+            ).map((c) => (
               <button
                 key={c}
                 aria-label={"Use " + c}

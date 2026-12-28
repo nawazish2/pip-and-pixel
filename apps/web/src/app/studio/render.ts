@@ -25,21 +25,109 @@ export const defaults: Settings = {
   easing: "Original",
   trigger: "Once",
 };
-export const fillable = [
-  "heart",
-  "star",
-  "play",
-  "cloud",
-  "bookmark",
-  "bag",
-  "message",
-  "droplet",
-  "leaf",
-  "notification",
-  "moon",
-  "camera",
-  "sparkle",
-];
+// Index the absolute M subpaths in drawing order. The still and motion
+// sources sometimes group these contours into different path elements.
+type Layers = { body: number[]; details?: number[] };
+const layers: Record<string, Layers> = {
+  heart: { body: [0] },
+  star: { body: [0] },
+  play: { body: [0] },
+  cloud: { body: [0] },
+  bookmark: { body: [0], details: [1] },
+  bag: { body: [0] },
+  message: { body: [0], details: [1, 2] },
+  droplet: { body: [0], details: [1] },
+  leaf: { body: [0], details: [1] },
+  notification: { body: [1] },
+  moon: { body: [0, 2], details: [1] },
+  camera: { body: [0], details: [1] },
+  sparkle: { body: [0] },
+  coffee: { body: [0] },
+  folder: { body: [2] },
+  "happy-folder": { body: [0], details: [1, 2, 3] },
+  "sleepy-cloud": { body: [0], details: [1, 2] },
+  bot: { body: [0], details: [4, 5, 6] },
+  "pocket-cat": { body: [0], details: [1, 2, 3] },
+  "little-whale": { body: [0], details: [1, 2] },
+  snail: { body: [0] },
+  "toast-pal": { body: [0], details: [1, 2, 3] },
+  bunny: { body: [0], details: [1, 2, 3] },
+  paw: { body: [0, 1, 2, 3, 4] },
+  mushroom: { body: [0], details: [4, 5, 6] },
+  "paper-crane": { body: [0], details: [1] },
+  "sleepy-bear": { body: [0], details: [1, 2, 3] },
+  jellyfish: { body: [0], details: [1, 2] },
+  bank: { body: [0] },
+  cash: { body: [0], details: [1, 2, 3] },
+  calculator: { body: [0], details: [1, 2, 3, 4, 5, 6] },
+  percent: { body: [1, 2] },
+  "piggy-bank": { body: [0, 4], details: [2, 3] },
+  wallet: { body: [2], details: [3] },
+  stamp: { body: [0, 1] },
+  "paint-roller": { body: [0, 2] },
+  eraser: { body: [0], details: [1] },
+  "sticky-tape": { body: [0], details: [1] },
+  easel: { body: [0], details: [5] },
+  swatches: { body: [0], details: [3] },
+  vinyl: { body: [0], details: [1, 2, 3] },
+  cassette: { body: [0], details: [1, 2, 3, 4] },
+  piano: { body: [0], details: [1, 2, 3, 4] },
+  radio: { body: [1], details: [2, 3, 4] },
+  drum: { body: [0] },
+  metronome: { body: [0], details: [1, 2, 3] },
+  sunrise: { body: [2] },
+  thermometer: { body: [0], details: [1] },
+  rain: { body: [0] },
+  tornado: { body: [0] },
+};
+export const fillable = Object.keys(layers);
+export const styles = ["Outline", "Filled", "Duotone"] as const;
+
+function luminance(color: string) {
+  const [r, g, b] = [1, 3, 5].map((index) => {
+    const channel = parseInt(color.slice(index, index + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function paintLayers(raw: string, s: Settings) {
+  if (s.style === "Outline" || !Object.hasOwn(layers, s.id)) return raw;
+  const { body, details } = layers[s.id];
+  const fill = s.style === "Filled" ? s.color : s.accent;
+  const bg = luminance(fill) + 0.05;
+  const fg = luminance(s.color) + 0.05;
+  const dark = "#10192b";
+  const detailInk =
+    Math.max(bg / fg, fg / bg) >= 3
+      ? s.color
+      : bg / (luminance(dark) + 0.05) > 1.05 / bg
+        ? dark
+        : "#ffffff";
+  let contour = 0;
+  // Preserve class and transform attributes on each moving part.
+  // The leaf vein extends beyond the blade. Keep the exposed stem in ink.
+  if (s.id === "leaf")
+    raw = raw.replace("M3 21l11-11", "M6 18L14 10M3 21L5.5 18.5");
+  return raw.replace(
+    /<path([^>]*?) d="([^"]+)"([^>]*)\/>/g,
+    (_, before, d: string, after) =>
+      d
+        .split(/(?=M)/)
+        .map((segment) => {
+          const index = contour++;
+          const paint = body.includes(index)
+            ? ` fill="${fill}"`
+            : details?.includes(index)
+              ? ` stroke="${detailInk}"`
+              : "";
+          return `<path${before} d="${segment}"${after}${paint}/>`;
+        })
+        .join(""),
+  );
+}
 export function fromParams(
   params: URLSearchParams,
   drawings: Record<string, Drawing>,
@@ -90,22 +178,6 @@ export function serialize(s: Settings) {
     easing: s.easing,
   }).toString();
 }
-// Keep interior marks visible against a solid fill, even for light custom colors.
-function withDetails(raw: string, s: Settings) {
-  if (s.style !== "Filled") return raw;
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(s.color.slice(i, i + 2), 16));
-  const ink = 299 * r + 587 * g + 114 * b > 150000 ? "#10192b" : "#ffffff";
-  if (s.id === "camera" || s.id === "moon") {
-    return raw.replace("/><path ", `/><path stroke="${ink}" fill="none" `);
-  }
-  if (["bookmark", "message", "leaf", "droplet"].includes(s.id)) {
-    return raw.replace(
-      /Z(M[^"]+)"\/>/,
-      (_, lines) => `Z"/><path fill="none" stroke="${ink}" d="${lines}"/>`,
-    );
-  }
-  return raw;
-}
 export function render(d: Drawing, s: Settings) {
   const raw = s.animated && d.motion ? d.motion : d.still;
   const ease = {
@@ -114,12 +186,6 @@ export function render(d: Drawing, s: Settings) {
     Smooth: "ease-in-out",
     Snappy: "cubic-bezier(.2,.8,.2,1)",
   }[s.easing];
-  const fill =
-    fillable.includes(s.id) && s.style !== "Outline"
-      ? s.style === "Filled"
-        ? s.color
-        : s.accent
-      : "none";
   // Scope motion to the selected settings so copies can coexist on one page.
   const scope =
     "pp_" +
@@ -127,11 +193,10 @@ export function render(d: Drawing, s: Settings) {
     "_" +
     [s.speed, s.delay, s.trigger, s.easing].join("_").replaceAll(".", "_") +
     "_";
-  return withDetails(raw, s)
+  return paintLayers(raw, s)
     .replace('width="24" height="24"', `width="${s.size}" height="${s.size}"`)
     .replace('stroke-width="1.75"', `stroke-width="${s.stroke}"`)
     .replaceAll("currentColor", s.color)
-    .replace('fill="none"', `fill="${fill}"`)
     .replaceAll("pipPixel_", scope)
     .replace(
       /animation:([\w-]+) ([.\d]+)s ([\w-]+)/g,
