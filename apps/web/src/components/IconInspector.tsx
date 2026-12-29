@@ -36,14 +36,12 @@ const TINTS: Record<string, string> = {
 
 export function IconInspector({
   icon,
-  hideDetailLink = false,
   initialSize = 24,
   initialStroke = 1.75,
   dark,
   onShuffle,
 }: {
   icon: RegistryIcon;
-  hideDetailLink?: boolean;
   initialSize?: number;
   initialStroke?: number;
   dark?: boolean;
@@ -54,8 +52,7 @@ export function IconInspector({
   const [showGrid, setShowGrid] = useState(false);
   const [theme, , pending] = usePreviewTheme();
   const [customInk, setColor] = useState<string>();
-  const [linkedNight, setNight] = useState<boolean>();
-  const preferred = linkedNight ?? dark ?? theme;
+  const preferred = dark ?? theme;
   const color = customInk ?? (preferred ? "#f8fafc" : "#0f172a");
   const night = customInk ? needsDarkCanvas(customInk) : preferred;
   const [motionEnabled, setAnimated] = useState(true);
@@ -66,20 +63,6 @@ export function IconInspector({
   const [view, setView] = useState(icon.id === "download" ? "Button" : "Icon");
   const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
   const source = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (!hideDetailLink) return;
-    const params = new URLSearchParams(location.search);
-    const width = Number(params.get("size")),
-      weight = Number(params.get("stroke")),
-      ink = params.get("ink");
-    if (width >= 16 && width <= 48 && width % 2 === 0) setSize(width);
-    if (weight >= 1 && weight <= 2.5 && Number.isInteger(weight * 4))
-      setStroke(weight);
-    if (ink && /^[a-f0-9]{6}$/i.test(ink)) setColor("#" + ink);
-    if (params.has("animated"))
-      setAnimated(Boolean(icon.motion) && params.get("animated") === "1");
-    if (params.has("night")) setNight(params.get("night") === "1");
-  }, [hideDetailLink, icon]);
   const [svg, setSvg] = useState("");
   useEffect(() => {
     setSvg(source.current?.querySelector("svg")?.outerHTML ?? "");
@@ -120,7 +103,7 @@ export function IconInspector({
         style={{ backgroundColor: tint }}
       >
         <div className="desk-stage-top">
-          {hideDetailLink ? <span /> : <h3 aria-live="polite">{icon.name}</h3>}
+          <h3 aria-live="polite">{icon.name}</h3>
           <div className="desk-stage-actions">
             {onShuffle && (
               <button
@@ -478,14 +461,12 @@ export function IconInspector({
             <Download size={16} />
             <span>Save SVG</span>
           </a>
-          {!hideDetailLink && (
-            <Link
-              href={`/icons/${icon.id}?size=${size}&stroke=${stroke}&ink=${color.slice(1)}&animated=${Number(animated)}&night=${Number(night)}`}
-              className="btn-outline"
-            >
-              Details →
-            </Link>
-          )}
+          <Link
+            href={`/icons/${icon.id}?size=${size}&stroke=${stroke}&ink=${color.slice(1)}&animated=${Number(animated)}&night=${Number(night)}`}
+            className="btn-outline"
+          >
+            Details →
+          </Link>
         </div>
       </div>
     </div>

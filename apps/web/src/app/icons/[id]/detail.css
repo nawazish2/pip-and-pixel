@@ -1,0 +1,445 @@
+.specimen {
+  width: min(1120px, 100% - clamp(36px, 9vw, 144px));
+  margin: 0 auto;
+  padding: 32px 0 70px;
+}
+:where(.specimen) button:where(:not(.btn-outline)) {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.specimen :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.spec-crumbs,
+.spec-title,
+.spec-title > div,
+.spec-line,
+.spec-actions,
+.spec-studio,
+.spec-demo,
+.spec-motion label,
+.spec-caption button,
+.spec-ink > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spec-crumbs {
+  font-size: 13px;
+  color: var(--muted);
+}
+.spec-crumbs span,
+.spec-crumbs a:hover {
+  color: var(--ink);
+}
+.spec-title,
+.spec-line {
+  justify-content: space-between;
+}
+.spec-title {
+  margin: 14px 0 25px;
+  flex-wrap: wrap;
+}
+.spec-title h1 {
+  font: 575 clamp(38px, 4vw, 54px)/1.1 var(--display);
+  letter-spacing: -0.047em;
+}
+.specimen h2 {
+  font: 570 25px/1.2 var(--display);
+  letter-spacing: -0.035em;
+}
+.spec-title .btn-outline,
+.spec-actions .btn-outline {
+  font-size: 13px !important;
+  min-height: 38px !important;
+  border-radius: 10px;
+  padding: 0 14px !important;
+}
+.spec-work,
+.spec-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+  gap: 22px;
+}
+.spec-sheet,
+.spec-controls {
+  border-radius: 20px;
+  min-width: 0;
+}
+.spec-sheet,
+.spec-styles {
+  --pen: #162540;
+  --chip: #ffffffa6;
+  --pressed: #fff;
+  color: var(--pen);
+}
+.spec-sheet[data-dim="true"],
+.spec-styles[data-dim="true"] {
+  --pen: #eef4ff;
+  --chip: #28374d;
+  --pressed: #44566e;
+}
+.spec-sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pen) 13%, transparent) 0.85px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  background-position: center;
+}
+.spec-modes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--chip);
+  padding: 3px;
+  border-radius: 10px;
+}
+.specimen .spec-modes button,
+.specimen .spec-tool {
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-weight: 530;
+}
+.specimen .spec-tool {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--chip);
+}
+.specimen
+  :is(.spec-modes button, .spec-tool):is([aria-pressed="true"], :hover) {
+  background: var(--pressed);
+  box-shadow: 0 1px 3px #16254018;
+}
+.spec-preview {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 208px;
+  padding: 22px 0;
+}
+.spec-mark,
+.spec-mark svg {
+  display: block;
+}
+.spec-large {
+  max-width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+}
+.spec-large svg {
+  height: auto;
+  width: 100%;
+}
+.spec-large[data-grid="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: calc(100% / 24) calc(100% / 24);
+  outline: 1px solid;
+  opacity: 0.18;
+}
+.spec-sheet .spec-demo,
+.spec-sheet button.spec-demo {
+  border-radius: 14px;
+  background: var(--pressed);
+  padding: 14px 20px;
+  box-shadow: 0 6px 20px #14244212;
+  max-width: 100%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.spec-demo small {
+  display: block;
+  font: 12px var(--mono);
+  margin-top: 4px;
+}
+.spec-caption {
+  font: 12px var(--mono);
+  min-height: 33px;
+}
+.spec-caption button {
+  gap: 6px;
+}
+.spec-sizes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--pen) 18%, transparent);
+  padding-top: 12px;
+  gap: 3px;
+}
+.specimen .spec-sizes button {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 50px auto;
+  gap: 4px;
+  font: 12px var(--mono);
+  padding: 6px 0;
+  border-radius: 10px;
+}
+.specimen .spec-sizes button:is(:hover, [aria-pressed="true"]) {
+  background: var(--chip);
+}
+.spec-controls {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  font-size: 14px;
+}
+.specimen .spec-reset,
+.spec-studio,
+.spec-bottom a,
+.spec-related a:not(.spec-links a) {
+  font: 550 13px var(--sans);
+  color: var(--blue);
+}
+.spec-styles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.specimen .spec-styles button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 11px 0;
+  background: #f7f7f6;
+  border: 1px solid #1728411a;
+  font: 550 12px var(--sans);
+  border-radius: 11px;
+}
+.specimen .spec-styles[data-dim="true"] button {
+  background: var(--chip);
+}
+.specimen .spec-styles button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--pen);
+  box-shadow: inset 0 0 0 0.5px var(--pen);
+}
+.spec-range {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 72px;
+  gap: 9px;
+  align-items: center;
+  min-height: 28px;
+}
+.spec-range output {
+  text-align: right;
+  font: 13px var(--mono);
+}
+.spec-range input {
+  min-width: 0;
+  margin: 0;
+}
+.spec-ink > div {
+  gap: clamp(5px, 0.7vw, 11px);
+}
+.specimen .spec-ink button,
+.spec-ink input[type="color"] {
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+}
+.spec-ink input[type="color"] {
+  background: conic-gradient(#fb6982, #ffcf58, #55cf90, #5778f8, #fb6982);
+  padding: 3px;
+}
+.spec-ink input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.spec-ink input::-webkit-color-swatch {
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.spec-ink button[aria-pressed="true"] {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.spec-motion input {
+  margin: 0;
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+.spec-motion select {
+  color: inherit;
+  background: var(--soft);
+  font-size: 13px;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.spec-actions {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.spec-actions > * {
+  flex: 1;
+  white-space: nowrap;
+}
+.spec-actions button.btn-outline {
+  background: var(--ink);
+  color: var(--paper);
+}
+.spec-studio {
+  justify-content: center;
+}
+.spec-bottom {
+  gap: clamp(28px, 5vw, 74px);
+  margin: 44px 0;
+}
+.spec-bottom section {
+  min-width: 0;
+}
+.spec-bottom p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.spec-bottom code {
+  font-size: 12.5px;
+}
+.spec-code {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  --pressed: var(--soft);
+}
+.spec-code .spec-line {
+  padding: 7px 12px 7px 6px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.specimen .spec-code .spec-modes button {
+  padding: 7px 10px;
+}
+.spec-code pre {
+  margin: 0;
+  padding: 16px;
+  line-height: 1.6;
+  max-height: 190px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.spec-related {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 32px;
+}
+.spec-links {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.spec-links a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 13px;
+}
+.spec-links a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+@media (max-width: 900px) {
+  .spec-work,
+  .spec-bottom {
+    grid-template-columns: 1fr;
+  }
+  .spec-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .spec-preview {
+    min-height: 175px;
+  }
+  .spec-title {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .specimen {
+    width: calc(100% - 32px);
+    padding-top: 20px;
+  }
+  .spec-title h1 {
+    font-size: 34px;
+  }
+  .spec-title .btn-outline {
+    padding: 0 9px !important;
+    min-height: 34px !important;
+    font-size: 12px !important;
+  }
+  .spec-title > div {
+    gap: 6px;
+  }
+  .spec-work {
+    gap: 14px;
+  }
+  .spec-sheet,
+  .spec-controls {
+    padding: 14px;
+  }
+  .spec-range {
+    grid-template-columns: 46px 1fr 66px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .spec-ink > div {
+    gap: 5px;
+  }
+  .specimen .spec-ink button,
+  .spec-ink input[type="color"] {
+    width: min(5vw, 20px);
+    height: min(5vw, 20px);
+  }
+  .specimen .spec-code .spec-modes button {
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+  .spec-code .spec-line {
+    padding-right: 6px;
+  }
+  .spec-links {
+    gap: 6px;
+  }
+  .spec-links a {
+    font-size: 12px;
+  }
+  .specimen h2 {
+    font-size: 22px;
+  }
+  .spec-bottom {
+    margin-block: 30px;
+  }
+}
