@@ -15,6 +15,27 @@ function CharacterCard({ name }: { name: "Pip" | "Pixel" }) {
       aria-label={
         flipped ? `Show ${name}` : `Flip ${name} to reveal ${iconName}`
       }
+      onPointerMove={(event) => {
+        if (
+          event.pointerType !== "mouse" ||
+          !window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+        )
+          return;
+        const card = event.currentTarget;
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty(
+          "--tilt-x",
+          (0.5 - (event.clientY - bounds.top) / bounds.height) * 9 + "deg",
+        );
+        card.style.setProperty(
+          "--tilt-y",
+          ((event.clientX - bounds.left) / bounds.width - 0.5) * 12 + "deg",
+        );
+      }}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.removeProperty("--tilt-x");
+        event.currentTarget.style.removeProperty("--tilt-y");
+      }}
       onClick={() => flip(!flipped)}
       data-flipped={flipped}
     >

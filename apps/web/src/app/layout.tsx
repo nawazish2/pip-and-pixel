@@ -1,3 +1,4 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { iconCount, motionCount } from "@/lib/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,7 +18,7 @@ import "./finder.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pip-and-pixel.vercel.app"),
-  title: "Pip & Pixel · Hand-drawn SVG icons, CSS motion & React components",
+  title: routeTitles["/"],
   description:
     `${iconCount} handcrafted 24x24 SVG icons, ${motionCount} pure-CSS animations, 16 stateful React icons, shadcn registry, and local MCP server.`,
   icons: { icon: "/art/mark.svg" },

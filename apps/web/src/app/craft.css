@@ -35,14 +35,14 @@ body::after {
 @media (min-width: 921px) and (prefers-reduced-motion: no-preference) {
   [data-reveal-arm="true"]:not([data-inview="true"]) {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(10px);
   }
   [data-reveal][data-inview="true"] {
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity 0.68s var(--spring),
-      transform 0.68s var(--spring);
+      opacity 0.32s var(--spring),
+      transform 0.32s var(--spring);
   }
 }
 
@@ -164,15 +164,6 @@ body::after {
 /* ==========================================================================
    2. Button-in-Button Kinetic Physics & Double-Bezel Enclosures
    ========================================================================== */
-.btn-primary,
-.btn-outline {
-  transition:
-    transform 0.28s var(--spring),
-    background 0.24s var(--spring),
-    border-color 0.24s var(--spring),
-    box-shadow 0.28s var(--spring),
-    color 0.24s var(--spring);
-}
 .btn-primary:active,
 .btn-outline:active {
   transform: scale(0.975);
@@ -896,19 +887,6 @@ body::after {
 }
 
 /* Studio & Motion Gallery machined upgrades */
-.studio .workbench {
-  padding: 8px;
-  border-radius: 28px;
-  background: var(--bezel-bg);
-  border: 1px solid var(--bezel-ring);
-  box-shadow: var(--ambient-shadow);
-  gap: 8px;
-}
-.studio .workbench > * {
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  box-shadow: var(--core-hi);
-}
 .motion-tile-card {
   border-radius: 18px;
   padding: 9px;

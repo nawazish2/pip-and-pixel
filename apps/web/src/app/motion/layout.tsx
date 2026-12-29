@@ -1,6 +1,7 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { motionCount } from "@/lib/catalog";
 export const metadata = {
-  title: "Motion gallery · Pip & Pixel",
+  title: routeTitles["/motion"],
   description: `Replay ${motionCount} animated SVG icons with CSS motion and reduced motion support.`,
   alternates: { canonical: "/motion" },
 };

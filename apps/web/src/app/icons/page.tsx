@@ -1,9 +1,10 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { registry, iconCount } from "@/lib/catalog";
 import { IconBrowser } from "@/components/IconBrowser";
 import { ChapterBanner } from "@/components/ChapterBanner";
 
 export const metadata = {
-  title: "SVG icon library · Pip & Pixel",
+  title: routeTitles["/icons"],
   description: `Search ${iconCount} handcrafted icons, preview animations and copy SVG or React code.`,
   alternates: { canonical: "/icons" },
 };

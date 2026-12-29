@@ -28,7 +28,7 @@
   margin-bottom: 24px;
 }
 .studio-heading h1 {
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(30px, 3vw, 36px);
   line-height: 1.15;
 }
 .studio-heading em {
@@ -39,12 +39,13 @@
 .studio-lower {
   display: grid;
   gap: 16px;
-  grid-template-columns: 248px minmax(0, 1fr) 294px;
+  grid-template-columns: 232px minmax(0, 1fr) 288px;
 }
 .workbench > *,
 .studio-lower section {
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+  padding: 16px;
   background: var(--surface);
   min-width: 0;
   box-shadow: var(--shadow);
@@ -191,14 +192,14 @@
 .studio-art {
   display: grid;
   place-items: center;
-  min-height: 208px;
+  min-height: 232px;
 }
 .artwork,
 .artwork svg {
   display: block;
 }
 .studio-art[data-view="Icon"] svg {
-  transform: scale(3);
+  transform: scale(var(--zoom));
   overflow: visible;
 }
 .mock {
@@ -350,7 +351,7 @@
     gap: 6px;
   }
   .studio-art {
-    min-height: 194px;
+    min-height: 228px;
   }
   .stage-foot {
     gap: 4px;
@@ -782,4 +783,37 @@
 /* The heading receives programmatic focus to announce the new view. */
 .shared-set h2[tabindex="-1"]:focus {
   outline: none;
+}
+
+.studio .adjust {
+  gap: 16px;
+}
+.studio .studio-range {
+  font-size: var(--ui);
+}
+.studio .stage-foot small {
+  color: var(--pen);
+  font: 12px var(--mono);
+}
+.studio .stage-head {
+  justify-content: space-between;
+}
+.studio .design-stage {
+  border-color: color-mix(in srgb, var(--pen) 12%, transparent);
+}
+.studio .adjust input[type="checkbox"] {
+  accent-color: var(--blue);
+}
+.studio .picker label,
+.studio select,
+.studio .collections input {
+  min-height: var(--control);
+}
+.studio .studio-heading .btn-outline {
+  font-size: var(--label);
+}
+@media (max-width: 720px) {
+  .studio .stage-foot small {
+    font-size: 11px;
+  }
 }

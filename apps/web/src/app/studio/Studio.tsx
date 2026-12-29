@@ -289,6 +289,7 @@ function Workbench({ drawings }: Props) {
       tell("PNG export failed. Try Save SVG.");
     }
   }
+  const previewSize = 96 + s.size * 2;
   const paint = (
     <span
       className="artwork"
@@ -441,7 +442,11 @@ function Workbench({ drawings }: Props) {
               />
             </button>
           </div>
-          <div className="studio-art" data-view={view}>
+          <div
+            className="studio-art"
+            data-view={view}
+            style={{ "--zoom": previewSize / s.size } as React.CSSProperties}
+          >
             {view === "Icon" ? (
               paint
             ) : (
@@ -503,7 +508,9 @@ function Workbench({ drawings }: Props) {
                 />
               ))}
             </div>
-            <small>{view === "Icon" ? "3× preview" : "Actual size"}</small>
+            <small>
+              {view === "Icon" ? previewSize + "px preview" : "Actual size"}
+            </small>
             {moving && (
               <button
                 className="plain"

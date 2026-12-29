@@ -1,3 +1,4 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { registry } from "@/lib/catalog";
@@ -7,7 +8,7 @@ function read(path: string) {
   return readFileSync(resolve(process.cwd(), "../..", path), "utf8").trim();
 }
 export const metadata = {
-  title: "Icon Studio · Pip & Pixel",
+  title: routeTitles["/studio"],
   description: "Adjust color, stroke and motion, save collections and export SVG, PNG or React.",
   alternates: { canonical: "/studio" },
 };

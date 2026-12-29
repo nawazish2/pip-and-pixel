@@ -5,11 +5,11 @@ import { registry } from "@/lib/catalog";
 import { HeroArt } from "@/components/HeroArt";
 import { HeroInstallBar } from "@/components/HeroInstallBar";
 import { LandingPlayground } from "@/components/LandingPlayground";
-import { MotionTheater } from "@/components/MotionTheater";
-import { StatefulShowcase } from "@/components/StatefulShowcase";
-import { RealUiPreview } from "@/components/RealUiPreview";
-import { McpFlowStage } from "@/components/McpFlowStage";
-
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { StudioSample } from "@/components/StudioSample";
+import { ProductExamples } from "@/components/ProductExamples";
+import { MoreExamples } from "@/components/MoreExamples";
 export const metadata = { alternates: { canonical: "/" } };
 
 const sampleIds = [
@@ -31,6 +31,13 @@ const sampleIcons = sampleIds
 const motionCount = registry.icons.filter((i) => i.motion).length;
 
 export default function HomePage() {
+  const cat = registry.icons.find((icon) => icon.id === "pocket-cat")!;
+  const read = (file: string) =>
+    readFileSync(resolve(process.cwd(), "../..", file), "utf8").trim();
+  const drawing = {
+    still: read(cat.svg),
+    motion: cat.motion ? read(cat.motion.svg) : "",
+  };
   return (
     <main className="landing">
       <section className="shell opening">
@@ -60,8 +67,8 @@ export default function HomePage() {
             Ready to copy as SVG or React.
           </p>
           <div className="opening-actions">
-            <Link href="/icons" className="browse-link">
-              Browse icons <ArrowRight size={17} />
+            <Link href="/icons" className="btn-primary browse-link">
+              Browse icons <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
             </Link>
             <Link href="/studio" className="studio-link">
               Open Studio
@@ -73,66 +80,58 @@ export default function HomePage() {
 
       <section className="shell play-section">
         <LandingPlayground icons={sampleIcons} />
+        <MoreExamples type="motion" label="Explore motion and timing" />
       </section>
 
-      <div className="shell install-strip">
-        <div className="install-title">
-          <strong>Quick start</strong>
-          <span>MIT licensed · SVG &amp; React</span>
-        </div>
-        <HeroInstallBar />
-        <Link href="/docs">
-          View docs <ArrowRight size={15} />
-        </Link>
+      <div className="shell">
+        <section className="edition" aria-labelledby="examples-title">
+          <div className="edition-title">
+            <div>
+              <h2 id="examples-title">
+                Icons at <em>work.</em>
+              </h2>
+              <p>Spin the record, hide your balance or save a response.</p>
+            </div>
+            <Link href="/interactions">
+              All interactions <ArrowRight size={16} />
+            </Link>
+          </div>
+          <ProductExamples />
+          <MoreExamples type="states" label="Try all 16 stateful icons" />
+          <MoreExamples type="workspace" label="Preview a workspace at 16px" />
+        </section>
+        <StudioSample drawing={drawing} />
+        <section
+          className="edition integrations"
+          aria-labelledby="install-title"
+        >
+          <div className="edition-title">
+            <div>
+              <h2 id="install-title">
+                Ready for your <em>project.</em>
+              </h2>
+              <p>
+                Copy an SVG, install the React library or connect your coding
+                assistant.
+              </p>
+            </div>
+            <Link href="/docs">
+              View docs <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="install-strip">
+            <div className="install-title">
+              <strong>Quick start</strong>
+              <span>MIT licensed</span>
+            </div>
+            <HeroInstallBar />
+            <Link href="/icons">
+              SVG library <ArrowRight size={15} />
+            </Link>
+          </div>
+          <MoreExamples type="agents" label="Connect your agent with MCP" />
+        </section>
       </div>
-
-      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
-        <div className="shell">
-          <div className="section-row">
-            <div>
-              <h2>Icons in motion</h2>
-            </div>
-            <Link href="/motion" className="btn-outline">
-              Motion gallery →
-            </Link>
-          </div>
-          <MotionTheater />
-        </div>
-      </section>
-
-      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
-        <div className="shell">
-          <div className="section-row">
-            <div>
-              <h2>Icons that change state</h2>
-            </div>
-            <Link href="/interactions" className="btn-outline">
-              Try interactions →
-            </Link>
-          </div>
-          <StatefulShowcase />
-        </div>
-      </section>
-
-      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
-        <div className="shell">
-          <div className="section-row">
-            <div>
-              <h2>At 16px in an app</h2>
-            </div>
-            <Link href="/design" className="btn-outline">
-              Design notes →
-            </Link>
-          </div>
-          <RealUiPreview />
-        </div>
-      </section>
-
-      <section className="page-section" style={{ paddingTop: 12 }} data-reveal>
-        <div className="shell">
-          <McpFlowStage />
-        </div>
-      </section>
     </main>
   );
 }

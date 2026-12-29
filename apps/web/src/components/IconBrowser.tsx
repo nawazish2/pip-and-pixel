@@ -1,11 +1,13 @@
 "use client";
+import { useAnnouncement } from "./useAnnouncement";
 import { CanvasToggle } from "@/components/CanvasToggle";
 import { usePreviewTheme } from "@/lib/preview";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconInspector } from "./IconInspector";
 import { Save, useCollection } from "./Collection";
-import { Check, Copy, PipProvider, Search } from "pip-and-pixel";
+import { Disclosure } from "./Disclosure";
+import { Sliders, Check, Copy, PipProvider, Search } from "pip-and-pixel";
 import {
   categories,
   matchesIcon,
@@ -31,11 +33,65 @@ const collections = categories.filter(
 );
 const filters = [...shortcuts, ...collections];
 
+const categoryTints: Record<string, number> = {
+  Playful: 1,
+  Companions: 1,
+  Everyday: 1,
+  Travel: 1,
+  Social: 1,
+  Nature: 2,
+  Finance: 2,
+  Commerce: 2,
+  Weather: 2,
+  Design: 3,
+  Craft: 3,
+  Audio: 3,
+  Studio: 3,
+};
+
+// Replaying one drawing should never rerender the whole collection.
+function IconPreview({
+  icon,
+  inspect,
+}: {
+  icon: RegistryIcon;
+  inspect: (icon: RegistryIcon) => void;
+}) {
+  const [hover, setHover] = useState(false);
+  const Icon = getIconComponent(icon.name);
+  return (
+    <button
+      className="icon-card"
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
+      aria-label={"Inspect " + icon.name + (icon.motion ? ", animated" : "")}
+      onClick={() => inspect(icon)}
+    >
+      {icon.motion && (
+        <span className="motion-dot" title="Animated" aria-hidden="true" />
+      )}
+      <div
+        style={{
+          height: 34,
+          display: "grid",
+          placeItems: "center",
+        }}
+      >
+        <Icon animated={Boolean(icon.motion) && hover} />
+      </div>
+      <span>{icon.name}</span>
+    </button>
+  );
+}
+
 export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [darkPreview, setDarkPreview, pending] = usePreviewTheme();
   const [preset, setPreset] = useState<(typeof PRESETS)[number]>(PRESETS[0]);
+  const { status, announce } = useAnnouncement();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { shelf, record } = useCollection();
   const [selected, select] = useState<RegistryIcon | null>(null);
@@ -84,7 +140,7 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
     else url.searchParams.delete("icon");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }, [selected, ready, category]);
-  const [hover, setHover] = useState("");
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -147,8 +203,14 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
     select(icon);
   }
 
-  const quickCopy = async (key: string, text: string) => {
-    await navigator.clipboard.writeText(text);
+  const quickCopy = async (key: string, text: string, description: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      window.prompt("Select and copy this text", text);
+      return;
+    }
+    announce(description + " copied to clipboard.");
     setCopiedId(key);
     setTimeout(() => setCopiedId((curr) => (curr === key ? null : curr)), 1300);
   };
@@ -185,25 +247,35 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
         </div>
 
         <div className="toolbar-right">
-          <div
-            className="segmented"
-            role="group"
-            aria-label="Match my app presets"
+          <Disclosure
+            kind="settings"
+            label={
+              <>
+                <Sliders size={16} />
+                <span>Appearance</span>
+              </>
+            }
           >
-            {PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={preset.id === p.id}
-                onClick={() => setPreset(p)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
+            <strong>Preview style</strong>
+            <div
+              className="segmented"
+              role="group"
+              aria-label="Match my app presets"
+            >
+              {PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={preset.id === p.id}
+                  onClick={() => setPreset(p)}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
 
-          <CopyButton value={providerSnippet} label="Copy PipProvider" />
-
+            <CopyButton value={providerSnippet} label="Copy PipProvider" />
+          </Disclosure>
           <CanvasToggle
             dark={darkPreview}
             toggle={() => setDarkPreview((v) => !v)}
@@ -252,22 +324,21 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
           </span>
         </small>
       </div>
+      {status}
       {/* Icon Grid */}
       <PipProvider
         size={preset.size}
         strokeWidth={preset.stroke}
         color={darkPreview ? "#f8fafc" : "#0f172a"}
       >
-        <div className="bezel-tray" hidden={!filtered.length}>
+        <div className="library-paper" hidden={!filtered.length}>
           <div
             data-preview-pending={pending || undefined}
             className={
-              "bezel-core icon-grid library-grid" +
-              (darkPreview ? " is-dark-grid" : "")
+              "icon-grid library-grid" + (darkPreview ? " is-dark-grid" : "")
             }
           >
             {filtered.map((icon) => {
-              const Icon = getIconComponent(icon.name);
               const comp = toPascal(icon.name);
               const jsxText = `<${comp} size={${preset.size}} strokeWidth={${preset.stroke}}${icon.motion ? " animated" : ""} />`;
               const cliText = `npx shadcn@latest add ${SITE}/r/${icon.id}.json`;
@@ -275,48 +346,28 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
               const cliKey = `${icon.id}-cli`;
 
               return (
-                <div key={icon.id} className="icon-card-wrap">
+                <div
+                  key={icon.id}
+                  className="icon-card-wrap"
+                  data-tone={categoryTints[icon.category] ?? 0}
+                  data-copied={
+                    copiedId === jsxKey || copiedId === cliKey || undefined
+                  }
+                >
                   <Save
                     name={icon.name}
                     saved={shelf.saved.includes(icon.id)}
                     toggle={() => record(icon.id, "saved")}
                   />
-                  <button
-                    className="icon-card"
-                    onPointerEnter={() => setHover(icon.id)}
-                    onPointerLeave={() => setHover("")}
-                    onFocus={() => setHover(icon.id)}
-                    onBlur={() => setHover("")}
-                    aria-label={
-                      "Inspect " + icon.name + (icon.motion ? ", animated" : "")
-                    }
-                    onClick={() => inspect(icon)}
-                  >
-                    {icon.motion && (
-                      <span
-                        className="motion-dot"
-                        title="Animated"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <div
-                      style={{
-                        height: 34,
-                        display: "grid",
-                        placeItems: "center",
-                      }}
-                    >
-                      <Icon
-                        animated={Boolean(icon.motion) && hover === icon.id}
-                      />
-                    </div>
-                    <span>{icon.name}</span>
-                  </button>
+                  <IconPreview icon={icon} inspect={inspect} />
                   <div className="quick-copy-bar">
                     <button
                       type="button"
+                      aria-label={"Copy " + icon.name + " JSX"}
                       title="Copy React JSX"
-                      onClick={() => quickCopy(jsxKey, jsxText)}
+                      onClick={() =>
+                        quickCopy(jsxKey, jsxText, icon.name + " JSX")
+                      }
                     >
                       {copiedId === jsxKey ? (
                         <Check size={12} />
@@ -327,8 +378,11 @@ export function IconBrowser({ icons }: { icons: RegistryIcon[] }) {
                     </button>
                     <button
                       type="button"
+                      aria-label={"Copy " + icon.name + " CLI"}
                       title="Copy shadcn CLI"
-                      onClick={() => quickCopy(cliKey, cliText)}
+                      onClick={() =>
+                        quickCopy(cliKey, cliText, icon.name + " CLI command")
+                      }
                     >
                       {copiedId === cliKey ? (
                         <Check size={12} />

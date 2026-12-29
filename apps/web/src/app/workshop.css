@@ -22,15 +22,6 @@
   src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2);
   font-display: swap;
 }
-:root {
-  --sans: DM, system-ui, sans-serif;
-  --display: Fraunces, Georgia, serif;
-  --mono: Plex, monospace;
-  --ink: #17263e;
-  --blue: #2f53bd;
-  --shadow: 0 2px 8px #25386508;
-  --lift: 0 5px 18px #2538650e;
-}
 button,
 input,
 select {
@@ -59,7 +50,7 @@ h2 {
 }
 h2,
 .section-row h2 {
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+  font-size: var(--section-title);
   line-height: 1.2;
 }
 .site-header {
@@ -67,22 +58,6 @@ h2,
 }
 .menu-btn {
   display: none;
-}
-.btn-primary,
-.btn-outline {
-  font-family: var(--sans);
-  font-weight: 580;
-  box-shadow: none;
-  transition:
-    background 0.18s,
-    color 0.18s;
-}
-.btn-primary {
-  background: var(--blue);
-  border-color: transparent;
-}
-.btn-primary:hover {
-  background: #2245a5;
 }
 .header-actions > .btn-primary {
   background: var(--ink);
@@ -596,10 +571,7 @@ dialog .desk-controls {
   .search-wrap {
     max-width: none;
   }
-  .toolbar-right {
-    width: 100%;
-    justify-content: space-between;
-  }
+
   .pip-footer-grid .pip-footer-brand {
     grid-column: 1/-1;
   }
@@ -608,9 +580,6 @@ dialog .desk-controls {
   }
 }
 @media (max-width: 640px) {
-  .shell {
-    width: calc(100% - 32px);
-  }
   .hero-content {
     width: calc(100% - 24px);
   }

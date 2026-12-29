@@ -1,3 +1,4 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { iconCount, motionCount } from "@/lib/catalog";
 import { Compass, Heart, Search } from "pip-and-pixel";
 import { ChapterBanner } from "@/components/ChapterBanner";
@@ -27,7 +28,7 @@ const notes = [
 ];
 
 export const metadata = {
-  title: "Design notes · Pip & Pixel",
+  title: routeTitles["/design"],
   description: "Explore the grid, geometry and motion behind Pip & Pixel icons.",
   alternates: { canonical: "/design" },
 };

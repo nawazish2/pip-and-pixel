@@ -1,5 +1,6 @@
 "use client";
 
+import { useAnnouncement } from "./useAnnouncement";
 import { useState } from "react";
 import Link from "next/link";
 import { Sparkle } from "pip-and-pixel";
@@ -7,6 +8,7 @@ import { ArrowUp } from "./FooterArrow";
 import { CopyButton } from "./CopyButton";
 
 export function CampfireFooter() {
+  const { status, announce } = useAnnouncement();
   const [wish, setWish] = useState(0);
   return (
     <footer className="pip-footer">
@@ -64,7 +66,10 @@ export function CampfireFooter() {
         <button
           className="wish-print"
           type="button"
-          onClick={() => setWish((n) => n + 1)}
+          onClick={() => {
+            setWish((n) => n + 1);
+            announce("Wish stamped. Three stars sparkle above Pip and Pixel.");
+          }}
         >
           <span className="stamp" aria-hidden="true">
             <span className="stamp-field">
@@ -91,10 +96,11 @@ export function CampfireFooter() {
               <Sparkle size={14} />
             </span>
           )}
-          <span className="wish-label" aria-live="polite">
+          <span className="wish-label">
             {wish ? "Wish again" : "Make a wish"}
           </span>
         </button>
+        {status}
       </div>
 
       <div className="shell pip-footer-bottom">
@@ -102,14 +108,17 @@ export function CampfireFooter() {
         <button
           type="button"
           className="footer-top"
-          onClick={() =>
+          onClick={() => {
+            document
+              .querySelector<HTMLElement>(".site-header .brand")
+              ?.focus({ preventScroll: true });
             window.scrollTo({
               top: 0,
               behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
                 ? "instant"
                 : "smooth",
-            })
-          }
+            });
+          }}
         >
           <ArrowUp />
           Back to top

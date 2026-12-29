@@ -1,8 +1,9 @@
+import { routeTitles } from "@/lib/routeTitles";
 import { ChapterBanner } from "@/components/ChapterBanner";
 import { DocsContent } from "@/components/DocsContent";
 
 export const metadata = {
-  title: "Documentation · Pip & Pixel",
+  title: routeTitles["/docs"],
   description: "Install the React library, customize icons and add components with shadcn.",
   alternates: { canonical: "/docs" },
 };

@@ -3,7 +3,10 @@
 import { Search } from "pip-and-pixel";
 import { useEffect, useState, type CSSProperties } from "react";
 import { registry, getIconComponent, type RegistryIcon } from "@/lib/catalog";
-import { IconInspector } from "./IconInspector";
+import Link from "next/link";
+import { ArrowRight, Refresh } from "pip-and-pixel";
+import { CopyButton } from "./CopyButton";
+import { toPascal } from "@/lib/catalog";
 
 const TINTS: Record<string, string> = {
   heart: "#ffe3e1",
@@ -39,6 +42,14 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
     if (next) setSelected(next);
   }
 
+  const Preview = getIconComponent(selected.name);
+  const [run, replay] = useState(0);
+  const snippet =
+    "<" +
+    toPascal(selected.name) +
+    " size={24}" +
+    (selected.motion ? " animated" : "") +
+    " />";
   return (
     <>
       <div className="section-row">
@@ -67,7 +78,10 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
                 style={
                   { "--tint": TINTS[icon.id] ?? "#dcecff" } as CSSProperties
                 }
-                onClick={() => setSelected(icon)}
+                onClick={() => {
+                  setSelected(icon);
+                  replay((n) => n + 1);
+                }}
               >
                 <Icon size={26} animated={!!icon.motion} trigger="hover" />
                 <span>{icon.name}</span>
@@ -75,7 +89,41 @@ export function LandingPlayground({ icons }: { icons: RegistryIcon[] }) {
             );
           })}
         </div>
-        <IconInspector icon={selected} onShuffle={shuffleIcon} />
+        <div
+          className="proof-strip"
+          style={{ "--tint": TINTS[selected.id] ?? "#dcecff" } as CSSProperties}
+        >
+          <div className="proof-icon">
+            <Preview
+              size={64}
+              key={selected.id + run}
+              animated={!!selected.motion}
+            />
+          </div>
+          <div className="proof-info">
+            <h3>{selected.name}</h3>
+            <code>{snippet}</code>
+          </div>
+          <div className="proof-tools">
+            {selected.motion && (
+              <button
+                className="btn-outline"
+                title="Replay animation"
+                aria-label="Replay animation"
+                onClick={() => replay((n) => n + 1)}
+              >
+                <Refresh size={16} />
+              </button>
+            )}
+            <button className="btn-outline" onClick={shuffleIcon}>
+              Shuffle
+            </button>
+            <CopyButton value={snippet} label="Copy JSX" />
+            <Link className="btn-primary" href={"/icons/" + selected.id}>
+              Customize <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
       </div>
     </>
   );

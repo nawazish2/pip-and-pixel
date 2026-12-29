@@ -1,5 +1,6 @@
 "use client";
 
+import { useAnnouncement } from "./useAnnouncement";
 import { useEffect, useState } from "react";
 import { Check, Copy } from "pip-and-pixel";
 
@@ -22,6 +23,7 @@ const INSTALL_MODES = [
 ] as const;
 
 export function HeroInstallBar() {
+  const { status, announce } = useAnnouncement();
   const [mode, setMode] = useState<(typeof INSTALL_MODES)[number]>(
     INSTALL_MODES[0],
   );
@@ -37,8 +39,12 @@ export function HeroInstallBar() {
     try {
       await navigator.clipboard.writeText(mode.cmd);
       setFeedback("Copied");
+      announce(mode.label + " command copied to clipboard.");
     } catch {
       setFeedback("Select text");
+      announce(
+        "Clipboard unavailable. Select the command to copy it manually.",
+      );
     }
   }
 
@@ -75,8 +81,9 @@ export function HeroInstallBar() {
           aria-label={`Copy ${mode.label} command`}
         >
           {copied ? <Check size={14} animated /> : <Copy size={14} />}
-          <span aria-live="polite">{feedback || "Copy"}</span>
+          <span>{feedback || "Copy"}</span>
         </button>
+        {status}
       </div>
     </div>
   );
