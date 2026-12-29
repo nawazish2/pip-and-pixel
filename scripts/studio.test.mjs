@@ -195,3 +195,64 @@ test("collection ZIP contains the customized SVGs, CSS and React components", as
   assert.throws(() => collectionZip([...entries, entries[0]]));
   assert.throws(() => collectionZip([{ ...entries[0], id: "../bad" }]));
 });
+
+import {
+  collectionHash,
+  readCollection,
+  copyName,
+} from "../apps/web/src/app/studio/render.ts";
+
+test("Studio snapshots preserve names, order and distinct settings for the full catalog", () => {
+  const name = "Work / launch #1 & ⭐";
+  const items = Object.keys(drawings).map((id, i) => ({
+    ...defaults,
+    id,
+    color: i % 2 ? "#de3344" : "#111111",
+    animated: !!(i % 2),
+    speed: 1.25,
+    delay: 0.3,
+    style: "Duotone",
+  }));
+  const url = new URL(
+    "https://example.com/studio" + collectionHash(name, items),
+  );
+  assert.deepEqual(readCollection(url.hash, drawings), { name, items });
+  assert.ok(url.hash.length < 5000);
+  assert.equal(
+    copyName(name, { [name]: [], [name + " (2)"]: [] }),
+    name + " (3)",
+  );
+  assert.equal(copyName("a".repeat(32), { ["a".repeat(32)]: [] }).length, 32);
+});
+
+test("Studio rejects invalid, duplicate or truncated shared icons", () => {
+  const hash = collectionHash("Art", [defaults]);
+  for (const invalid of [
+    hash.slice(0, -1),
+    hash.replace("heart", "unknown"),
+    hash.replace("heart.0", "heart.0,heart.0"),
+    hash.replace("Art", "%"),
+    hash.replace("size=24", "size=500"),
+    hash.replace("set=1", "set=2"),
+  ]) {
+    assert.equal(readCollection(invalid, drawings), null);
+  }
+});
+
+import { starters } from "../apps/web/src/app/studio/starters.ts";
+import { fillable } from "../apps/web/src/app/studio/render.ts";
+test("Starter sets use supported styles and survive sharing intact", () => {
+  assert.equal(new Set(starters.map((s) => s.name)).size, starters.length);
+  for (const { name, ids, look } of starters) {
+    const items = ids.map((id) => ({ ...defaults, ...look, id }));
+    for (const item of items) {
+      assert.ok(drawings[item.id], item.id);
+      if (item.style !== "Outline")
+        assert.ok(fillable.includes(item.id), item.id);
+    }
+    assert.deepEqual(readCollection(collectionHash(name, items), drawings), {
+      name,
+      items,
+    });
+  }
+});

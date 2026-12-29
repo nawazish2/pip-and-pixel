@@ -273,3 +273,78 @@ export function applySettings(
   }
   return next;
 }
+
+// Store each distinct appearance once. Keep IDs stable across catalog reordering.
+export function collectionHash(name: string, items: Settings[]) {
+  const looks = new Map<string, number>();
+  const rows = items.map((item) => {
+    const params = new URLSearchParams(serialize(item));
+    params.delete("icon");
+    const look = params.toString();
+    if (!looks.has(look)) looks.set(look, looks.size);
+    return item.id + "." + looks.get(look);
+  });
+  return (
+    "#set=1/" +
+    encodeURIComponent(name) +
+    "/" +
+    rows.join(",") +
+    "/" +
+    [...looks.keys()].join("/")
+  );
+}
+
+export function readCollection(
+  hash: string,
+  drawings: Record<string, Drawing>,
+) {
+  if (!hash.startsWith("#set=1/") || hash.length > 65536) return null;
+  const [encoded, rows, ...looks] = hash.slice(7).split("/");
+  let name: string;
+  try {
+    name = decodeURIComponent(encoded);
+  } catch {
+    return null;
+  }
+  if (!name.trim() || name.length > 32 || !rows || !looks.length) return null;
+  const entries = rows.split(",");
+  if (
+    entries.length > Object.keys(drawings).length ||
+    looks.length > entries.length
+  )
+    return null;
+  const ids = new Set<string>();
+  const items: Settings[] = [];
+  for (const entry of entries) {
+    const match = /^([a-z0-9-]+)\.(\d+)$/.exec(entry);
+    if (!match) return null;
+    const [, id, index] = match;
+    const look = looks[Number(index)];
+    if (
+      !look ||
+      look.length > 200 ||
+      !Object.hasOwn(drawings, id) ||
+      ids.has(id)
+    )
+      return null;
+    const params = new URLSearchParams(look);
+    params.set("icon", id);
+    const item = fromParams(params, drawings);
+    // Reject truncated links or unsupported settings instead of silently applying defaults.
+    if (serialize(item) !== "icon=" + id + "&" + look) return null;
+    ids.add(id);
+    items.push(item);
+  }
+  return { name, items };
+}
+
+export function copyName(name: string, projects: Record<string, string[]>) {
+  let candidate = name;
+  for (let i = 2; Object.hasOwn(projects, candidate); i++) {
+    const suffix = " (" + i + ")";
+    candidate =
+      name.slice(0, 32 - suffix.length).replace(/[\uD800-\uDBFF]$/, "") +
+      suffix;
+  }
+  return candidate;
+}

@@ -602,3 +602,184 @@
     flex-basis: 100%;
   }
 }
+
+.collections .set-link {
+  justify-content: space-between;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.collections .set-link small {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.set-link button {
+  flex-shrink: 0;
+  min-height: 36px !important;
+}
+.shared-set {
+  margin: auto;
+  padding: 0;
+  width: min(560px, calc(100% - 32px));
+  max-height: 85dvh;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 20px 80px #10192b36;
+}
+.shared-set[open] {
+  display: flex;
+  flex-direction: column;
+}
+.shared-set::backdrop {
+  background: #10192b66;
+  backdrop-filter: blur(5px);
+}
+.shared-set header {
+  padding: 24px;
+}
+.shared-set header small {
+  color: var(--blue);
+  font-weight: 600;
+}
+.shared-set h2 {
+  font-size: 30px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.shared-set p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.shared-set ul {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr));
+  gap: 1px;
+  list-style: none;
+  margin: 0;
+  padding: 1px 0;
+  background: var(--line);
+}
+.shared-set li {
+  background: var(--soft);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 16px 6px;
+  font-size: 13px;
+  text-align: center;
+  text-transform: capitalize;
+  gap: 4px;
+}
+.shared-set li img {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 12px;
+  background: white;
+}
+.shared-set li img[data-dark="true"] {
+  background: #10192b;
+}
+.shared-set li small {
+  font-size: 11px;
+  text-transform: none;
+}
+.share-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px;
+  flex-wrap: wrap;
+}
+
+.starter-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.starter-grid {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 24px;
+}
+.starter-grid button {
+  display: grid;
+  gap: 3px;
+  padding: 0 0 12px;
+  color: var(--ink);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.starter-grid button:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+}
+.starter-grid :is(strong, small) {
+  margin-inline: 12px;
+}
+.starter-grid strong {
+  font: 600 15px var(--sans);
+}
+.starter-grid small {
+  font-size: 12px;
+}
+.starter-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 20px);
+  height: 74px;
+  margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .starter-sample img {
+    transition: transform 0.2s ease;
+  }
+  .starter-grid button:is(:hover, :focus-visible) img:first-child {
+    transform: translateY(-2px) rotate(-9deg);
+  }
+  .starter-grid button:is(:hover, :focus-visible) img:nth-child(2) {
+    transform: translateY(-5px);
+  }
+  .starter-grid button:is(:hover, :focus-visible) img:last-child {
+    transform: translateY(-2px) rotate(9deg);
+  }
+}
+@media (max-width: 620px) {
+  .studio-heading {
+    flex-wrap: wrap;
+  }
+  .studio-heading h1 {
+    flex-basis: 100%;
+    margin-bottom: 6px;
+  }
+  .studio-heading .jump-set {
+    margin-left: 0;
+  }
+  .starter-grid {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .starter-grid :is(strong, small) {
+    margin-inline: 8px;
+  }
+  .starter-grid strong {
+    font-size: 14px;
+  }
+  .starter-sample img {
+    width: min(24%, 28px);
+  }
+}
+
+/* The heading receives programmatic focus to announce the new view. */
+.shared-set h2[tabindex="-1"]:focus {
+  outline: none;
+}

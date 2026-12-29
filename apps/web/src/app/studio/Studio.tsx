@@ -10,6 +10,7 @@ import {
   Close,
   Add as Plus,
   Bookmark,
+  Layers,
   Sliders,
   ArrowRight,
 } from "pip-and-pixel";
@@ -20,8 +21,11 @@ import {
   toPascal,
 } from "@/lib/catalog";
 import { CopyButton } from "@/components/CopyButton";
+import { SharedSet } from "./SharedSet";
 import { useCollection } from "@/components/Collection";
 import {
+  collectionHash,
+  copyName,
   defaults,
   groups,
   applySettings,
@@ -295,11 +299,37 @@ function Workbench({ drawings }: Props) {
   );
   return (
     <main className="shell studio">
+      <SharedSet
+        drawings={drawings}
+        save={(name, received) => {
+          const next = copyName(name, projects);
+          tell("Saved a copy as " + next + ".");
+          persist({ ...projects, [next]: received.map(serialize) });
+          choose(next);
+          setPrevious(undefined);
+          set(received[0]);
+          setAutoInk(false);
+          background(undefined);
+          requestAnimationFrame(() =>
+            document
+              .querySelector<HTMLSelectElement>("#collections select")
+              ?.focus(),
+          );
+        }}
+      />
       <div className="studio-heading">
         <h1>
           Icon <em>Studio</em>
         </h1>
-        <a className="btn-outline jump-set" href="#collections">
+        <a
+          className="btn-outline jump-set"
+          href="#starters"
+          aria-haspopup="dialog"
+        >
+          <Layers size={15} />
+          Starter sets
+        </a>
+        <a className="btn-outline" href="#collections">
           <Bookmark size={15} />
           Collection ({items.length})
         </a>
@@ -828,6 +858,25 @@ function Workbench({ drawings }: Props) {
                     : "No changes"}
                 </button>
               </details>
+              <div className="set-link">
+                <div>
+                  <strong>Share collection</strong>
+                  <small>
+                    Anyone with the link can copy this version, including its
+                    name.
+                  </small>
+                </div>
+                <CopyButton
+                  label="Copy link"
+                  value={
+                    typeof window === "undefined"
+                      ? ""
+                      : location.origin +
+                        location.pathname +
+                        collectionHash(project, items)
+                  }
+                />
+              </div>
               <div className="batch-downloads">
                 <button
                   className="btn-primary"
@@ -854,7 +903,17 @@ function Workbench({ drawings }: Props) {
               </small>
             </>
           ) : (
-            <small>Add customized icons to save them in this browser.</small>
+            <small>
+              Add an icon or{" "}
+              <a
+                href="#starters"
+                aria-haspopup="dialog"
+                className="starter-link"
+              >
+                browse starter sets
+              </a>{" "}
+              to get started.
+            </small>
           )}
         </section>
       </div>
