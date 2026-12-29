@@ -216,11 +216,11 @@ export function Commands() {
     <>
       <button
         className="nav-tool"
-        aria-label="Search commands and icons"
         aria-keyshortcuts="Meta+K Control+K"
         onClick={() => open()}
       >
         <Search size={18} />
+        <span className="sr-only">Search commands and icons</span>
         <kbd>⌘ K</kbd>
       </button>
       <button

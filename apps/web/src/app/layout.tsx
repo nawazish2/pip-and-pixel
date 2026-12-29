@@ -44,6 +44,13 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link
+          rel="preload"
+          href="/fonts/fraunces-latin-soft-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
         <a className="skip" href="#content">
@@ -69,7 +76,7 @@ export default function RootLayout({
           {children}
         </div>
         <CampfireFooter />
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

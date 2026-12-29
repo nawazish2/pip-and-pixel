@@ -684,7 +684,9 @@ function Workbench({ drawings }: Props) {
                 label="Copy"
               />
             </div>
-            <pre>{files[tab as keyof typeof files]}</pre>
+            <pre tabIndex={0} role="region" aria-label={tab + " snippet"}>
+              {files[tab as keyof typeof files]}
+            </pre>
           </div>
           {tab === "shadcn" && (
             <small>

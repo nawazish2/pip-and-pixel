@@ -12,9 +12,6 @@ function CharacterCard({ name }: { name: "Pip" | "Pixel" }) {
     <button
       type="button"
       className={`print-card print-${name.toLowerCase()}`}
-      aria-label={
-        flipped ? `Show ${name}` : `Flip ${name} to reveal ${iconName}`
-      }
       onPointerMove={(event) => {
         if (
           event.pointerType !== "mouse" ||
@@ -39,12 +36,14 @@ function CharacterCard({ name }: { name: "Pip" | "Pixel" }) {
       onClick={() => flip(!flipped)}
       data-flipped={flipped}
     >
-      <span className="print-turn" aria-hidden="true">
-        <span className="print-face">
+      <span className="print-turn">
+        <span className="print-face" aria-hidden={flipped}>
           <span className="print-mark">
             <Icon size={20} fill="currentColor" />
           </span>
-          <span className="print-number">{pip ? "01" : "02"}</span>
+          <span className="print-number" aria-hidden="true">
+            {pip ? "01" : "02"}
+          </span>
           <img
             className="print-character"
             src={pip ? "/art/pip.svg" : "/art/pixel.svg"}
@@ -54,11 +53,16 @@ function CharacterCard({ name }: { name: "Pip" | "Pixel" }) {
           />
           <span className="print-name">{name}</span>
         </span>
-        <span className="print-face print-back">
-          <span className="print-number">24 × 24</span>
+        <span className="print-face print-back" aria-hidden={!flipped}>
+          <span className="print-number" aria-hidden="true">
+            24 × 24
+          </span>
           <Icon key={Number(flipped)} size={80} animated={flipped} />
           <span className="print-name">{iconName}</span>
         </span>
+      </span>
+      <span className="sr-only">
+        {flipped ? `Flip to show ${name}` : `Flip to reveal ${iconName}`}
       </span>
     </button>
   );

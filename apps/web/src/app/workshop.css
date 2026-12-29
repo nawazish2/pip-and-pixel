@@ -6,13 +6,13 @@
 }
 @font-face {
   font-family: Fraunces;
-  src: url(/fonts/fraunces-latin-full-normal.woff2);
+  src: url(/fonts/fraunces-latin-soft-normal.woff2);
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Fraunces;
-  src: url(/fonts/fraunces-latin-full-italic.woff2);
+  src: url(/fonts/fraunces-latin-soft-italic.woff2);
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -46,7 +46,6 @@ h1,
 h2 {
   font-weight: 570;
   letter-spacing: -0.04em;
-  font-variation-settings: "SOFT" 48;
 }
 h2,
 .section-row h2 {

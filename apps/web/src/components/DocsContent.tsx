@@ -340,7 +340,7 @@ export function DocsContent() {
             </div>
           </div>
 
-          <div className="props-table-wrap">
+          <div className="props-table-wrap" role="region" aria-label="Icon props" tabIndex={0}>
             <table className="props-table">
               <thead>
                 <tr>

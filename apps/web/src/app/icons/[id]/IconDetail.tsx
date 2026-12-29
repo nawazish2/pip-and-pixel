@@ -233,7 +233,6 @@ export function IconDetail({
             {[16, 20, 24, 32, 48].map((size) => (
               <button
                 key={size}
-                aria-label={size + " pixels"}
                 aria-pressed={s.size === size}
                 onClick={() => edit({ size })}
               >
