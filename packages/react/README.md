@@ -1,47 +1,61 @@
 # pip-and-pixel
 
-Handcrafted 24×24 SVG icons and pure-CSS animated icons for React and Next.js. Tree-shakeable, zero runtime dependencies, MIT licensed.
+Hand-drawn SVG icons for React 18+ with TypeScript declarations, optional CSS motion and controlled UI states. The package ships ES modules and uses React as a peer dependency.
 
-## Install
+[Browse icons](https://pip-and-pixel.vercel.app/icons) · [Preview motion](https://pip-and-pixel.vercel.app/motion) · [Customize in Studio](https://pip-and-pixel.vercel.app/studio)
 
-```bash
+```sh
 npm install pip-and-pixel
 ```
 
-## Usage
+## Set defaults once
 
 ```tsx
-import { PipProvider, Heart, Coffee } from "pip-and-pixel";
+import { Coffee, Heart, PipProvider } from "pip-and-pixel";
 
-export function Example() {
+export function Toolbar() {
   return (
-    <PipProvider size={20} strokeWidth={1.75}>
-      <Heart animated />
-      <Coffee size={24} />
+    <PipProvider size={20} strokeWidth={1.75} color="#3155c5">
+      <Coffee aria-label="Coffee" />
+      <Heart size={24} animated trigger="hover" aria-label="Favorite" />
     </PipProvider>
   );
 }
 ```
 
-## Props
+An icon's own props override the nearest provider. Nested providers inherit unspecified settings. You can also import a single icon with `import Heart from "pip-and-pixel/icons/Heart"`.
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `size` | `number \| string` | `24` | Width and height of the SVG |
-| `strokeWidth` | `number \| string` | `1.75` | SVG stroke width |
-| `color` | `string` | `"currentColor"` | Stroke color |
-| `animated` | `boolean` | `false` | Enables pure-CSS motion on supported icons |
+| Prop | Default | What it controls |
+| --- | --- | --- |
+| `size` | `24` | Width and height, as a number or CSS length |
+| `strokeWidth` | `1.75` | Line weight in the 24 × 24 viewBox |
+| `color` | `currentColor` | Stroke color inherited from the surrounding text |
+| `animated` | `false` | Enables CSS motion on supported drawings |
+| `trigger` | `"mount"` | `"mount"` plays on mount, `"hover"` replays on pointer entry and `"always"` keeps the motion artwork active. The animation's CSS controls repetition. |
 
-Icons default to `aria-hidden="true"` and automatically switch to `role="img"` when `aria-label` or `aria-labelledby` is provided.
+Icons forward SVG props and refs. Decorative icons are hidden from assistive technology by default. Give a meaningful standalone icon an `aria-label` or `aria-labelledby` to expose it as an image. For an icon-only button, label the button itself. Keep essential feedback available without motion or hover.
 
-## shadcn CLI
+## Controlled states
 
-Install any individual icon directly into `components/icons/`:
+Pass your application's current state to the component. For example, set `DownloadStateIcon` to `"loading"` while a request is pending and `"done"` after it succeeds. The icon renders feedback. Your code performs the download and handles errors.
 
-```bash
-npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
-```
+| Component | Accepted states, default first |
+| --- | --- |
+| `BookmarkStateIcon` | `idle`, `saved` |
+| `CopyStateIcon` | `idle`, `done` |
+| `DownloadStateIcon` | `idle`, `loading`, `done` |
+| `SyncStateIcon` | `idle`, `syncing`, `done` |
+| `LikeStateIcon` | `idle`, `liked` |
+| `StarStateIcon` | `idle`, `starred` |
+| `PlayStateIcon` | `play`, `pause` |
+| `VolumeStateIcon` | `on`, `muted` |
+| `BellStateIcon` | `active`, `muted` |
+| `LockStateIcon` | `locked`, `open` |
+| `EyeStateIcon` | `show`, `hide` |
+| `ThemeStateIcon` | `light`, `dark` |
+| `MenuStateIcon` | `closed`, `open` |
+| `ChevronStateIcon` | `collapsed`, `expanded` |
+| `ExpandStateIcon` | `normal`, `expanded` |
+| `SortStateIcon` | `asc`, `desc` |
 
-## License
-
-MIT
+[Try the components](https://pip-and-pixel.vercel.app/interactions) · [Report an issue](https://github.com/nawazish2/pip-and-pixel/issues) · [MIT license](https://github.com/nawazish2/pip-and-pixel/blob/main/LICENSE)

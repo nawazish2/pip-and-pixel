@@ -14,7 +14,7 @@ labels: icon-request
 - [ ] Stateful UI verb (e.g. `VolumeStateIcon`)
 
 ## Category
-<!-- Navigation, Actions, Workspace, Social, Commerce, Studio, Nature, Objects -->
+<!-- Pick a category from the library, or suggest a new one. -->
 
 ## Use case
 <!-- Where will you use this icon in your UI? -->

@@ -19,7 +19,7 @@ A local, read-only Model Context Protocol server over stdio. It reads the Pip & 
 
 ### From a local checkout
 
-Requires Node.js 22+ and npm:
+Requires Node.js 22.18+ and npm:
 
 ```sh
 git clone https://github.com/nawazish2/pip-and-pixel.git

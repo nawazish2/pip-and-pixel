@@ -23,7 +23,7 @@ Keep the `24×24` viewBox, `1.75` default stroke, rounded caps and joins, and `c
 
 ## Make and verify changes
 
-- Install dependencies with `npm install` (Node.js 22+). Start the Next.js site locally with `npm run dev` (`http://localhost:3000`).
+- Install dependencies with `npm ci` (Node.js 22.18+). Start the Next.js site locally with `npm run dev` (`http://localhost:3000`).
 - Add static drawings to `Icons/<Category>/<id>.svg` and register them in `data/catalog.json` (with search keywords in `data/aliases.json`).
 - Add pure-CSS animated variants to `Motion/<id>.svg` and register them in `data/motion.json`.
 - Run `npm run registry` after catalog, alias, or motion changes to update `registry.json`.

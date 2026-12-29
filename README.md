@@ -1,39 +1,90 @@
+[![Pip & Pixel — Little icons. Big personality.](.github/assets/cover.svg)](https://pip-and-pixel.vercel.app/)
+
+<p align="center">
+  <a href="https://pip-and-pixel.vercel.app/icons"><strong>Browse icons</strong></a> ·
+  <a href="https://pip-and-pixel.vercel.app/studio#starters">Open Studio</a> ·
+  <a href="https://pip-and-pixel.vercel.app/motion">Motion gallery</a> ·
+  <a href="https://pip-and-pixel.vercel.app/docs">Docs</a> ·
+  <a href="https://pip-and-pixel.vercel.app/mcp">MCP</a>
+</p>
+
 # Pip & Pixel
 
-Handcrafted React icons with pure-CSS motion and built-in UI states. Zero JS overhead, MIT licensed.
+**250 hand-drawn SVG icons, 95 CSS animations and 16 stateful React components.** Start with a 24 × 24 drawing, give it a little motion, or let it respond to an action in your app. All drawings share rounded joins and a default stroke of 1.75.
 
-- **250** handcrafted `24×24` SVG icons (`1.75px` stroke, round caps & joins, `currentColor`)
-- **95** pure-CSS animated SVGs with `@media (prefers-reduced-motion: no-preference)`
-- **16** stateful React icon components (`CopyStateIcon`, `DownloadStateIcon`, `LockStateIcon`, `EyeStateIcon`, `PlayStateIcon`, `ThemeStateIcon`, `LikeStateIcon`, `BookmarkStateIcon`, `VolumeStateIcon`, `MenuStateIcon`, `ChevronStateIcon`, `BellStateIcon`, `ExpandStateIcon`, `StarStateIcon`, `SortStateIcon`, `SyncStateIcon`)
-- **10** installable shadcn micro-interaction components (`276` total `/r/*.json` registry items)
-- **4** local stdio MCP tools (`search_icons`, `inspect_icon`, `get_icon`, `suggest_flow`) plus `registry.json` and `llms.txt`
+[![CI](https://github.com/nawazish2/pip-and-pixel/actions/workflows/ci.yml/badge.svg)](https://github.com/nawazish2/pip-and-pixel/actions/workflows/ci.yml)
+[![React package on npm](https://img.shields.io/npm/v/pip-and-pixel?label=React&color=3155c5)](https://www.npmjs.com/package/pip-and-pixel)
+[![MCP package on npm](https://img.shields.io/npm/v/pip-and-pixel-mcp?label=MCP&color=23715a)](https://www.npmjs.com/package/pip-and-pixel-mcp)
+[![MIT license](https://img.shields.io/badge/license-MIT-ffe19c)](LICENSE)
 
-## Install
+## Try an icon
 
-```bash
+[Make Pocket Cat blink](https://pip-and-pixel.vercel.app/icons/pocket-cat?style=Duotone&size=32), change its colors and copy the SVG. For a whole set, open [Studio starter sets](https://pip-and-pixel.vercel.app/studio#starters), choose **Pocket pals** and select **Save a copy**. Apply one style to the entire set, share a snapshot link or download a ZIP with SVG, React and CSS files.
+
+| Drawing | React import | SVG source |
+| --- | --- | --- |
+| [Pocket Cat](https://pip-and-pixel.vercel.app/icons/pocket-cat) | `PocketCat` | [Static](Icons/Companions/pocket-cat.svg) · [Animated](Motion/pocket-cat.svg) |
+| [Coffee](https://pip-and-pixel.vercel.app/icons/coffee) | `Coffee` | [Static](Icons/Objects/coffee.svg) · [Animated](Motion/coffee.svg) |
+| [Tiny Rocket](https://pip-and-pixel.vercel.app/icons/tiny-rocket) | `TinyRocket` | [Static](Icons/Playful/tiny-rocket.svg) · [Animated](Motion/tiny-rocket.svg) |
+
+## React quick start
+
+Install [pip-and-pixel](https://www.npmjs.com/package/pip-and-pixel) in a React 18+ app that supports ES modules.
+
+```sh
 npm install pip-and-pixel
 ```
 
 ```tsx
-import { PipProvider, Heart, DownloadStateIcon } from "pip-and-pixel";
+import { Coffee, PocketCat } from "pip-and-pixel";
 
-export function Example() {
+export function CoffeeBreak() {
   return (
-    <PipProvider size={20} strokeWidth={1.75}>
-      <Heart animated trigger="hover" />
-      <DownloadStateIcon state="loading" />
-    </PipProvider>
+    <span>
+      <Coffee size={20} /> Coffee break <PocketCat animated />
+    </span>
   );
 }
 ```
 
-Or add any icon or micro-interaction directly via shadcn:
+Motion is opt-in and respects reduced motion. Add `trigger="hover"` to replay a supported animation when the pointer enters the icon.
 
-```bash
+### Connect an icon to a real action
+
+Your app owns the state. Here the button toggles a bookmark, and the icon follows it.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { BookmarkStateIcon } from "pip-and-pixel";
+
+export function BookmarkButton() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <button type="button" aria-pressed={saved} onClick={() => setSaved(!saved)}>
+      <BookmarkStateIcon state={saved ? "saved" : "idle"} size={20} />
+      Bookmark
+    </button>
+  );
+}
+```
+
+[React props and all 16 state components](packages/react/README.md) · [Try the interactions](https://pip-and-pixel.vercel.app/interactions)
+
+## Add source files with shadcn
+
+In a project configured for shadcn, add Heart directly to your codebase.
+
+```sh
 npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
 ```
 
-## MCP setup
+The [registry](https://pip-and-pixel.vercel.app/r/registry.json) contains 276 items, including 10 interactions. To get a custom size, color or duotone finish, export from Studio.
+
+## Connect a coding assistant
+
+For clients that use `mcpServers`, merge this entry into your configuration and restart the client.
 
 ```json
 {
@@ -46,40 +97,25 @@ npx shadcn@latest add https://pip-and-pixel.vercel.app/r/heart.json
 }
 ```
 
-## Monorepo structure
+Try asking **“Find an animated notification bell and give me its SVG at 20px in #3155c5.”** The local server reads the bundled catalog over stdio. It needs no API key.
 
-```text
-pip-and-pixel/
-├── Icons/                  # 250 source static SVGs
-├── Motion/                 # 95 source pure-CSS animated SVGs
-├── Interactions/           # Original standalone HTML studies
-├── data/                   # catalog.json, motion.json, aliases.json
-├── scripts/                # SVG validator, unified generator, tests
-├── packages/
-│   ├── react/              # npm: pip-and-pixel
-│   └── mcp/                # npm: pip-and-pixel-mcp
-└── apps/
-    └── web/                # Next.js App Router site + /r/* + /llms.txt
+[MCP tools and examples](mcp/README.md) · [Machine-readable catalog](registry.json) · [llms.txt](llms.txt)
+
+## Run locally
+
+To work on the library itself, use Node.js 22.18+ and npm.
+
+```sh
+git clone https://github.com/nawazish2/pip-and-pixel.git
+cd pip-and-pixel
+npm ci
+npm run dev
 ```
 
-## Development
+Open [localhost:3000](http://localhost:3000). Run `npm test` for the test suite and `npm run build:all` for the production check. Stop the dev server before building in the same checkout.
 
-```bash
-npm install
-npm run dev      # starts apps/web on http://localhost:3000
-npm run build    # validates SVGs, generates packages/react + /r/*, runs tests, builds Next.js
-npm test         # runs registry, library sync, and MCP stdio tests
-```
+## Contribute
 
-## Documentation
+[Request an icon](https://github.com/nawazish2/pip-and-pixel/issues/new?template=icon-request.md) · [Report a bug](https://github.com/nawazish2/pip-and-pixel/issues/new?template=bug-report.yml) · [Contributor guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-- **Live site & interactive docs:** https://pip-and-pixel.vercel.app/docs
-- **React package README:** [packages/react/README.md](packages/react/README.md)
-- **MCP server guide:** [mcp/README.md](mcp/README.md) and [packages/mcp/README.md](packages/mcp/README.md)
-- **Agent instructions:** [AGENTS.md](AGENTS.md)
-- **Contributing guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-
-## License
-
-MIT
+Pip & Pixel is built in public and released under the [MIT license](LICENSE).

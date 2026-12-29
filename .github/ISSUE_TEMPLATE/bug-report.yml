@@ -1,0 +1,40 @@
+name: Report a bug
+description: Share a reproducible issue with a drawing, package, integration or website.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you see the problem?
+      options:
+        - SVG or animation
+        - React package
+        - Website or Icon Studio
+        - MCP server
+        - shadcn registry
+        - Local development or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include an icon ID, page URL or minimal code sample. Remove tokens and private project details.
+      placeholder: |
+        1. Open the Pocket Cat page.
+        2. Choose Duotone and set the size to 32px.
+        3. Copy the SVG.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot or short recording helps with visual issues.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the browser, OS, package version or MCP client as relevant.
